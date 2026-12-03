@@ -29,7 +29,7 @@ import { type CassetteMode, claudeCodeProvider, withCassette } from '@pinpoint/l
 import { coverageProbe, localizeCase } from '@pinpoint/localize';
 import { createPinpointMcpServer } from '@pinpoint/mcp';
 import { type RecordedHttp, templatize } from '@pinpoint/recorder';
-import { buildContext, verifiedRsa } from '@pinpoint/repair';
+import { buildContext, draftPrompt, verifiedRsa } from '@pinpoint/repair';
 import {
   type GateContext,
   loadProjectConfig,
@@ -46,6 +46,30 @@ import { scriptedHttpSession } from './helpers/session';
 const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const CASSETTE = join(REPO_ROOT, 'e2e', 'cassettes', 'm3.json');
 const MODE: CassetteMode = process.env.PINPOINT_CASSETTE_MODE === 'record' ? 'record' : 'replay';
+
+/**
+ * In replay mode, fails with the lines where the first draft prompt differs from the recorded one,
+ * so a cassette miss says what changed (the case, its ranking, or the source) instead of a key.
+ */
+function explainPromptChange(now: string): void {
+  const entries = Object.values(JSON.parse(readFileSync(CASSETTE, 'utf8')).entries) as {
+    request: { messages: { content: string }[] };
+  }[];
+  const recorded = entries
+    .map((entry) => entry.request.messages[0]?.content ?? '')
+    .find((content) => content.includes('independent attempt 1 of 4'));
+  const current = now.replaceAll('\r\n', '\n');
+  if (recorded === undefined || recorded === current) return;
+  const a = recorded.split('\n');
+  const b = current.split('\n');
+  const diff: string[] = [];
+  for (let i = 0; i < Math.max(a.length, b.length) && diff.length < 20; i += 1) {
+    if (a[i] !== b[i]) {
+      diff.push(`line ${i + 1}\n  recorded: ${a[i] ?? '(none)'}\n  now:      ${b[i] ?? '(none)'}`);
+    }
+  }
+  expect.fail(`the repair prompt differs from the recorded one:\n${diff.join('\n')}`);
+}
 
 describe('gate M3: repair and agents', () => {
   let casesDir: string;
@@ -76,6 +100,7 @@ describe('gate M3: repair and agents', () => {
 
   it('M3 (repair): Verified RSA produces an all-green patch for the quantity-0 bug', async () => {
     const ctx = await buildContext(handle, REPO_ROOT);
+    if (MODE === 'replay') explainPromptChange(draftPrompt(ctx, 0, 4).messages[0]?.content ?? '');
     const provider = withCassette(claudeCodeProvider({ model: 'claude-opus-5-5' }), CASSETTE, MODE);
     const lines: string[] = [];
     const result = await verifiedRsa(ctx, provider, (edits) => runGates({ edits }, gateCtx), {
