@@ -1,13 +1,21 @@
 import { mkdtemp, rm } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { type CaseStore, openCaseStore, type Trace, TraceSchema } from '@pinpoint/core';
+import {
+  type CaseStore,
+  type FailureSignature,
+  openCaseStore,
+  type Trace,
+  TraceSchema,
+} from '@pinpoint/core';
 import { pinpointRecorder } from '@pinpoint/recorder';
 import { type Browser, chromium, type Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { type RunningApp, startShopZero } from '../../../demo/shopzero/src/app';
-import { makeTester, uiTarget } from '../src/index';
+import { makeTester, runUiSteps, type UiTarget, uiTarget } from '../src/index';
 
 const PROJECT_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 
@@ -94,4 +102,56 @@ describe('UI mode', () => {
     // Replays never record: still the one case from the real session.
     expect(await store.list()).toHaveLength(1);
   }, 120_000);
+});
+
+describe('runUiSteps settling', () => {
+  it('waits for a request the last step starts before reading the last failure', async () => {
+    // The button appears 700 ms after load, so the page has already been "network idle" (500 ms
+    // with no request) when the click starts a request that fails 300 ms later. Reading the last
+    // failure before that request ends would see nothing.
+    let failed = false;
+    const page = [
+      '<script>setTimeout(() => {',
+      '  const button = document.createElement("button");',
+      '  button.dataset.testid = "go";',
+      '  button.textContent = "go";',
+      '  button.onclick = () => fetch("/slow-fail");',
+      '  document.body.append(button);',
+      '}, 700);</script>',
+    ].join('');
+    const server = createServer((req, res) => {
+      if (req.url === '/slow-fail') {
+        setTimeout(() => {
+          failed = true;
+          res.statusCode = 500;
+          res.end();
+        }, 300);
+        return;
+      }
+      res.setHeader('content-type', 'text/html');
+      res.end(page);
+    });
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const crash: FailureSignature = { kind: 'http5xx', message: 'slow', frames: [], hash: 'x' };
+    const fake: UiTarget = {
+      baseUrl: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+      reset: async () => {},
+      lastFailure: async () => (failed ? crash : undefined),
+      newPage: async () => (await browser.newContext()).newPage(),
+    };
+    try {
+      const outcome = await runUiSteps(
+        [
+          { id: 's0001', kind: 'ui', t: 0, action: 'goto', value: '/' },
+          { id: 's0002', kind: 'ui', t: 1, action: 'click', target: 'testid=go' },
+        ],
+        fake,
+        { timeoutMs: 5000 },
+      );
+      expect(outcome).toMatchObject({ completed: true, failure: crash });
+    } finally {
+      server.closeAllConnections();
+      await new Promise((resolve) => server.close(resolve));
+    }
+  }, 60_000);
 });

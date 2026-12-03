@@ -50,6 +50,9 @@ describe('exportPlaywrightTest', () => {
     expect(code).toContain("await page.getByTestId('qty-p1').dispatchEvent('change');");
     expect(code).toContain("page.on('response'");
     expect(code).toContain('expect(errors).toEqual([]);');
+    // Each step settles before the next; 'networkidle' is not waited for (it can return early).
+    expect(code.match(/await settle\(\);/g)).toHaveLength(uiRecipe.steps.length);
+    expect(code).not.toContain('networkidle');
   });
 
   it('the exported Playwright test fails on buggy and passes on fixed', async () => {
