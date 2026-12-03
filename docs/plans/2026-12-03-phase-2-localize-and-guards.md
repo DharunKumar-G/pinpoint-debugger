@@ -825,7 +825,7 @@ Expected: FAIL until the glue the test needs exists.
 
 - [x] **Step 3: Implement the helper and any glue the test exposes** (no changes to earlier contracts; if one is needed, note it under the task and update its tests first)
 
-- [ ] **Step 4: Run the gate**
+- [x] **Step 4: Run the gate**
 
 Run: `pnpm check`, `pnpm e2e --project spine`, `pnpm e2e --project localize` and `pnpm --filter @pinpoint/vscode test:vscode`, locally and in CI on both OSes.
 Expected: PASS. The M2 lines show `checkout` first and a super-linear curve.
@@ -839,7 +839,7 @@ git commit -m "test(e2e): gate M2 localize and guards [P2.11]"
 
 Then run `/plan-next-phase 3`.
 
-> STATUS 2026-12-03: gate M2 passes locally on Windows. `pnpm e2e --project localize`: `M2 localize: 65 requests -> top checkout (demo/shopzero/src/checkout.ts:12), reduce line at rank 5` and `M2 guards: redos curve` 0.8, 7.5, 91, 1599 ms at n = 12, 16, 20, 24, then a timeout. `pnpm check` (202 tests), `pnpm e2e --project spine` (M1 http 65 -> 4 steps in 36 replays, ui 60 -> 4 in 30) and the VS Code suite (4 of 4) pass. Notes: `startShopZeroProcess` exists since Task 1 (signature `{ casesDir, fixed? }`); the guards test reads the same recorded registry answers as `packages/guards`; a third test checks that no package on the path depends on `@pinpoint/llm`. Still open: Step 4 in CI on both OSes (the `e2e` job now also runs `--project localize`; the `vscode` job is new), then `/plan-next-phase 3`.
+> STATUS 2026-12-03: gate M2 passes locally on Windows. `pnpm e2e --project localize`: `M2 localize: 65 requests -> top checkout (demo/shopzero/src/checkout.ts:12), reduce line at rank 5` and `M2 guards: redos curve` 0.8, 7.5, 91, 1599 ms at n = 12, 16, 20, 24, then a timeout. `pnpm check` (202 tests), `pnpm e2e --project spine` (M1 http 65 -> 4 steps in 36 replays, ui 60 -> 4 in 30) and the VS Code suite (4 of 4) pass. Notes: `startShopZeroProcess` exists since Task 1 (signature `{ casesDir, fixed? }`); the guards test reads the same recorded registry answers as `packages/guards`; a third test checks that no package on the path depends on `@pinpoint/llm`. CI run 47154091425 (commit eb91923): `check`, `e2e` (spine and localize) and `vscode` green on ubuntu-latest and windows-latest; run 47153522429 (Task 10) also green. Gate M2 passed. Still open: `/plan-next-phase 3`.
 
 ---
 
