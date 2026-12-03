@@ -103,6 +103,8 @@ describe('gate M3: repair and agents', () => {
     if (MODE === 'replay') explainPromptChange(draftPrompt(ctx, 0, 4).messages[0]?.content ?? '');
     const provider = withCassette(claudeCodeProvider({ model: 'claude-opus-5-5' }), CASSETTE, MODE);
     const lines: string[] = [];
+    /** Every failed gate of every candidate, so a red run (or a cassette miss after one) says why. */
+    const failures: string[] = [];
     const result = await verifiedRsa(ctx, provider, (edits) => runGates({ edits }, gateCtx), {
       N: 4,
       K: 2,
@@ -112,10 +114,15 @@ describe('gate M3: repair and agents', () => {
         lines.push(
           `${c.patch.id} r${c.patch.round} ${c.report.results.map((r) => (r.pass ? '+' : '-')).join('')}`,
         );
+        for (const r of c.report.results.filter((gate) => !gate.pass)) {
+          failures.push(`${c.patch.id} gate ${r.gate} ${r.name}: ${r.detail ?? ''}`);
+        }
       },
+    }).catch((error: unknown) => {
+      throw new Error(`${(error as Error).message}\nearlier candidates:\n${failures.join('\n')}`);
     });
     const best = result.best;
-    expect(best?.report.allGreen).toBe(true);
+    expect(best?.report.allGreen, failures.join('\n')).toBe(true);
     expect(best?.report.results.map((r) => r.gate)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     expect(best?.patch.diff).toContain('demo/shopzero/src/checkout.ts');
     greenDiff = best?.patch.diff ?? '';
