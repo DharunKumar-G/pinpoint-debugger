@@ -14,7 +14,7 @@ import { httpTarget } from '@pinpoint/replay';
 import { shrinkCase } from '@pinpoint/shrink';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { type ShopZeroProcess, startShopZeroProcess } from '../../../e2e/helpers/app-process';
-import { contextPack, coverageProbe, localizeCase } from '../src/index';
+import { contextPack, coverageProbe, DIFF_REASON, localizeCase } from '../src/index';
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const CHECKOUT = 'demo/shopzero/src/checkout.ts';
@@ -77,6 +77,7 @@ describe('localizeCase', () => {
     const top5 = ranked.slice(0, 5);
     expect(top5.some((r) => r.file === CHECKOUT && r.line === REDUCE_LINE)).toBe(true);
     expect(ranked[0]?.reasons[0]).toBe('on the crash stack (frame 1: checkout)');
+    expect(ranked.some((r) => r.reasons.includes(DIFF_REASON))).toBe(true);
     expect((await handle.meta()).status).toBe('localized');
     expect(await handle.read('ranked.json', RankedLineSchema.array())).toEqual(ranked);
   });

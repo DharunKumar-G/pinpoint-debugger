@@ -116,6 +116,13 @@ export const RankedLineSchema = z.object({
   reasons: z.array(z.string()),
 });
 
+/** dd isolation of a shrunk case (isolation.json): step ids; `diff` is `fail` minus `pass`. */
+export const IsolationSchema = z.object({
+  pass: z.array(z.string()),
+  fail: z.array(z.string()),
+  diff: z.array(z.string()),
+});
+
 /** A guard's finding (findings.json). */
 export const FindingSchema = z.object({
   id: z.string(),
@@ -161,6 +168,7 @@ export type LineHits = z.infer<typeof LineHitsSchema>;
 export type SpectrumRow = z.infer<typeof SpectrumRowSchema>;
 export type RankedLine = z.infer<typeof RankedLineSchema>;
 export type Finding = z.infer<typeof FindingSchema>;
+export type Isolation = z.infer<typeof IsolationSchema>;
 export type MinimalRecipe = z.infer<typeof MinimalRecipeSchema>;
 export type CaseStatus = z.infer<typeof CaseStatusSchema>;
 export type CaseFile = z.infer<typeof CaseFileSchema>;

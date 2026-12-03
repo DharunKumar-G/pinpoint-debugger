@@ -8,9 +8,13 @@ export type RankOptions = {
   findings?: readonly Finding[];
   /** The named function a line belongs to (undefined outside any). */
   functionOf?: (file: string, line: number) => string | undefined;
+  /** Lines the failing run hit and its nearest passing run did not; adds a reason, not a key. */
+  diff?: readonly { file: string; line: number }[];
 };
 
 const ANONYMOUS = '<anonymous>';
+const OFF_STACK = Number.MAX_SAFE_INTEGER;
+export const DIFF_REASON = 'only in the failing run, not in its nearest passing run';
 
 /**
  * Ranks spectrum rows, most suspicious first, by: (1) lines in a function on the crash stack, the
@@ -22,6 +26,7 @@ const ANONYMOUS = '<anonymous>';
 export function rankLines(rows: readonly SpectrumRow[], opts: RankOptions = {}): RankedLine[] {
   const frames = opts.frames ?? [];
   const guards = guardsByLine(opts.findings ?? []);
+  const diff = new Set((opts.diff ?? []).map((entry) => `${entry.line}:${entry.file}`));
   const ranked = rows.map((row) => {
     const fn = opts.functionOf?.(row.file, row.line);
     const frame = frames.indexOf(`${row.file}:${fn ?? ANONYMOUS}`);
@@ -30,6 +35,7 @@ export function rankLines(rows: readonly SpectrumRow[], opts: RankOptions = {}):
       ...(frame === -1 ? [] : [`on the crash stack (frame ${frame + 1}: ${fn ?? ANONYMOUS})`]),
       `ochiai ${row.ochiai.toFixed(3)} (failing ${row.ef}/${row.ef + row.nf}, passing ${row.ep}/${row.ep + row.np})`,
       ...lineGuards.map((guard) => `guard finding: ${guard}`),
+      ...(diff.has(`${row.line}:${row.file}`) ? [DIFF_REASON] : []),
     ];
     const line: RankedLine = {
       file: row.file,
@@ -40,7 +46,7 @@ export function rankLines(rows: readonly SpectrumRow[], opts: RankOptions = {}):
     };
     return {
       line,
-      frame: frame === -1 ? Number.POSITIVE_INFINITY : frame,
+      frame: frame === -1 ? OFF_STACK : frame,
       guarded: lineGuards.length > 0,
     };
   });

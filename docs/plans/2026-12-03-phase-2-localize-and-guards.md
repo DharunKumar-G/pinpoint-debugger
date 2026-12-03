@@ -298,7 +298,7 @@ First steps: `/reuse-first dd-isolate` (decision `port`; confirm the debuggingbo
   - `nearestPassingRun(runs: readonly RunRecord[], hits: ReadonlyMap<string, LineHits>, failingRunId: string): string | undefined` (the PASS run with coverage whose executed-line set has the smallest symmetric difference from the failing run's; ties go to the lowest run id).
   - `rankLines` option `diff?: readonly { file: string; line: number }[]` adds the reason `only in the failing run, not in its nearest passing run` (no change to the order keys of Task 2).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 // isolate.test.ts
@@ -327,24 +327,30 @@ it('coverageDiff lists lines hit only in the failing run', () => {
 it('nearestPassingRun picks the smallest symmetric difference, lowest id on ties', () => { /* three PASS runs */ });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm test packages/shrink packages/localize`
 Expected: FAIL, `isolate`, `isolateCase`, `coverageDiff` and `nearestPassingRun` are missing.
 
-- [ ] **Step 3: Port `isolate` (header: paper, debuggingbook repo and version, MIT, "Ported to TypeScript for Pinpoint"); implement `isolateCase`, `coverageDiff`, `nearestPassingRun` and the `diff` reason**
+- [x] **Step 3: Port `isolate` (header: paper, debuggingbook repo and version, MIT, "Ported to TypeScript for Pinpoint"); implement `isolateCase`, `coverageDiff`, `nearestPassingRun` and the `diff` reason**
 
-- [ ] **Step 4: Run the tests and the check**
+- [x] **Step 4: Run the tests and the check**
 
 Run: `pnpm test packages/shrink packages/localize` then `pnpm check`
 Expected: PASS; every vector matches.
 
-- [ ] **Step 5: Commit (registry and notices in the same commit)**
+- [x] **Step 5: Commit (registry and notices in the same commit)**
 
 ```bash
 git add packages bench/parity/dd-isolate research/registry.yaml THIRD_PARTY_NOTICES.md
 git commit -m "reuse(dd-isolate): port dd isolation; nearest passing run coverage diff [P2.3]"
 ```
+
+> DONE 2026-12-03. Notes for review:
+> - debuggingbook's isolation is the method `DeltaDebugger.dd(var, fail_args, mode='+-')`, which always starts from an empty passing input. The generator runs it over the items `passing` lacks and adds `passing` back in each test, which is the same search; it also sorts indices before `split` (the original splits in CPython set order; the vectors are the same either way for these cases). The port requires the initial checks to be exactly PASS and FAIL (debuggingbook only rejects FAIL and PASS respectively).
+> - **Which passing run `isolateCase` starts from** (the plan said "the largest PASS run inside the recipe"): largest runs tie, and two of them give useless differences: `[cart, add, PATCH]` passes only because checkout never runs, and `[cart, PATCH, checkout]` passes only because the PATCH answers 404. The rule is now: the largest PASS run inside the recipe that still has the recipe's last step (the failing request); ties go to the longest common prefix with the recipe, then the earliest run; without such a run, any PASS run inside the recipe, else none. ShopZero then isolates the quantity change.
+> - `IsolationSchema` (isolation.json) is in core, like the other case files, and core gained `readRuns(handle)`. `localizeCase` uses the diff: it compares the smallest failing run with coverage against its nearest passing run.
+> - `packages/shrink/test/helpers.ts` now holds `startRecorded` and `recordPaddedSession` (shared by shrink-case and isolate tests).
 
 ---
 

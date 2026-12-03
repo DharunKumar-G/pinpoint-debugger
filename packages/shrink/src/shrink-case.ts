@@ -7,6 +7,7 @@ import {
   PinpointError,
   type RunRecord,
   systemClock,
+  type Trace,
   TraceSchema,
 } from '@pinpoint/core';
 import { type CoverageProbe, makeTester, type Target, type Tester } from '@pinpoint/replay';
@@ -48,19 +49,12 @@ export async function shrinkCase(
   const clock = opts.clock ?? systemClock;
   const started = clock.now();
   const trace = await handle.read('trace.json', TraceSchema);
-  const mode = opts.mode ?? (trace.steps.some((step) => step.kind === 'ui') ? 'ui' : 'http');
+  const mode = shrinkMode(trace, opts);
   const all = trace.steps.filter((step) => step.kind === mode).map((step) => step.id);
   if (all.length === 0) {
     throw new PinpointError('E_NOTHING_TO_SHRINK', `case ${handle.id} has no ${mode} steps`);
   }
-  const tester = makeTester(trace, target, {
-    repeats: opts.repeats,
-    timeoutMs: opts.timeoutMs,
-    clock,
-    mode,
-    ...(opts.coverage === undefined ? {} : { coverage: opts.coverage }),
-    ...(mode === 'http' ? { skip: (ids: readonly string[]) => violatesDeps(ids, trace.deps) } : {}),
-  });
+  const tester = caseTester(trace, target, { ...opts, clock, mode });
 
   try {
     const verdict = await tester.test(all);
@@ -110,6 +104,29 @@ export async function shrinkCase(
   } finally {
     await saveRuns(handle, tester);
   }
+}
+
+/** 'ui' when the trace has UI steps (unless the options say otherwise), else 'http'. */
+export function shrinkMode(trace: Trace, opts: ShrinkOptions): 'http' | 'ui' {
+  return opts.mode ?? (trace.steps.some((step) => step.kind === 'ui') ? 'ui' : 'http');
+}
+
+/** The tester shrinking uses: in HTTP mode it skips subsets that drop a step another one uses. */
+export function caseTester(
+  trace: Trace,
+  target: Target,
+  opts: ShrinkOptions & { mode: 'http' | 'ui' },
+): Tester {
+  return makeTester(trace, target, {
+    repeats: opts.repeats,
+    timeoutMs: opts.timeoutMs,
+    clock: opts.clock ?? systemClock,
+    mode: opts.mode,
+    ...(opts.coverage === undefined ? {} : { coverage: opts.coverage }),
+    ...(opts.mode === 'http'
+      ? { skip: (ids: readonly string[]) => violatesDeps(ids, trace.deps) }
+      : {}),
+  });
 }
 
 /** The tester's runs, each pointing at its coverage file when it has one. */

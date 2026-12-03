@@ -1,5 +1,3 @@
-import { readdir } from 'node:fs/promises';
-import { join } from 'node:path';
 import {
   type CaseHandle,
   type Finding,
@@ -7,10 +5,12 @@ import {
   LineHitsSchema,
   PinpointError,
   type RankedLine,
-  RunRecordSchema,
+  type RunRecord,
+  readRuns,
   TraceSchema,
 } from '@pinpoint/core';
 import { innermostSpan } from './functions';
+import { coverageDiff, nearestPassingRun, type SourceLine } from './nearest';
 import { rankLines } from './rank';
 import { type SourceFile, sourceFiles } from './source-files';
 import { buildSpectrum, compareText } from './spectrum';
@@ -22,27 +22,21 @@ export type LocalizeOptions = {
   findings?: readonly Finding[];
 };
 
-const RUN_FILE = /^r[0-9]+\.json$/;
-
 /**
  * Ranks a shrunk case's lines: reads runs/*.json and their coverage, writes spectrum.json and
  * ranked.json, and sets the status to `localized`. The case must have been shrunk with a coverage
- * probe.
+ * probe. Lines only the smallest failing run ran, compared with its nearest passing run, get an
+ * extra reason.
  */
 export async function localizeCase(
   handle: CaseHandle,
   opts: LocalizeOptions = {},
 ): Promise<RankedLine[]> {
   const root = opts.root ?? process.cwd();
-  const runFiles = (await readdir(join(handle.dir, 'runs')).catch(() => []))
-    .filter((name) => RUN_FILE.test(name))
-    .sort(compareText);
-  if (runFiles.length === 0) {
+  const runs = await readRuns(handle);
+  if (runs.length === 0) {
     throw new PinpointError('E_NO_RUNS', `case ${handle.id} has no runs; shrink it first`);
   }
-  const runs = await Promise.all(
-    runFiles.map((name) => handle.read(`runs/${name}`, RunRecordSchema)),
-  );
   const hits = new Map<string, LineHits>();
   for (const run of runs) {
     if (run.coverageFile !== undefined) {
@@ -66,10 +60,28 @@ export async function localizeCase(
     frames: signature?.frames ?? [],
     ...(opts.findings === undefined ? {} : { findings: opts.findings }),
     functionOf: (file, line) => innermostSpan(files.get(file)?.spans ?? [], line)?.name,
+    diff: nearestDiff(runs, hits),
   });
 
   await handle.write('spectrum.json', rows);
   await handle.write('ranked.json', ranked);
   await handle.setStatus('localized');
   return ranked;
+}
+
+/**
+ * The smallest failing run with coverage (fewest steps, then lowest id) against its nearest
+ * passing run: the lines only the failure ran. Empty when either is missing.
+ */
+function nearestDiff(
+  runs: readonly RunRecord[],
+  hits: ReadonlyMap<string, LineHits>,
+): SourceLine[] {
+  const failing = runs
+    .filter((run) => run.verdict === 'FAIL' && hits.has(run.id))
+    .sort((a, b) => a.stepIds.length - b.stepIds.length || compareText(a.id, b.id))[0];
+  if (failing === undefined) return [];
+  const passing = nearestPassingRun(runs, hits, failing.id);
+  if (passing === undefined) return [];
+  return coverageDiff(hits.get(failing.id) ?? {}, hits.get(passing) ?? {});
 }

@@ -8,6 +8,7 @@ export {
   innermostSpan,
 } from './functions';
 export { type LocalizeOptions, localizeCase } from './localize-case';
-export { type RankOptions, rankLines } from './rank';
+export { coverageDiff, nearestPassingRun, type SourceLine } from './nearest';
+export { DIFF_REASON, type RankOptions, rankLines } from './rank';
 export { ochiai, tarantula } from './sbfl';
 export { buildSpectrum } from './spectrum';

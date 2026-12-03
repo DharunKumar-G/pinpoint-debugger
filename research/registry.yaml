@@ -110,13 +110,28 @@ entries:
         language: "Python >=3.10"
         license: MIT
         license_checked: true
-        notes: The chapter also isolates failure-inducing differences. Confirm the exact function names in the spike.
+        notes: >-
+          Isolation is the method DeltaDebugger.dd(var, fail_args, mode='+-') (there is no standalone function);
+          it always starts from an empty passing input. Verified by import.
     decision: port
     decision_reason: Same source and parity approach as ddmin.
     parity: bench/parity/dd-isolate/
     fallback: Reimplement dd from the paper.
-    status: candidate
-    spike_log: []
+    status: ported
+    spike_log:
+      - date: 2026-12-03
+        tried: debuggingbook 1.3.2 DeltaDebugger.dd(mode='+-') on 10 declarative cases with a passing subset
+        command: .venv/Scripts/python bench/parity/dd-isolate/generate.py bench/parity/dd-isolate/vectors.json
+        result: >-
+          OK. A passing subset is handled by running dd over the items it lacks and adding it back in each test.
+          dd splits list(set) in CPython hash order, so the generator sorts the indices first; with these cases the
+          unpatched original gives the same vectors. Every fail minus pass is one item.
+      - date: 2026-12-03
+        tried: Ported DeltaDebugger.dd to packages/shrink/src/isolate.ts (Phase 2 Task 3)
+        command: pnpm test packages/shrink
+        result: >-
+          All 10 vectors match: pass, fail and exact test count with the cache off. On the shrunk ShopZero case,
+          isolateCase isolates the quantity change (PATCH .../items/p1).
 
   - id: hdd
     technique: Hierarchical delta debugging (shrink grouped steps, e.g. one page visit at a time)
@@ -229,8 +244,12 @@ entries:
     candidates: []
     decision: reimplement
     decision_reason: A set difference over two coverage maps; nothing to reuse.
-    status: candidate
-    spike_log: []
+    status: reimplemented
+    spike_log:
+      - date: 2026-12-03
+        tried: coverageDiff and nearestPassingRun (symmetric difference of executed lines) in packages/localize/src/nearest.ts
+        command: pnpm test packages/localize
+        result: OK. localizeCase marks lines only the smallest failing run ran, against its nearest passing run.
 
   - id: v8-coverage
     technique: Per-run line coverage for the Node server, mapped back to TypeScript sources
