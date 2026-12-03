@@ -12,7 +12,8 @@ async function shopZeroSources(): Promise<string[]> {
   return files;
 }
 
-describe('API guard', () => {
+// Each test builds a TypeScript program over real files: seconds each, more when the suite runs in parallel.
+describe('API guard', { timeout: 60_000 }, () => {
   it('flags the hallucinated Express option and method', async () => {
     const findings = await checkApis(['demo/shopzero/fixtures/ai-diff/orders.ts'], {
       root: REPO_ROOT,
