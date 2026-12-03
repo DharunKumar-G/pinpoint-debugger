@@ -1,8 +1,9 @@
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { openCaseStore, PinpointError } from '@pinpoint/core';
 import { casesCommand } from './commands/cases';
 import { exportCommand } from './commands/export';
+import { fixCommand } from './commands/fix';
 import { GUARDS, type GuardName, guardCommand } from './commands/guard';
 import { localizeCommand } from './commands/localize';
 import { serve } from './commands/serve';
@@ -20,7 +21,7 @@ export type CliIO = {
 };
 
 const USAGE = [
-  'usage: pinpoint <cases|show|shrink|export|localize|guard|serve> ...',
+  'usage: pinpoint <cases|show|shrink|export|localize|guard|serve|fix> ...',
   '  pinpoint cases',
   '  pinpoint show <caseId>',
   '  pinpoint shrink <caseId> --base-url <url> [--mode http|ui] [--repeats N] [--budget-ms N]',
@@ -28,6 +29,7 @@ const USAGE = [
   '  pinpoint localize <caseId> --base-url <url> [--mode http|ui] [--root <dir>]',
   '  pinpoint guard [paths...] [--only package,api,redos]',
   '  pinpoint serve --stdio',
+  '  pinpoint fix <caseId> [--model <provider:model>] [--strategy single|best-of-n|rsa] [--n N] [--k K] [--t T] [--seed N] [--cassette <file> [--record|--replay]]',
 ].join('\n');
 
 class UsageError extends Error {}
@@ -153,6 +155,45 @@ export async function main(argv: readonly string[], io: CliIO): Promise<number> 
         if (values.stdio !== true) throw new UsageError('serve needs --stdio');
         await serve(io.stdin ?? process.stdin, io.stdout, io);
         return 0;
+      }
+      case 'fix': {
+        const { values, positionals } = parse(
+          args,
+          {
+            model: { type: 'string' },
+            strategy: { type: 'string' },
+            n: { type: 'string' },
+            k: { type: 'string' },
+            t: { type: 'string' },
+            seed: { type: 'string' },
+            cassette: { type: 'string' },
+            record: { type: 'boolean' },
+            replay: { type: 'boolean' },
+          },
+          1,
+        );
+        const strategy = text(values.strategy);
+        if (strategy !== undefined && !['single', 'best-of-n', 'rsa'].includes(strategy)) {
+          throw new UsageError(`--strategy must be single, best-of-n or rsa, not "${strategy}"`);
+        }
+        if (values.record === true && values.replay === true) {
+          throw new UsageError('use --record or --replay, not both');
+        }
+        const cassette = text(values.cassette);
+        if (cassette === undefined && (values.record === true || values.replay === true)) {
+          throw new UsageError('--record and --replay need --cassette <file>');
+        }
+        return await fixCommand(store, positionals[0] ?? '', io, {
+          model: text(values.model),
+          strategy: strategy as 'single' | 'best-of-n' | 'rsa' | undefined,
+          N: positiveInt('n', values.n),
+          K: positiveInt('k', values.k),
+          T: positiveInt('t', values.t),
+          seed: positiveInt('seed', values.seed),
+          cassette: cassette === undefined ? undefined : resolve(io.cwd, cassette),
+          cassetteMode:
+            values.record === true ? 'record' : values.replay === true ? 'replay' : 'auto',
+        });
       }
       default:
         throw new UsageError(

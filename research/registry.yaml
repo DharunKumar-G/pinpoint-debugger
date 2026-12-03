@@ -583,14 +583,24 @@ entries:
         license: Apache-2.0
         license_checked: true
         notes: General-purpose port with parameters K and loops; prompt can be reused with an Apache NOTICE.
-    decision: port
+    decision: reimplement
     decision_reason: >-
-      The loop is about 80 lines and must call our gates between rounds (Verified RSA), so port the algorithm from the
-      paper. Write the aggregation prompt from the paper's description, or reuse llm-rsa's with attribution.
-      Paper defaults: N=16, K=4, T=10.
+      Neither official repository has a license (GitHub API, 2026-12-04), so both are reference only. The loop
+      is short and must call our gates between rounds (Verified RSA), so it is reimplemented from the paper in
+      packages/repair/src/rsa.ts, with our own draft and merge prompts (packages/repair/src/prompts.ts). No
+      llm-rsa text is used, so no NOTICE applies. Parity vectors do not apply: the loop is stochastic over model
+      output; tests pin the call count (N + N*T), K-parent sampling with a seeded Rng, and the early stop.
+      Pinpoint's defaults are N=4, K=2, T=2 (paper: 16, 4, 10) to cap cost; the CLI takes --n --k --t.
     fallback: Best-of-N with gate filtering.
-    status: candidate
-    spike_log: []
+    status: reimplemented
+    spike_log:
+      - date: 2026-12-04
+        tried: license check of rsa-llm/RSA, HyperPotatoNeo/RSA and llm-rsa 0.0.4
+        command: "GitHub API /repos/<repo> (license: null for both) and PyPI JSON for llm-rsa (Apache-2.0)"
+        result: >-
+          Official code unlicensed, reference only. Reimplemented from the paper's description (population N,
+          aggregate K sampled candidates per new member, T rounds) plus gate verdicts in the merge prompt.
+          packages/repair/test/ladder.test.ts.
 
   - id: batch-gcd
     technique: Find RSA public keys that share a prime factor across many keys

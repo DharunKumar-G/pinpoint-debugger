@@ -270,6 +270,9 @@ importers:
       '@pinpoint/localize':
         specifier: workspace:*
         version: link:../localize
+      '@pinpoint/repair':
+        specifier: workspace:*
+        version: link:../repair
       '@pinpoint/replay':
         specifier: workspace:*
         version: link:../replay

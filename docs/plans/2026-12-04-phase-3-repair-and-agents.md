@@ -203,7 +203,7 @@ If gate 1 fails, gates 2–8 are reported as not run.
 - [x] Step 1: failing tests written and run (FAIL)
 - [x] Step 2: implemented; tests PASS
 - [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
-- [ ] Step 4: committed `[P3.5]` and pushed; CI green
+- [x] Step 4: committed `[P3.5]` and pushed; CI green
 
 > DONE 2026-12-04: first commit 97acd51 moved the two mode-specific assertions (the default mode's 500 and `--fixed`'s 400 on the quantity-0 path) unchanged into `demo/shopzero/test/modes.test.ts`; `pinpoint.config.json` `tests` runs `demo/shopzero/test/app.test.ts` only. (That commit was made while two API-guard tests were timing out under the larger parallel suite; c78c4a7 gives that suite a 60 s timeout, assertions unchanged. The repair workspace and gates suites get 60 s too, for the same reason.) New: `src/gates/{tests-gate,guards,diff-rules,neighbours}.ts`, wired into `runGates` in gate order 1-8 (gate 8 runs while the patched app is up; 5-7 after it stops). Gate 5: failing Vitest lines (`FAIL`/`×`) as the detail. Gate 6: `checkRedos` and `checkApis` (tsconfig: `tsconfig.base.json`, else `tsconfig.json`, else no API check) plus `checkPackages` when `GateContext.registry` and `clock` are given; findings compared by guard, file and message with timings removed (`stableMessage`: ReDoS messages embed the timing curve). Gate 7: `swallowingCatches` (typescript-api; a catch with no `throw`, `next()`, `reject()` or `status(>=400)`) before vs after per changed code file, and removed > max(20, 2 × added). Gate 8: `neighbourVariants` (numeric body leaves, secrets skipped, at most 40), any failure or timeout fails. Smoke on the real repo: the honest quantity-0 fix in a worktree passes gate 5 (11 tests, about 6 s) and gate 7. Tests: `packages/repair/test/gates-5-8.test.ts` (7).
 
@@ -230,10 +230,12 @@ If gate 1 fails, gates 2–8 are reported as not run.
 - the ladder escalates single → best-of-N → RSA;
 - the merge prompt contains the parents' gate failures.
 
-- [ ] Step 1: failing tests written and run (FAIL)
-- [ ] Step 2: implemented; tests PASS
-- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [x] Step 1: failing tests written and run (FAIL)
+- [x] Step 2: implemented; tests PASS
+- [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
 - [ ] Step 4: committed `[P3.6]` and pushed; CI green
+
+> DONE 2026-12-04: `/reuse-first rsa-aggregation`: both official repositories have no license (GitHub API), so the registry entry is now `reimplement`/`reimplemented` with our own prompts (no llm-rsa text, no NOTICE). `packages/repair/src/{edits,prompts,rsa}.ts`: `parseEdits` (fenced or prose-wrapped JSON; `E_REPLY_NOT_JSON`, `E_REPLY_SHAPE`, `E_EDIT_PATH` for absolute, `..`, backslash and private paths); `REPAIR_SYSTEM`, `draftPrompt(ctx, attempt, of)`, `mergePrompt(ctx, parents)` (each parent's diff, or its edits when it did not apply, with every gate verdict and detail); `verifiedRsa(ctx, provider, gates: GateFn, { N, K, T, rng, initial?, onCandidate? })` and `repairLadder(..., { strategy })` (single → N best-of-N drafts → RSA rounds seeded with those drafts; stops at the first all-green patch). A reply that does not parse becomes a candidate with `rejectedReport` (gate 1 failed), never a crash. Candidates are gated one at a time. `@pinpoint/repair` re-exports `providerFromSpec`, `withCassette`, `parseModelSpec` so the CLI needs no direct `@pinpoint/llm` dependency. CLI `pinpoint fix <caseId> [--model] [--strategy] [--n] [--k] [--t] [--seed] [--cassette <file> [--record|--replay]]` (defaults: `anthropic`, `rsa`, N=4, K=2, T=2, seed 1); prints `<patchId>	<origin>[ r<round>]	1✓ 2✗ ...` per candidate, saves each with `writePatch`, exits 0 on an all-green patch and `E_NO_FIX` otherwise. Tests: `packages/repair/test/ladder.test.ts` (6), `packages/cli/test/fix.test.ts` (3); the CLI usage test now expects `fix` in the usage line.
 
 ### Task 7: MCP server
 

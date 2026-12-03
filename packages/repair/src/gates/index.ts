@@ -15,5 +15,12 @@ export { type ExecResult, execNode } from './exec';
 export { type GuardGateOptions, guardGate } from './guards';
 export { NEIGHBOUR_VALUES, neighboursGate, neighbourVariants, type Variant } from './neighbours';
 export { writePatch } from './persist';
-export { GATE_NAMES, type GateContext, type GateDeps, patchIdOf, runGates } from './run';
+export {
+  GATE_NAMES,
+  type GateContext,
+  type GateDeps,
+  patchIdOf,
+  rejectedReport,
+  runGates,
+} from './run';
 export { testsGate } from './tests-gate';

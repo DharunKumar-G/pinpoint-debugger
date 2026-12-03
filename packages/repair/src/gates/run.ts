@@ -208,6 +208,15 @@ async function typecheckGate(
   };
 }
 
+/** The report of a candidate that never reached the gates (its reply or edits were rejected). */
+export function rejectedReport(patchId: string, detail: string): GateReport {
+  return {
+    patchId,
+    allGreen: false,
+    results: [{ gate: 1, name: GATE_NAMES[1], pass: false, detail }, ...notRun(2, 8)],
+  };
+}
+
 /** A file's text, or "" when it does not exist (new or deleted in the patch). */
 async function textOf(file: string): Promise<string> {
   return readFile(file, 'utf8').catch(() => '');
