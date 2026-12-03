@@ -156,6 +156,52 @@ export const CaseFileSchema = z.object({
   signature: FailureSignatureSchema.optional(),
 });
 
+/** A candidate fix (patches/<id>.json; the diff also goes to patches/<id>.diff). */
+export const PatchSchema = z.object({
+  /** "p" + the first 8 hex chars of sha256 over the diff. */
+  id: z.string(),
+  /** Unified diff against the project root (git diff format, POSIX paths). */
+  diff: z.string(),
+  origin: z.enum(['single', 'best-of-n', 'rsa']),
+  /** Verified RSA round that produced it (0 = initial population). */
+  round: z.number().int().nonnegative().optional(),
+  /** Ids of the patches it was merged from. */
+  parents: z.array(z.string()).optional(),
+});
+
+/** One gate's verdict on a patch. `detail` holds no ports, absolute paths or timings. */
+export const GateResultSchema = z.object({
+  gate: z.literal([1, 2, 3, 4, 5, 6, 7, 8]),
+  name: z.string(),
+  pass: z.boolean(),
+  detail: z.string().optional(),
+});
+
+/** The eight gates' verdicts on one patch (patches/<id>.gates.json). */
+export const GateReportSchema = z.object({
+  patchId: z.string(),
+  results: z.array(GateResultSchema),
+  allGreen: z.boolean(),
+});
+
+/**
+ * pinpoint.config.json at the project root: how to start the app under test and check a patch.
+ * Commands are arguments to `node` (process.execPath) and run in the project (or worktree) root.
+ */
+export const ProjectConfigSchema = z.object({
+  app: z.object({
+    /** e.g. ["--import", "tsx", "src/main.ts", "--test-mode", "--port", "0"]; "{tmp}" is a scratch dir. */
+    command: z.array(z.string()).min(1),
+    /** A regex matched against each stdout line; its first group is the app's base URL. */
+    ready: z.string(),
+    startTimeoutMs: z.number().int().positive().optional(),
+  }),
+  /** Gate 1's type check, e.g. ["node_modules/typescript/bin/tsc", "--noEmit", "-p", "tsconfig.json"]. */
+  typecheck: z.array(z.string()).min(1).optional(),
+  /** Gate 5's test command; exit code 0 means pass. */
+  tests: z.array(z.string()).min(1).optional(),
+});
+
 export type HttpMethod = z.infer<typeof HttpMethodSchema>;
 export type HttpStep = z.infer<typeof HttpStepSchema>;
 export type UiStep = z.infer<typeof UiStepSchema>;
@@ -172,6 +218,10 @@ export type Isolation = z.infer<typeof IsolationSchema>;
 export type MinimalRecipe = z.infer<typeof MinimalRecipeSchema>;
 export type CaseStatus = z.infer<typeof CaseStatusSchema>;
 export type CaseFile = z.infer<typeof CaseFileSchema>;
+export type Patch = z.infer<typeof PatchSchema>;
+export type GateResult = z.infer<typeof GateResultSchema>;
+export type GateReport = z.infer<typeof GateReportSchema>;
+export type ProjectConfig = z.infer<typeof ProjectConfigSchema>;
 
 /** Validates untrusted input as a Trace; throws on anything that does not match schema v1. */
 export function parseTrace(input: unknown): Trace {

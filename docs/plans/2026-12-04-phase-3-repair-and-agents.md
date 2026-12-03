@@ -102,7 +102,7 @@ vitest.e2e.config.ts (+repair), .github/workflows/ci.yml (+repair, Python and Sc
 - [x] Step 1: failing tests written and run (FAIL)
 - [x] Step 2: implemented; tests PASS
 - [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
-- [ ] Step 4: committed `[P3.1]` and pushed; CI green
+- [x] Step 4: committed `[P3.1]` and pushed; CI green
 
 > DONE 2026-12-04: `packages/llm` with `@anthropic-ai/sdk@1.14.0` and `openai@7.65.0` (registry tooling rows, NOTICES rows). `claude -p` flags checked against Claude Code 2.1.335: `-p --output-format json --model <m> --tools "" --no-session-persistence --strict-mcp-config --system-prompt-file <f>`, prompt on stdin, answer in the JSON field `result`; the provider drops `CLAUDECODE`, `CLAUDE_CODE_ENTRYPOINT` and `CLAUDE_CODE_CHILD_SESSION` so it runs nested in a Claude Code session, and runs in an empty temp folder. A live smoke call answered. Tests: `packages/llm/test/{providers,spec,cassette}.test.ts` (14). The cassette normalises CRLF to LF before keying. `providerFromSpec(spec)` takes no deps (each provider takes its own client/fetch/run for tests). The boundaries test already lists `openai` and `@anthropic-ai/sdk`.
 
@@ -122,10 +122,12 @@ vitest.e2e.config.ts (+repair), .github/workflows/ci.yml (+repair, Python and Sc
 - the budget is respected and the top suspect is kept;
 - the same case gives byte-identical JSON twice.
 
-- [ ] Step 1: failing tests written and run (FAIL)
-- [ ] Step 2: implemented; tests PASS
-- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [x] Step 1: failing tests written and run (FAIL)
+- [x] Step 2: implemented; tests PASS
+- [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
 - [ ] Step 4: committed `[P3.2]` and pushed; CI green
+
+> DONE 2026-12-04: core gains `PatchSchema`, `GateResultSchema` (`gate: z.literal([1..8])`), `GateReportSchema`, `ProjectConfigSchema` (`app.command` node args, `app.ready` regex whose first group is the base URL, optional `typecheck`, `tests`); tests in `packages/core/test/schema.test.ts`. `packages/repair` (subpath export `./gates` reserved for Task 4) with `buildContext(handle, root, { budgetChars = 24_000 })` and `isPrivatePath` (absolute, `..`, `.pinpoint/`, `node_modules/`, `BUGS.md`, `.env*`). Secret keys are redacted in request and response bodies (a login token too). Budget order: lower suspects, then findings, then the top suspect's code trimmed to +-10/5/2 lines. Tests: `packages/repair/test/context.test.ts` (3).
 
 ### Task 3: Workspace: worktree, project config, app launcher [H]
 

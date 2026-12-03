@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { parseTrace, SCHEMA_VERSION } from '../src/index';
+import {
+  GateReportSchema,
+  PatchSchema,
+  ProjectConfigSchema,
+  parseTrace,
+  SCHEMA_VERSION,
+} from '../src/index';
 import valid from './fixtures/trace.valid.json';
 
 describe('schema', () => {
@@ -19,5 +25,29 @@ describe('schema', () => {
   });
   it('pins the schema version', () => {
     expect(SCHEMA_VERSION).toBe(1);
+  });
+});
+
+describe('phase 3 shapes', () => {
+  it('a gate report takes gates 1 to 8 only', () => {
+    const report = {
+      patchId: 'p0123abcd',
+      allGreen: false,
+      results: [
+        { gate: 1, name: 'applies and type-checks', pass: false, detail: 'x.ts:3: TS2304' },
+      ],
+    };
+    expect(GateReportSchema.parse(report)).toEqual(report);
+    expect(() =>
+      GateReportSchema.parse({ ...report, results: [{ gate: 9, name: 'n', pass: true }] }),
+    ).toThrow();
+  });
+
+  it('a patch records where it came from; a project config needs an app command', () => {
+    expect(
+      PatchSchema.parse({ id: 'p1', diff: '', origin: 'rsa', round: 2, parents: ['p0'] }).round,
+    ).toBe(2);
+    expect(() => PatchSchema.parse({ id: 'p1', diff: '', origin: 'magic' })).toThrow();
+    expect(() => ProjectConfigSchema.parse({ app: { command: [], ready: 'x' } })).toThrow();
   });
 });
