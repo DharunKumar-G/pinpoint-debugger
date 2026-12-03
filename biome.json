@@ -10,6 +10,7 @@
     "includes": [
       "**",
       "!**/fixtures",
+      "!e2e/cassettes",
       "!**/__snapshots__",
       "!bench/parity/**/vectors.json",
       "!third_party",

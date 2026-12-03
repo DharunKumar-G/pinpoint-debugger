@@ -12,7 +12,6 @@ import {
 } from '../src/index';
 
 const CTX: RepairContext = {
-  caseId: 'c-1',
   signature: {
     kind: 'exception',
     type: 'TypeError',

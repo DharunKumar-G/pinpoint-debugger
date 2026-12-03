@@ -8,6 +8,7 @@ import {
   type FailureSignature,
   type Finding,
   FindingSchema,
+  type HttpStep,
   type Isolation,
   IsolationSchema,
   isSecretKey,
@@ -17,15 +18,22 @@ import {
   type Step,
   stableStringify,
   TraceSchema,
+  type UiStep,
 } from '@pinpoint/core';
 import { type ContextEntry, contextPack } from '@pinpoint/localize';
 import type { z } from 'zod';
 
+/** A recipe step without its time: `t` is wall-clock dependent and means nothing to a model. */
+export type ContextStep = Omit<HttpStep, 't'> | Omit<UiStep, 't'>;
+
+/**
+ * The evidence a model sees. Nothing in it depends on when or where the case was recorded (no
+ * case id, no step times), so the same case always gives the same prompt and cassettes replay.
+ */
 export type RepairContext = {
-  caseId: string;
   signature: FailureSignature;
   /** The minimal recipe (or the whole trace before a shrink), secrets redacted. */
-  recipe: Step[];
+  recipe: ContextStep[];
   /** Top suspects with their code, most suspicious first. */
   suspects: ContextEntry[];
   isolation?: Isolation;
@@ -80,7 +88,6 @@ export async function buildContext(
   );
 
   const ctx: RepairContext = {
-    caseId: handle.id,
     signature,
     recipe: (minimal?.steps ?? trace.steps).map(redactStep),
     suspects,
@@ -107,17 +114,18 @@ async function fitBudget(ctx: RepairContext, root: string, budget: number): Prom
   return fitted;
 }
 
-function redactStep(step: Step): Step {
-  if (step.kind !== 'http') return step;
+function redactStep(step: Step): ContextStep {
+  const { t: _t, ...rest } = step;
+  if (rest.kind !== 'http') return rest;
   return {
-    ...step,
-    ...(step.body === undefined ? {} : { body: redact(step.body) }),
-    ...(step.response === undefined
+    ...rest,
+    ...(rest.body === undefined ? {} : { body: redact(rest.body) }),
+    ...(rest.response === undefined
       ? {}
       : {
           response: {
-            ...step.response,
-            ...(step.response.body === undefined ? {} : { body: redact(step.response.body) }),
+            ...rest.response,
+            ...(rest.response.body === undefined ? {} : { body: redact(rest.response.body) }),
           },
         }),
   };

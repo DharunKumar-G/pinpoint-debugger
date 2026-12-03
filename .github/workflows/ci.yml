@@ -40,6 +40,12 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e --project spine
       - run: pnpm e2e --project localize
+      # Gate M3 replays LLM cassettes (no model is called) and runs Schemathesis as a subprocess.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install schemathesis==4.34.4
+      - run: pnpm e2e --project repair
 
   vscode:
     strategy:

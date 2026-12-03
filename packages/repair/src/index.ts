@@ -7,7 +7,13 @@ export {
   withCassette,
 } from '@pinpoint/llm';
 export { CONFIG_FILE, loadProjectConfig } from './config';
-export { buildContext, isPrivatePath, REDACTED, type RepairContext } from './context';
+export {
+  buildContext,
+  type ContextStep,
+  isPrivatePath,
+  REDACTED,
+  type RepairContext,
+} from './context';
 export { parseEdits } from './edits';
 export { draftPrompt, mergePrompt, type ParentPatch, REPAIR_SYSTEM } from './prompts';
 export {

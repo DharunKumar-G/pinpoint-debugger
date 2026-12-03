@@ -106,6 +106,12 @@ describe('buildContext', () => {
     expect(small.suspects[0]?.snippet).toContain('billable.reduce((a, b)');
   });
 
+  it('buildContext: nothing time-dependent (case id, step times) reaches the prompt', async () => {
+    const text = stableStringify(await buildContext(handle, ROOT));
+    expect(text).not.toContain(handle.id);
+    expect(text).not.toMatch(/"t":/);
+  });
+
   it('buildContext: the same case gives byte-identical JSON twice', async () => {
     const a = stableStringify(await buildContext(handle, ROOT));
     const b = stableStringify(await buildContext(handle, ROOT));
