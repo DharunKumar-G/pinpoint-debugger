@@ -1,0 +1,10 @@
+{
+  "name": "shopzero",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "5.3.0",
+    "express-slugify-utils": "^2.1.0",
+    "zod": "4.6.7"
+  }
+}

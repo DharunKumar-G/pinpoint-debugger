@@ -430,7 +430,7 @@ The demo rules apply (`.claude/rules/demo-app.md`): no comment or name in `src/`
   - `fixtures/ai-diff/slugs.ts` imports `slugify` from a package that does not exist on npm (`express-slugify-utils`), and `fixtures/ai-diff/package.json` lists it as a dependency. Never install it.
   - `fixtures/ai-diff/orders.ts` uses Express APIs that do not exist: `express.Router({ caseInsensitive: true })` (the real option is `caseSensitive`) and `res.sendJson(...)` (the real method is `json`).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 it('logs in the demo user', async () => {
@@ -444,24 +444,26 @@ it('answers a short non-matching email quickly in both modes', async () => {
 });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm test demo/shopzero`
 Expected: FAIL, `/api/login` answers 404.
 
-- [ ] **Step 3: Implement `auth.ts`, the route, the fixtures and the answer key**
+- [x] **Step 3: Implement `auth.ts`, the route, the fixtures and the answer key**
 
-- [ ] **Step 4: Run the tests and the check**
+- [x] **Step 4: Run the tests and the check**
 
 Run: `pnpm test demo/shopzero` then `pnpm check` (Biome lints the fixtures; `tsc` must not see them)
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add demo
 git commit -m "feat(demo): login regex, hallucinated import and API fixtures [P2.5]"
 ```
+
+> DONE 2026-12-03. Notes: the demo password is exported as `DEMO_PASSWORD` from `auth.ts` (with `DEMO_EMAIL`) for the tests. Biome does not lint the fixtures (`**/fixtures` has been excluded since Phase 1, so Step 4's remark does not apply); `tsc` does not see them. `express-slugify-utils` was checked to be absent from npm on 2026-12-03 (404). Measured in a subprocess: the buggy regex takes 6.6 ms at 18 local-part characters and 383 ms at 24; the fixed one takes under 1 ms at 100,000.
 
 ---
 

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { type AppOptions, type RunningApp, startShopZero } from '../src/app';
+import { DEMO_EMAIL, DEMO_PASSWORD } from '../src/auth';
 
 type Json = Record<string, unknown>;
 
@@ -120,5 +121,48 @@ describe('shopzero', () => {
     await fetch(`${app.url}/__pinpoint/reset`, { method: 'POST' });
     expect(await flaky()).toBe(200);
     expect(await flaky()).toBe(500);
+  });
+
+  it('logs in the demo user', async () => {
+    const res = await fetch(
+      `${app.url}/api/login`,
+      jsonInit('POST', { email: DEMO_EMAIL, password: DEMO_PASSWORD }),
+    );
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ userId: 'u1' });
+  });
+
+  it('rejects a wrong password and a malformed email', async () => {
+    const wrong = await fetch(
+      `${app.url}/api/login`,
+      jsonInit('POST', { email: DEMO_EMAIL, password: 'not-it' }),
+    );
+    expect(wrong.status).toBe(401);
+    expect(await wrong.json()).toEqual({ error: 'BAD_CREDENTIALS' });
+    const malformed = await fetch(
+      `${app.url}/api/login`,
+      jsonInit('POST', { email: 'not-an-email', password: DEMO_PASSWORD }),
+    );
+    expect(malformed.status).toBe(400);
+    expect(await malformed.json()).toEqual({ error: 'BAD_EMAIL' });
+    const missing = await fetch(`${app.url}/api/login`, jsonInit('POST', {}));
+    expect(missing.status).toBe(400);
+  });
+
+  it('answers a short non-matching email quickly in both modes', async () => {
+    // Never send long inputs here: the app runs in this process.
+    const fixedApp = await start({ fixed: true });
+    for (const target of [app, fixedApp]) {
+      const res = await fetch(
+        `${target.url}/api/login`,
+        jsonInit('POST', { email: 'aaaaaaaaaa!', password: 'x' }),
+      );
+      expect(res.status).toBe(400);
+      const ok = await fetch(
+        `${target.url}/api/login`,
+        jsonInit('POST', { email: DEMO_EMAIL, password: DEMO_PASSWORD }),
+      );
+      expect(ok.status).toBe(200);
+    }
   });
 });

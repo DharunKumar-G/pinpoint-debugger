@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import express, { type ErrorRequestHandler, type Express, type RequestHandler } from 'express';
+import { login } from './auth';
 import { listProducts } from './catalog';
 import { checkout } from './checkout';
 import { HttpError } from './errors';
@@ -79,6 +80,10 @@ export function createApp(opts: AppOptions): Express {
   app.post('/api/checkout', (req, res) => {
     const cartId = stringField(bodyOf(req.body).cartId);
     res.json(checkout(store, cartId, { fixed }));
+  });
+  app.post('/api/login', (req, res) => {
+    const body = bodyOf(req.body);
+    res.json(login(body.email, body.password, { fixed }));
   });
 
   if (opts.testMode && opts.recorder) {
