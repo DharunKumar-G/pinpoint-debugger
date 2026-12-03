@@ -7,6 +7,7 @@ import type { Finding, RankedLine } from '@pinpoint/core';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { rpcClient } from '../src/client';
 import { findingDiagnostics } from '../src/model/diagnostics';
+import { fixItems } from '../src/model/fixes';
 import { heatColor } from '../src/model/heat';
 import { suspectItems } from '../src/model/suspects';
 
@@ -110,5 +111,41 @@ describe('RPC client', () => {
     const pending = client.request('cases.list');
     fromServer.end();
     await expect(pending).rejects.toThrow(/closed/);
+  });
+});
+
+describe('verified fixes', () => {
+  const report = (patchId: string, pass: boolean) => ({
+    patchId,
+    allGreen: pass,
+    results: [1, 2, 3, 4, 5, 6, 7, 8].map((gate) => ({
+      gate: gate as 1,
+      name: `gate ${gate}`,
+      pass: pass || gate !== 4,
+    })),
+  });
+  const diff = [
+    'diff --git a/src/x.ts b/src/x.ts',
+    '--- a/src/x.ts',
+    '+++ b/src/x.ts',
+    '@@ -1 +1 @@',
+    '-a',
+    '+b',
+    '',
+  ].join(String.fromCharCode(10));
+
+  it('offers only all-green patches, with their 8-gate checklist and changed files', () => {
+    const items = fixItems([
+      { patch: { id: 'pgreen', diff, origin: 'rsa', round: 1 }, report: report('pgreen', true) },
+      { patch: { id: 'pred', diff, origin: 'single' }, report: report('pred', false) },
+    ]);
+    expect(items).toEqual([
+      {
+        patchId: 'pgreen',
+        label: 'pgreen',
+        description: 'rsa round 1 · src/x.ts',
+        detail: '✓1 ✓2 ✓3 ✓4 ✓5 ✓6 ✓7 ✓8',
+      },
+    ]);
   });
 });

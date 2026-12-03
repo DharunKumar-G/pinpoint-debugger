@@ -1,13 +1,20 @@
+import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { readdir } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
 import {
+  type CaseHandle,
   type CaseStore,
+  GateReportSchema,
   MinimalRecipeSchema,
   openCaseStore,
+  PatchSchema,
+  PinpointError,
   RankedLineSchema,
   TraceSchema,
 } from '@pinpoint/core';
+import { changedFiles, patchIdOf } from '@pinpoint/repair/gates';
 import { z } from 'zod';
 import type { CliIO } from '../main';
 import {
@@ -23,6 +30,7 @@ import { GUARDS, runGuards } from './guard';
 import { localizeStored } from './localize';
 
 const CaseParams = z.object({ id: z.string() });
+const ApplyParams = z.object({ id: z.string(), patchId: z.string().regex(/^[A-Za-z0-9_-]+$/) });
 const LocalizeParams = z.object({
   id: z.string(),
   baseUrl: z.string(),
@@ -37,7 +45,7 @@ const GuardParams = z.object({
 /**
  * The engine server: JSON-RPC 2.0, one JSON object per line in and out, over the cases in
  * `<cwd>/.pinpoint`. Methods: cases.list, case.get { id }, case.localize { id, baseUrl, mode?,
- * root? }, guard.run { paths, only? }. Requests run concurrently; a request without an id is a
+ * root? }, guard.run { paths, only? }, case.patches { id }, patch.apply { id, patchId }. Requests run concurrently; a request without an id is a
  * notification and gets no reply. Resolves when the input ends and every request has answered.
  */
 export async function serve(
@@ -101,7 +109,64 @@ async function call(
       const { paths, only } = paramsOf(GuardParams, params);
       return runGuards(paths, only ?? GUARDS, io.cwd);
     }
+    case 'case.patches':
+      return patchesOf(await store.get(paramsOf(CaseParams, params).id));
+    case 'patch.apply': {
+      const { id, patchId } = paramsOf(ApplyParams, params);
+      return applyPatch(await store.get(id), patchId, io.cwd);
+    }
     default:
       throw new MethodNotFound(`Method not found: ${method}`);
   }
+}
+
+/** Every saved patch of a case with its gate report, in patch id order. */
+async function patchesOf(handle: CaseHandle) {
+  const names = await readdir(join(handle.dir, 'patches')).catch(() => [] as string[]);
+  const ids = names
+    .filter((name) => name.endsWith('.gates.json'))
+    .map((name) => name.slice(0, -11));
+  return Promise.all(
+    ids.sort().map(async (patchId) => ({
+      patch: await handle.read(`patches/${patchId}.json`, PatchSchema),
+      report: await handle.read(`patches/${patchId}.gates.json`, GateReportSchema),
+    })),
+  );
+}
+
+/**
+ * Applies a saved patch to the working tree with `git apply`, only if every gate passed and the
+ * diff is still the one the gates checked (its id is a hash of the diff). The case becomes fixed.
+ */
+async function applyPatch(handle: CaseHandle, patchId: string, cwd: string) {
+  const patch = await handle.read(`patches/${patchId}.json`, PatchSchema);
+  const report = await handle.read(`patches/${patchId}.gates.json`, GateReportSchema);
+  if (!report.allGreen || report.patchId !== patchId) {
+    throw new PinpointError('E_PATCH_NOT_GREEN', `patch ${patchId} did not pass every gate`);
+  }
+  if (patchIdOf(patch.diff) !== patchId) {
+    throw new PinpointError(
+      'E_PATCH_CHANGED',
+      `patch ${patchId} is not the diff the gates checked`,
+    );
+  }
+  await gitApply(cwd, patch.diff);
+  await handle.setStatus('fixed');
+  return { applied: patchId, files: changedFiles(patch.diff) };
+}
+
+function gitApply(cwd: string, diff: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const child = execFile(
+      'git',
+      ['-c', 'core.autocrlf=false', 'apply', '--whitespace=nowarn', '-'],
+      // Paths are relative to the project folder even when it sits inside another repository.
+      { cwd, windowsHide: true, env: { ...process.env, GIT_CEILING_DIRECTORIES: dirname(cwd) } },
+      (error, _stdout, stderr) => {
+        if (error) reject(new PinpointError('E_PATCH_APPLY', `git apply failed: ${stderr.trim()}`));
+        else resolve();
+      },
+    );
+    child.stdin?.end(diff, 'utf8');
+  });
 }

@@ -3,10 +3,17 @@
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { type Finding, projectPath, type RankedLine } from '@pinpoint/core';
+import {
+  type Finding,
+  type GateReport,
+  type Patch,
+  projectPath,
+  type RankedLine,
+} from '@pinpoint/core';
 import * as vscode from 'vscode';
 import { connect, type RpcClient } from './client';
 import { findingDiagnostics } from './model/diagnostics';
+import { fixItems } from './model/fixes';
 import { heatColor } from './model/heat';
 import { type SuspectItem, suspectItems } from './model/suspects';
 
@@ -177,6 +184,37 @@ export function activate(context: vscode.ExtensionContext): PinpointApi {
         );
       }
       return findings.length;
+    },
+    'pinpoint.applyVerifiedFix': async (patchId?: unknown) => {
+      if (!(await ensureCase()) || caseId === undefined) return undefined;
+      const id = caseId;
+      const items = fixItems(
+        await engine().request<{ patch: Patch; report: GateReport }[]>('case.patches', { id }),
+      );
+      if (items.length === 0) {
+        void vscode.window.showInformationMessage(
+          `Pinpoint: no patch for ${id} passed all eight gates yet. Run: pinpoint fix ${id}`,
+        );
+        return undefined;
+      }
+      const chosen =
+        typeof patchId === 'string'
+          ? items.find((item) => item.patchId === patchId)
+          : await vscode.window.showQuickPick(items, {
+              placeHolder: 'Apply a verified fix (every gate passed)',
+            });
+      if (chosen === undefined) {
+        if (typeof patchId === 'string') throw new Error(`${patchId} is not a verified fix`);
+        return undefined;
+      }
+      const result = await engine().request<{ applied: string; files: string[] }>('patch.apply', {
+        id,
+        patchId: chosen.patchId,
+      });
+      void vscode.window.showInformationMessage(
+        `Pinpoint: applied ${result.applied} to ${result.files.join(', ')}`,
+      );
+      return result.applied;
     },
   };
   for (const [name, run] of Object.entries(commands)) {

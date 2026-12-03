@@ -1,7 +1,7 @@
 // Runs inside VS Code (pnpm --filter @pinpoint/vscode test:vscode) on the fixture workspace:
 // a copy of the ShopZero sources and one localized case. A small runner with node:assert.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as vscode from 'vscode';
 
@@ -14,6 +14,7 @@ const COMMANDS = [
   'pinpoint.showHeatmap',
   'pinpoint.jumpToBug',
   'pinpoint.runGuards',
+  'pinpoint.applyVerifiedFix',
 ];
 type Api = {
   currentCase(): string | undefined;
@@ -73,6 +74,37 @@ it('runGuards shows the login regex as an error', async () => {
   assert.equal(diagnostic?.severity, vscode.DiagnosticSeverity.Error);
   assert.equal(diagnostic?.source, 'pinpoint');
   assert.match(diagnostic?.message ?? '', /exponential/);
+});
+
+it('applyVerifiedFix applies the all-green patch and marks the case fixed', async () => {
+  const cases = join(workspaceRoot(), '.pinpoint', 'cases');
+  const [caseId] = readdirSync(cases);
+  assert.ok(caseId);
+  const patchId = readdirSync(join(cases, caseId, 'patches'))
+    .find((name) => name.endsWith('.gates.json'))
+    ?.slice(0, -'.gates.json'.length);
+  assert.ok(patchId, 'the fixture case has a patch');
+  const checkout = join(workspaceRoot(), 'demo', 'shopzero', 'src', 'checkout.ts');
+  const caseFile = join(cases, caseId, 'case.json');
+  const before = readFileSync(checkout, 'utf8');
+  const caseBefore = readFileSync(caseFile, 'utf8');
+  try {
+    const applied = await vscode.commands.executeCommand<string>(
+      'pinpoint.applyVerifiedFix',
+      patchId,
+    );
+    assert.equal(applied, patchId);
+    const after = readFileSync(checkout, 'utf8');
+    assert.ok(
+      after.includes('  if (billable.length === 0) throw'),
+      'the guard is now unconditional',
+    );
+    assert.ok(!after.includes('opts.fixed && billable.length === 0'));
+    assert.equal(JSON.parse(readFileSync(caseFile, 'utf8')).status, 'fixed');
+  } finally {
+    writeFileSync(checkout, before);
+    writeFileSync(caseFile, caseBefore);
+  }
 });
 
 export async function run(): Promise<void> {

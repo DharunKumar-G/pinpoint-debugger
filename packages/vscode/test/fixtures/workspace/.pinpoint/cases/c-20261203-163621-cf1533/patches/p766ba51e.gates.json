@@ -1,0 +1,46 @@
+{
+  "allGreen": true,
+  "patchId": "p766ba51e",
+  "results": [
+    {
+      "gate": 1,
+      "name": "applies and type-checks",
+      "pass": true
+    },
+    {
+      "gate": 2,
+      "name": "minimal recipe passes",
+      "pass": true
+    },
+    {
+      "gate": 3,
+      "name": "original recording passes",
+      "pass": true
+    },
+    {
+      "gate": 4,
+      "name": "passing runs unchanged",
+      "pass": true
+    },
+    {
+      "gate": 5,
+      "name": "existing tests pass",
+      "pass": true
+    },
+    {
+      "gate": 6,
+      "name": "no new guard findings",
+      "pass": true
+    },
+    {
+      "gate": 7,
+      "name": "no swallowed errors or large deletions",
+      "pass": true
+    },
+    {
+      "gate": 8,
+      "name": "neighbouring inputs do not crash",
+      "pass": true
+    }
+  ]
+}

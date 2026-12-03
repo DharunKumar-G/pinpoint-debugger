@@ -1,10 +1,11 @@
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PassThrough } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { type CaseStore, openCaseStore } from '@pinpoint/core';
 import { pinpointRecorder } from '@pinpoint/recorder';
+import { patchIdOf } from '@pinpoint/repair/gates';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startShopZero } from '../../../demo/shopzero/src/app';
 import { serve } from '../src/commands/serve';
@@ -170,4 +171,95 @@ describe('pinpoint serve', () => {
       await repo.close();
     }
   }, 60_000);
+});
+
+describe('pinpoint serve: verified fixes', () => {
+  const ORIGINAL = 'one\ntwo\n';
+  const DIFF = [
+    'diff --git a/src/a.txt b/src/a.txt',
+    '--- a/src/a.txt',
+    '+++ b/src/a.txt',
+    '@@ -1,2 +1,2 @@',
+    ' one',
+    '-two',
+    '+TWO',
+    '',
+  ].join(NEWLINE);
+  let dir: string;
+  let caseId: string;
+
+  async function writePatchFiles(id: string, diff: string, allGreen: boolean) {
+    const handle = await openCaseStore(join(dir, '.pinpoint')).get(caseId);
+    await handle.write(`patches/${id}.json`, { id, diff, origin: 'rsa', round: 1 });
+    await handle.write(`patches/${id}.gates.json`, {
+      patchId: id,
+      allGreen,
+      results: [{ gate: 1, name: 'applies and type-checks', pass: allGreen }],
+    });
+  }
+
+  beforeAll(async () => {
+    dir = await mkdtemp(join(tmpdir(), 'serve-fix-'));
+    const store = openCaseStore(join(dir, '.pinpoint'));
+    const trace = {
+      schemaVersion: 1 as const,
+      sessionId: 's',
+      app: { name: 'a', baseUrl: 'x' },
+      steps: [],
+      deps: {},
+    };
+    caseId = (await store.create(trace)).id;
+    await mkdir(join(dir, 'src'), { recursive: true });
+    await writeFile(join(dir, 'src', 'a.txt'), ORIGINAL);
+    await writePatchFiles(patchIdOf(DIFF), DIFF, true);
+    await writePatchFiles('pred', DIFF, false);
+    await writePatchFiles('ptampered', DIFF, true);
+  });
+  afterAll(async () => {
+    await rm(dir, { recursive: true, force: true });
+  });
+
+  it('case.patches lists each patch with its gate report', async () => {
+    const server = startServer(dir);
+    try {
+      const reply = await server.rpc({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'case.patches',
+        params: { id: caseId },
+      });
+      const list = reply.result as { patch: { id: string }; report: { allGreen: boolean } }[];
+      expect(list.map((p) => [p.patch.id, p.report.allGreen]).sort()).toEqual(
+        [
+          [patchIdOf(DIFF), true],
+          ['pred', false],
+          ['ptampered', true],
+        ].sort(),
+      );
+    } finally {
+      await server.close();
+    }
+  });
+
+  it('patch.apply refuses a red or changed patch, applies an all-green one and marks the case fixed', async () => {
+    const server = startServer(dir);
+    try {
+      const apply = (id: number, patchId: string) =>
+        server.rpc({ jsonrpc: '2.0', id, method: 'patch.apply', params: { id: caseId, patchId } });
+      expect(await apply(2, 'pred')).toMatchObject({
+        error: { data: { code: 'E_PATCH_NOT_GREEN' } },
+      });
+      expect(await apply(3, 'ptampered')).toMatchObject({
+        error: { data: { code: 'E_PATCH_CHANGED' } },
+      });
+      expect(await readFile(join(dir, 'src', 'a.txt'), 'utf8')).toBe(ORIGINAL);
+      const ok = await apply(4, patchIdOf(DIFF));
+      expect(ok.result).toEqual({ applied: patchIdOf(DIFF), files: ['src/a.txt'] });
+      expect(await readFile(join(dir, 'src', 'a.txt'), 'utf8')).toBe('one\nTWO\n');
+      const meta = await (await openCaseStore(join(dir, '.pinpoint')).get(caseId)).meta();
+      expect(meta.status).toBe('fixed');
+    } finally {
+      await server.close();
+    }
+  });
 });

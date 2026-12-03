@@ -31,6 +31,10 @@
       {
         "command": "pinpoint.runGuards",
         "title": "Pinpoint: Run Guards"
+      },
+      {
+        "command": "pinpoint.applyVerifiedFix",
+        "title": "Pinpoint: Apply Verified Fix"
       }
     ],
     "views": {

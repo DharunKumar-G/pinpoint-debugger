@@ -1,0 +1,7 @@
+{
+  "diff": "diff --git a/demo/shopzero/src/checkout.ts b/demo/shopzero/src/checkout.ts\nindex 8d81341..9ef0805 100644\n--- a/demo/shopzero/src/checkout.ts\n+++ b/demo/shopzero/src/checkout.ts\n@@ -12,7 +12,7 @@ export function checkout(store: Store, cartId: string, opts: { fixed: boolean })\n   const billable = cart.items\n     .filter((item) => item.qty > 0)\n     .map((item) => ({ ...getProduct(item.productId), qty: item.qty }));\n-  if (opts.fixed && billable.length === 0) throw new HttpError(400, 'EMPTY_CART');\n+  if (billable.length === 0) throw new HttpError(400, 'EMPTY_CART');\n \n   const heaviest = billable.reduce((a, b) => (b.weight > a.weight ? b : a));\n   const itemCount = billable.reduce((count, item) => count + item.qty, 0);\n",
+  "id": "p766ba51e",
+  "origin": "rsa",
+  "parents": [],
+  "round": 1
+}

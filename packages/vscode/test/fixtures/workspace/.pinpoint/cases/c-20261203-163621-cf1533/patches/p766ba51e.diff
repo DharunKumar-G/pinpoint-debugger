@@ -1,0 +1,13 @@
+diff --git a/demo/shopzero/src/checkout.ts b/demo/shopzero/src/checkout.ts
+index 8d81341..9ef0805 100644
+--- a/demo/shopzero/src/checkout.ts
++++ b/demo/shopzero/src/checkout.ts
+@@ -12,7 +12,7 @@ export function checkout(store: Store, cartId: string, opts: { fixed: boolean })
+   const billable = cart.items
+     .filter((item) => item.qty > 0)
+     .map((item) => ({ ...getProduct(item.productId), qty: item.qty }));
+-  if (opts.fixed && billable.length === 0) throw new HttpError(400, 'EMPTY_CART');
++  if (billable.length === 0) throw new HttpError(400, 'EMPTY_CART');
+ 
+   const heaviest = billable.reduce((a, b) => (b.weight > a.weight ? b : a));
+   const itemCount = billable.reduce((count, item) => count + item.qty, 0);

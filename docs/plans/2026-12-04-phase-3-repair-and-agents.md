@@ -319,7 +319,7 @@ The live Schemathesis run against ShopZero is in the `repair` e2e project, and C
 - [x] Step 1: failing tests written and run (FAIL)
 - [x] Step 2: implemented; tests PASS
 - [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
-- [ ] Step 4: committed `[P3.9]` and pushed; CI green
+- [x] Step 4: committed `[P3.9]` and pushed; CI green
 
 > DONE 2026-12-04: ShopZero: second user `buyer@shopzero.test` (`BUYER_EMAIL`, `BUYER_PASSWORD`, user `u2`); `POST /api/login` answers `{ userId, token }` with counter tokens `t1, t2, ...` (`Store.createSession`, cleared by reset); checkout records the signed-in caller as the order's `userId` (`Store.setOwner`; `checkout.ts` unchanged); `GET /api/orders/:orderId` answers 401 `SIGN_IN_REQUIRED` without a valid token, 404 `ORDER_NOT_FOUND` for an unknown id, and with `--fixed` 404 unless the caller owns the order. BUGS.md bug 5 documented (status planted). Tests: `app.test.ts` (login token, own order, 401, 404), `modes.test.ts` (another user's order: 200 default, 404 fixed). `packages/explore/src/cross-user.ts`: `crossUserCheck(spec, target, users: UserSpec[], { trace, timeoutMs? }) → AccessViolation[]` (resets, signs users in through `login: { path, body, token: <pointer>, header?, prefix? }` or fixed `headers`, replays the trace as the first user with `headers` + `keepResponses`, then reads every GET route whose path parameters the session bound as each other user; a 2xx with an equal body is a violation; `E_USERS`, `E_LOGIN`). CLI: `pinpoint explore ... [--trace trace.json]... [--users users.json] [--skip-fuzz]` (traces from cases plus `--trace` files; option values may be repeated). Live smoke: the CLI against a ShopZero process prints `access GET /api/orders/{orderId} demo read buyer's /api/orders/o1 (200)`. Tests: `packages/explore/test/cross-user.test.ts` (3).
 
@@ -336,10 +336,12 @@ The live Schemathesis run against ShopZero is in the `repair` e2e project, and C
 - the serve test for `patch.apply` refuses a red patch;
 - the VS Code suite: the command applies the fixture patch and the file changes (5 of 5 tests).
 
-- [ ] Step 1: failing tests written and run (FAIL)
-- [ ] Step 2: implemented; tests PASS
-- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [x] Step 1: failing tests written and run (FAIL)
+- [x] Step 2: implemented; tests PASS
+- [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
 - [ ] Step 4: committed `[P3.10]` and pushed; CI green
+
+> DONE 2026-12-04: engine server methods `case.patches { id }` (every saved patch with its `GateReport`) and `patch.apply { id, patchId }`: refuses unless the report is all green (`E_PATCH_NOT_GREEN`) and the diff still hashes to the patch id the gates checked (`E_PATCH_CHANGED`), then `git -c core.autocrlf=false apply` in the project folder with `GIT_CEILING_DIRECTORIES` set to its parent (so a project inside another repository, like the fixture workspace, gets paths relative to itself; without it git silently skips them), sets the case status `fixed` and answers `{ applied, files }`. VS Code: `src/model/fixes.ts` `fixItems` (only all-green 8-gate reports; label, origin and round with changed files, checklist `✓1 ... ✓8`); command `pinpoint.applyVerifiedFix [patchId]` (QuickPick without an argument). The fixture case has `patches/p766ba51e.{json,diff,gates.json}`: the real quantity-0 diff from `withWorkspace`, with a hand-made all-green report (README there). Tests: `packages/vscode/test/model.test.ts` (+1), `packages/cli/test/serve.test.ts` (+2), VS Code suite 5 of 5 (the new test restores `checkout.ts` and `case.json`).
 
 ### Task 11: Gate M3: record cassettes, e2e, CI
 
