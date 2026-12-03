@@ -719,5 +719,16 @@ entries:
         license: MIT
         license_checked: true
     decision: use
-    status: candidate
-    spike_log: []
+    decision_reason: >-
+      The official SDK (McpServer.registerTool with zod input shapes, StdioServerTransport; InMemoryTransport and
+      Client for tests). packages/mcp wraps Pinpoint's package functions as the seven tools of TECHNICAL_PLAN §3.5;
+      none calls a model.
+    version: 1.32.2
+    status: adopted
+    spike_log:
+      - date: 2026-12-04
+        tried: "@modelcontextprotocol/sdk@1.32.2 (MIT, released 2026-10-23; peer zod ^3.25 || ^4.0 works with our zod 4.6.7)"
+        command: "pnpm --filter @pinpoint/mcp add --save-exact @modelcontextprotocol/sdk@1.32.2"
+        result: >-
+          In-memory client lists the 7 tools and calls them (packages/mcp/test/mcp.test.ts); a StdioClientTransport
+          spawning `pinpoint mcp` lists them over real stdio and exits cleanly.

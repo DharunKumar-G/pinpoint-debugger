@@ -233,7 +233,7 @@ If gate 1 fails, gates 2–8 are reported as not run.
 - [x] Step 1: failing tests written and run (FAIL)
 - [x] Step 2: implemented; tests PASS
 - [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
-- [ ] Step 4: committed `[P3.6]` and pushed; CI green
+- [x] Step 4: committed `[P3.6]` and pushed; CI green
 
 > DONE 2026-12-04: `/reuse-first rsa-aggregation`: both official repositories have no license (GitHub API), so the registry entry is now `reimplement`/`reimplemented` with our own prompts (no llm-rsa text, no NOTICE). `packages/repair/src/{edits,prompts,rsa}.ts`: `parseEdits` (fenced or prose-wrapped JSON; `E_REPLY_NOT_JSON`, `E_REPLY_SHAPE`, `E_EDIT_PATH` for absolute, `..`, backslash and private paths); `REPAIR_SYSTEM`, `draftPrompt(ctx, attempt, of)`, `mergePrompt(ctx, parents)` (each parent's diff, or its edits when it did not apply, with every gate verdict and detail); `verifiedRsa(ctx, provider, gates: GateFn, { N, K, T, rng, initial?, onCandidate? })` and `repairLadder(..., { strategy })` (single → N best-of-N drafts → RSA rounds seeded with those drafts; stops at the first all-green patch). A reply that does not parse becomes a candidate with `rejectedReport` (gate 1 failed), never a crash. Candidates are gated one at a time. `@pinpoint/repair` re-exports `providerFromSpec`, `withCassette`, `parseModelSpec` so the CLI needs no direct `@pinpoint/llm` dependency. CLI `pinpoint fix <caseId> [--model] [--strategy] [--n] [--k] [--t] [--seed] [--cassette <file> [--record|--replay]]` (defaults: `anthropic`, `rsa`, N=4, K=2, T=2, seed 1); prints `<patchId>	<origin>[ r<round>]	1✓ 2✗ ...` per candidate, saves each with `writePatch`, exits 0 on an all-green patch and `E_NO_FIX` otherwise. Tests: `packages/repair/test/ladder.test.ts` (6), `packages/cli/test/fix.test.ts` (3); the CLI usage test now expects `fix` in the usage line.
 
@@ -257,10 +257,12 @@ Each tool's input is validated with zod. Errors come back as MCP tool errors car
 
 The real `verify_patch` run is in the M3 e2e test.
 
-- [ ] Step 1: failing tests written and run (FAIL)
-- [ ] Step 2: implemented; tests PASS
-- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [x] Step 1: failing tests written and run (FAIL)
+- [x] Step 2: implemented; tests PASS
+- [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
 - [ ] Step 4: committed `[P3.7]` and pushed; CI green
+
+> DONE 2026-12-04: `packages/mcp` with `@modelcontextprotocol/sdk@1.32.2` (registry `mcp-server` → `adopted`, NOTICES row). `createPinpointMcpServer({ root, casesRoot?, baseUrl?, registry?, clock? })` registers `get_case`, `reproduce`, `shrink`, `localize`, `check_imports`, `check_regex`, `verify_patch` (zod input shapes; results as JSON text; errors as MCP tool errors `<code>: <message>`; paths outside the root → `E_PATH`). Change from the plan: `verify_patch` returns the `GateReport` but does not write a `patches/` entry (`Patch.origin` has no value for an outside agent's patch, and adding one would change a case-file shape). `serveMcpStdio` resolves when the client closes or stdin ends. CLI `pinpoint mcp [--base-url <url>]`; usage line now lists `mcp`. Smoke: an SDK `StdioClientTransport` spawning `pinpoint mcp` lists the 7 tools, runs `check_regex`, and the server exits with empty stderr. Tests: `packages/mcp/test/mcp.test.ts` (5).
 
 ### Task 8: Explorer: spec inference, Schemathesis subprocess, failures imported as cases
 

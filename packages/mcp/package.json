@@ -1,0 +1,18 @@
+{
+  "name": "@pinpoint/mcp",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@pinpoint/core": "workspace:*",
+    "@pinpoint/guards": "workspace:*",
+    "@pinpoint/localize": "workspace:*",
+    "@pinpoint/repair": "workspace:*",
+    "@pinpoint/replay": "workspace:*",
+    "@pinpoint/shrink": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

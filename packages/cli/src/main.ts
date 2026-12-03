@@ -6,6 +6,7 @@ import { exportCommand } from './commands/export';
 import { fixCommand } from './commands/fix';
 import { GUARDS, type GuardName, guardCommand } from './commands/guard';
 import { localizeCommand } from './commands/localize';
+import { mcpCommand } from './commands/mcp';
 import { serve } from './commands/serve';
 import { showCommand } from './commands/show';
 import { shrinkCommand } from './commands/shrink';
@@ -21,7 +22,7 @@ export type CliIO = {
 };
 
 const USAGE = [
-  'usage: pinpoint <cases|show|shrink|export|localize|guard|serve|fix> ...',
+  'usage: pinpoint <cases|show|shrink|export|localize|guard|serve|fix|mcp> ...',
   '  pinpoint cases',
   '  pinpoint show <caseId>',
   '  pinpoint shrink <caseId> --base-url <url> [--mode http|ui] [--repeats N] [--budget-ms N]',
@@ -29,6 +30,7 @@ const USAGE = [
   '  pinpoint localize <caseId> --base-url <url> [--mode http|ui] [--root <dir>]',
   '  pinpoint guard [paths...] [--only package,api,redos]',
   '  pinpoint serve --stdio',
+  '  pinpoint mcp [--base-url <url>]                MCP server over stdio for coding agents',
   '  pinpoint fix <caseId> [--model <provider:model>] [--strategy single|best-of-n|rsa] [--n N] [--k K] [--t T] [--seed N] [--cassette <file> [--record|--replay]]',
 ].join('\n');
 
@@ -155,6 +157,10 @@ export async function main(argv: readonly string[], io: CliIO): Promise<number> 
         if (values.stdio !== true) throw new UsageError('serve needs --stdio');
         await serve(io.stdin ?? process.stdin, io.stdout, io);
         return 0;
+      }
+      case 'mcp': {
+        const { values } = parse(args, { 'base-url': { type: 'string' } }, 0);
+        return await mcpCommand(io, text(values['base-url']));
       }
       case 'fix': {
         const { values, positionals } = parse(

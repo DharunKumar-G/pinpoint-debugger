@@ -9,6 +9,7 @@
     "@pinpoint/core": "workspace:*",
     "@pinpoint/guards": "workspace:*",
     "@pinpoint/localize": "workspace:*",
+    "@pinpoint/mcp": "workspace:*",
     "@pinpoint/repair": "workspace:*",
     "@pinpoint/replay": "workspace:*",
     "@pinpoint/report": "workspace:*",

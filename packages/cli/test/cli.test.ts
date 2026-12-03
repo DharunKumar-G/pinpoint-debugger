@@ -110,7 +110,7 @@ describe('pinpoint CLI', () => {
   it('rejects unknown commands with usage', async () => {
     expect(await main(['nope'], io)).toBe(2);
     expect(err()).toMatch(
-      /^usage: pinpoint <cases\|show\|shrink\|export\|localize\|guard\|serve\|fix>/,
+      /^usage: pinpoint <cases\|show\|shrink\|export\|localize\|guard\|serve\|fix\|mcp>/,
     );
   });
 
