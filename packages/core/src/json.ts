@@ -28,12 +28,15 @@ export async function writeJson(file: string, data: unknown): Promise<void> {
   await writeFile(file, text, 'utf8');
 }
 
+/** U+FEFF, which some Windows editors put at the start of a UTF-8 file. */
+const BYTE_ORDER_MARK = 0xfeff;
+
 /** Reads and validates a JSON file; malformed or off-schema data throws PinpointError E_SCHEMA. */
 export async function readJson<T>(file: string, schema: z.ZodType<T>): Promise<T> {
   const text = await readFile(file, 'utf8');
   let data: unknown;
   try {
-    data = JSON.parse(text.replace(/^﻿/, ''));
+    data = JSON.parse(text.charCodeAt(0) === BYTE_ORDER_MARK ? text.slice(1) : text);
   } catch (error) {
     throw new PinpointError('E_SCHEMA', `${file} is not valid JSON`, { cause: error });
   }
