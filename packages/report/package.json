@@ -1,0 +1,11 @@
+{
+  "name": "@pinpoint/report",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pinpoint/core": "workspace:*"
+  }
+}
