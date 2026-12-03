@@ -941,12 +941,12 @@ Expected: FAIL until the helpers exist.
 
 - [x] **Step 3: Implement the helpers and any glue the test exposes** (no changes to the earlier tasks' contracts; if one is needed, note it under the task and update its tests first)
 
-- [x] **Step 4: Run the gate**
+- [ ] **Step 4: Run the gate**
 
 Run: `pnpm check` and `pnpm e2e --project spine`, locally and in CI on both OSes
 Expected: PASS. Both log lines show at least 60 requests or actions shrinking to 5 steps or fewer.
 
-- [x] **Step 5: Commit, then plan Phase 2**
+- [ ] **Step 5: Commit, then plan Phase 2**
 
 ```bash
 git add -A
@@ -954,6 +954,8 @@ git commit -m "test(e2e): gate M1 spine [P1.11]"
 ```
 
 Then run `/plan-next-phase 2`.
+
+> STATUS 2026-12-03: Steps 1-3 are done, and the gate passes locally on Windows in 5 of 5 runs (`M1 http: 65 requests -> 4 steps in 32 replays`, `M1 ui: 60 actions -> 4 steps in 30 replays`; commit 0c056e6). Still open: CI on ubuntu-latest and windows-latest (the repository has no remote yet), then `/plan-next-phase 2`.
 
 ---
 
