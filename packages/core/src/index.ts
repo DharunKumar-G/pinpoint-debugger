@@ -5,4 +5,5 @@ export * from './json';
 export * from './paths';
 export * from './runs';
 export * from './schema';
+export * from './secrets';
 export * from './signature';

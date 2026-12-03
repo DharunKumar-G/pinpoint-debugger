@@ -368,7 +368,7 @@ git commit -m "reuse(dd-isolate): port dd isolation; nearest passing run coverag
   - `shrinkValues(steps: readonly Step[], test: (steps: readonly Step[]) => Promise<Verdict>, opts?: { maxTests?: number }): Promise<{ steps: Step[]; tests: number }>`: visits leaves in step order, then sorted key path; tries, in order and keeping the first candidate that still FAILs: integers `0`, `1`, then halving toward 0; other numbers `0`; strings `''`, then the first half; arrays with one element removed at a time; UI `fill` values like numbers when numeric, like strings otherwise. Never edits `{{var}}` placeholders, `binds`, `uses`, `path`, `method`, `target`, or keys matching the exporter's secret pattern. `maxTests` defaults to 200.
   - `ShrinkOptions.values?: boolean` (default `true`): after ddmin, the recipe's steps go through `shrinkValues` with `tester.testSteps`; `minimal.json` holds the shrunk values.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 it('shrinks the added quantity to 1 and keeps the 0', async () => {
@@ -386,24 +386,30 @@ it('stops at maxTests', async () => { /* a test that always PASSes: tests === ma
 it('testSteps replays edited steps and records them as a run', async () => { /* tester.test.ts */ });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm test packages/shrink packages/replay`
 Expected: FAIL, `shrinkValues` and `testSteps` are missing.
 
-- [ ] **Step 3: Implement `testSteps`, `shrinkValues` and the `values` option**
+- [x] **Step 3: Implement `testSteps`, `shrinkValues` and the `values` option**
 
-- [ ] **Step 4: Run the tests, the check and gate M1**
+- [x] **Step 4: Run the tests, the check and gate M1**
 
 Run: `pnpm test packages/shrink packages/replay`, `pnpm check`, then `pnpm e2e --project spine` (value shrinking runs by default, so M1 must still pass).
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add packages
 git commit -m "feat(shrink): value shrinking after ddmin [P2.4]"
 ```
+
+> DONE 2026-12-03. Notes for review:
+> - Only HTTP `body` values and UI `fill` values are edited (queries live in the path, which is never edited). Candidates are always smaller (an integer 0 is never tried as 1). An array loses one element at a time until no removal still fails, then its elements are shrunk.
+> - If the time budget runs out during value shrinking, the remaining candidates count as not failing without a replay, and the recipe is marked `partial`.
+> - The exporter's secret-key pattern moved to core as `isSecretKey` (report and shrink share it).
+> - Value-shrinking runs list every recipe step (with edited values), so `isolateCase` now starts only from PASS runs that are a strict subset of the recipe.
 
 ---
 

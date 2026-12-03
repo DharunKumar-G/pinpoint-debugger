@@ -42,7 +42,7 @@ export async function isolateCase(
 }
 
 /**
- * The largest PASS run inside the recipe that still has the recipe's last step (the request or
+ * The largest PASS run strictly inside the recipe that still has the recipe's last step (the request or
  * action that fails), so the difference is a cause and not the failing step itself; if no run has
  * it, the largest PASS run inside the recipe. Ties go to the run that matches the recipe longest
  * from the start (the difference is then the step nearest the failure), then to the earliest run.
@@ -50,8 +50,13 @@ export async function isolateCase(
 function startingPassingRun(runs: readonly RunRecord[], failing: readonly string[]): string[] {
   const inRecipe = new Set(failing);
   const last = failing.at(-1);
+  // A strict subset: a PASS run with every recipe step can only come from value shrinking, which
+  // replayed edited values, so its steps as recorded would not pass.
   const inside = runs.filter(
-    (run) => run.verdict === 'PASS' && run.stepIds.every((id) => inRecipe.has(id)),
+    (run) =>
+      run.verdict === 'PASS' &&
+      run.stepIds.length < failing.length &&
+      run.stepIds.every((id) => inRecipe.has(id)),
   );
   const withLast = inside.filter((run) => last !== undefined && run.stepIds.includes(last));
   let best: { ids: string[]; prefix: number } | undefined;

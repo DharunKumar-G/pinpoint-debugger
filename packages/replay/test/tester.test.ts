@@ -71,6 +71,34 @@ describe('makeTester', () => {
     expect(t.runs.at(-1)).toMatchObject({ reason: 'deps:s0002<-s0001', durationMs: 0 });
   });
 
+  it('testSteps replays edited steps and records them as a run', async () => {
+    const t = makeTester(trace, target);
+    const steps = stepsOf(trace, ['s0001', 's0002', 's0003', 's0004']);
+    const qtyOne = steps.map((step) =>
+      step.id === 's0003' && step.kind === 'http' ? { ...step, body: { qty: 1 } } : step,
+    );
+    expect(await t.testSteps(steps)).toBe('FAIL');
+    expect(await t.testSteps(qtyOne)).toBe('PASS');
+    expect(t.runs.map((run) => [run.id, run.verdict, run.stepIds])).toEqual([
+      ['r0001', 'FAIL', ['s0001', 's0002', 's0003', 's0004']],
+      ['r0002', 'PASS', ['s0001', 's0002', 's0003', 's0004']],
+    ]);
+    expect(t.requested).toBe(2);
+  });
+
+  it('testSteps rejects steps of the wrong kind', async () => {
+    const ui = {
+      id: 's0009',
+      kind: 'ui' as const,
+      t: 0,
+      action: 'click' as const,
+      target: 'testid=x',
+    };
+    await expect(makeTester(trace, target).testSteps([ui])).rejects.toMatchObject({
+      code: 'E_STEP_KIND',
+    });
+  });
+
   it('a coverage probe starts after each reset and keeps the first attempt of each run', async () => {
     const calls: string[] = [];
     let takes = 0;

@@ -13,6 +13,7 @@ import {
 import { type CoverageProbe, makeTester, type Target, type Tester } from '@pinpoint/replay';
 import { ddmin } from './ddmin';
 import { violatesDeps } from './dependency';
+import { shrinkValues } from './shrink-values';
 
 export type ShrinkOptions = {
   repeats?: number;
@@ -24,6 +25,8 @@ export type ShrinkOptions = {
   mode?: 'http' | 'ui';
   /** Takes every replayed run's line coverage into runs/<runId>.coverage.json. */
   coverage?: CoverageProbe;
+  /** Shrink the values in the minimal recipe's steps after ddmin (default true). */
+  values?: boolean;
 };
 
 export type ShrinkResult = {
@@ -36,10 +39,11 @@ export type ShrinkResult = {
 class BudgetSpent extends Error {}
 
 /**
- * Shrinks a case to a minimal recipe: reproduces the full trace, then runs ddmin over its steps of
- * one kind (UI steps in 'ui' mode, HTTP steps in 'http' mode). In HTTP mode, subsets that drop a
- * step another step depends on are skipped without a replay. Writes minimal.json and
- * runs/<runId>.json into the case folder.
+ * Shrinks a case to a minimal recipe: reproduces the full trace, runs ddmin over its steps of one
+ * kind (UI steps in 'ui' mode, HTTP steps in 'http' mode), then shrinks the values in the steps
+ * that are left (unless `values` is false). In HTTP mode, subsets that drop a step another step
+ * depends on are skipped without a replay. Writes minimal.json and runs/<runId>.json into the
+ * case folder.
  */
 export async function shrinkCase(
   handle: CaseHandle,
@@ -86,7 +90,19 @@ export async function shrinkCase(
     }
 
     const keep = new Set(smallest);
-    const steps = trace.steps.filter((step) => keep.has(step.id));
+    let steps = trace.steps.filter((step) => keep.has(step.id));
+    if ((opts.values ?? true) && !partial) {
+      // Out of budget, a candidate counts as not failing without a replay, and the recipe keeps
+      // the values shrunk so far.
+      const shrunk = await shrinkValues(steps, async (candidate) => {
+        if (opts.budgetMs !== undefined && clock.now() - started > opts.budgetMs) {
+          partial = true;
+          return 'UNRESOLVED';
+        }
+        return tester.testSteps(candidate);
+      });
+      steps = shrunk.steps;
+    }
     const recipe: MinimalRecipe = {
       stepIds: steps.map((step) => step.id),
       steps,

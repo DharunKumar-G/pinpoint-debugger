@@ -38,10 +38,15 @@ export type TesterOptions = {
 
 export interface Tester {
   test(stepIds: readonly string[]): Promise<Verdict>;
+  /**
+   * Like test(), but replays the given steps as they are (values may be edited), in the given
+   * order; the run record lists their ids. Never skipped.
+   */
+  testSteps(steps: readonly Step[]): Promise<Verdict>;
   readonly runs: RunRecord[];
   /** Run id -> line hits, for replayed runs when a coverage probe is set. */
   readonly coverage: ReadonlyMap<string, LineHits>;
-  /** Calls to test(). */
+  /** Calls to test() and testSteps(). */
   readonly requested: number;
   /** Runs actually replayed, repeats included. */
   readonly replays: number;
@@ -97,12 +102,25 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
     });
   }
 
-  /** One replay of the subset in the tester's mode. */
-  function replay(ids: readonly string[]): Promise<RunOutcome> {
+  /** The steps as the tester's mode needs them; throws on a step of the other kind. */
+  function ofMode(steps: readonly Step[]): HttpStep[] | UiStep[] {
+    for (const step of steps) {
+      if (step.kind !== mode) {
+        throw new PinpointError(
+          'E_STEP_KIND',
+          `step ${step.id} is not a${mode === 'ui' ? ' UI' : 'n HTTP'} step`,
+        );
+      }
+    }
+    return steps as HttpStep[] | UiStep[];
+  }
+
+  /** One replay of the steps in the tester's mode. */
+  function replay(steps: HttpStep[] | UiStep[]): Promise<RunOutcome> {
     const runOptions = { timeoutMs, clock };
     return mode === 'ui'
-      ? runUiSteps(stepsOf('ui', ids) as UiStep[], target as UiTarget, runOptions)
-      : runSteps(stepsOf('http', ids) as HttpStep[], target, runOptions);
+      ? runUiSteps(steps as UiStep[], target as UiTarget, runOptions)
+      : runSteps(steps as HttpStep[], target, runOptions);
   }
 
   function record(run: Omit<RunRecord, 'id'>, hits?: LineHits): Verdict {
@@ -120,7 +138,17 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
       return record({ stepIds: ids, verdict: 'UNRESOLVED', durationMs: 0, reason: skipReason });
     }
 
-    stepsOf(mode, ids); // fail fast on a step of the wrong kind
+    return replayAndRecord(ofMode(stepsOf(mode, ids)));
+  }
+
+  async function testSteps(steps: readonly Step[]): Promise<Verdict> {
+    requested += 1;
+    return replayAndRecord(ofMode(steps));
+  }
+
+  /** Replays the steps `repeats` times and records one run. */
+  async function replayAndRecord(steps: HttpStep[] | UiStep[]): Promise<Verdict> {
+    const ids = steps.map((step) => step.id);
     const verdicts: Verdict[] = [];
     let durationMs = 0;
     let signature: FailureSignature | undefined;
@@ -129,7 +157,7 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
     for (let attempt = 0; attempt < repeats; attempt += 1) {
       await target.reset();
       await opts.coverage?.start();
-      const outcome = await replay(ids);
+      const outcome = await replay(steps);
       replays += 1;
       const taken = await opts.coverage?.take();
       hits ??= taken;
@@ -157,6 +185,7 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
 
   return {
     test,
+    testSteps,
     runs,
     coverage,
     get requested() {

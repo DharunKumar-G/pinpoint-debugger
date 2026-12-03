@@ -4,11 +4,11 @@
 import {
   type FailureSignature,
   type HttpStep,
+  isSecretKey,
   type MinimalRecipe,
   PinpointError,
 } from '@pinpoint/core';
 
-const SECRET_KEY = /pass(word)?|secret|token|api[-_]?key/i;
 const PLACEHOLDER = /\{\{([A-Za-z0-9_]+)\}\}/g;
 const WHOLE_PLACEHOLDER = /^\{\{([A-Za-z0-9_]+)\}\}$/;
 const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
@@ -172,7 +172,7 @@ function pathExpr(path: string, used: { secret: boolean; seg: boolean }): string
         if (index > 0) parts.push({ text: '&' });
         const eq = pair.indexOf('=');
         const key = eq === -1 ? pair : pair.slice(0, eq);
-        if (eq !== -1 && SECRET_KEY.test(safeDecode(key))) {
+        if (eq !== -1 && isSecretKey(safeDecode(key))) {
           used.secret = true;
           parts.push({ text: `${key}=` });
           parts.push({ expr: `encodeURIComponent(${secretCall(safeDecode(key))})` });
@@ -186,7 +186,7 @@ function pathExpr(path: string, used: { secret: boolean; seg: boolean }): string
 
 /** A JS expression for a recorded body value. */
 function valueExpr(value: unknown, key: string | undefined, used: { secret: boolean }): string {
-  if (key !== undefined && SECRET_KEY.test(key)) {
+  if (key !== undefined && isSecretKey(key)) {
     if (typeof value === 'string') {
       used.secret = true;
       return secretCall(key);
