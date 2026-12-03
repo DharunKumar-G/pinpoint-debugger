@@ -358,10 +358,12 @@ The live Schemathesis run against ShopZero is in the `repair` e2e project, and C
 - [x] Step 1: failing tests written and run (FAIL)
 - [x] Step 2: implemented; tests PASS
 - [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
-- [ ] Step 4: committed `[P3.11]` and pushed; CI green
+- [x] Step 4: committed `[P3.11]` and pushed; CI green
 
 > DONE 2026-12-04: `e2e/repair.e2e.test.ts` (Vitest project `repair`, 30 min timeout) with five tests: Verified RSA (N=4, K=2, T=2, seed 1) on a freshly recorded, shrunk and localized quantity-0 case gives an all-green report; the MCP `verify_patch` (in-memory client) returns all green for that diff and red for a swallow-the-error cheat (gates 4, 5 and 7 fail); `crossUserCheck` finds `GET /api/orders/{orderId}` readable by the other user; a live Schemathesis run on ShopZero gives failures that import as cases and replay as FAIL; no cassette contains a line of `BUGS.md`, and explore, mcp, cli, vscode, core, localize, guards and shrink do not depend on `@pinpoint/llm`. Before recording, the repair context dropped the case id and step times (both time-dependent; test added), so the same case always gives the same prompt. Cassette `e2e/cassettes/m3.json` recorded once on 2026-12-04 with `claude-code:claude-opus-5-5` (`PINPOINT_CASSETTE_MODE=record`): one call, the first draft was all green (it makes the empty-cart guard unconditional and renames the now-unused parameter to `_opts`). Local run in record mode: `M3 repair: 1 candidate(s): peb385d6b r0 ++++++++`, `M3 verify_patch: ... cheat fails gates 4,5,7`, `M3 explore: GET /api/orders/{orderId} readable by demo`, `M3 schemathesis: 48 failure(s), 9 imported, 39 skipped`; then 5 of 5 in replay mode (the default, offline). Biome skips `e2e/cassettes`. CI: the e2e job installs Python 3.12 (`actions/setup-python@v7`) and `schemathesis==4.34.4`, then runs `pnpm e2e --project repair`. Note: the rounds of RSA beyond the first draft are covered by `packages/repair/test/ladder.test.ts`, not by this gate, because the first draft already passed.
 
+
+> STATUS 2026-12-04: gate M3 passed. CI run 47221801489 (commit 429d1fb): `check`, `e2e` (spine, localize, repair) and `vscode` green on ubuntu-latest and windows-latest. Two CI-only problems were fixed on the way: on Linux the worktree's `node_modules` symlinks leaked into patch diffs (e8092a0), and on Windows the runners' 8.3 temp path (`C:UsersRUNNER~1`) made gate 5's Vitest filter match nothing, so the recorded patch went red and RSA asked for an unrecorded second draft (429d1fb; diagnosed through the test's own failure messages, aef3e7a and f83302e). Next: `/plan-next-phase 4`.
 
 ## Verification
 
