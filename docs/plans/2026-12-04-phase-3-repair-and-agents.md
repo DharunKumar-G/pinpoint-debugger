@@ -152,7 +152,7 @@ vitest.e2e.config.ts (+repair), .github/workflows/ci.yml (+repair, Python and Sc
 - [x] Step 1: failing tests written and run (FAIL)
 - [x] Step 2: implemented; tests PASS
 - [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
-- [ ] Step 4: committed `[P3.3]` and pushed; CI green
+- [x] Step 4: committed `[P3.3]` and pushed; CI green
 
 > DONE 2026-12-04: `packages/repair/src/{git,config}.ts`, `src/workspace/{worktree,launch}.ts`. `withWorkspace(root, patch | undefined, fn)`: `git worktree add --detach <tmp>/pinpoint-wt-* HEAD`, then `git diff HEAD --binary` of the main checkout applied and staged (`git add -A`), so `ws.diff()` (`git add -A -N` + `git diff`) is only the patch. `node_modules` folders up to two levels down are linked (junctions on Windows) and unlinked *before* `git worktree remove --force`, so cleanup can never reach the main checkout's modules (tested). Edit errors: `E_EDIT_NOT_FOUND`, `E_EDIT_AMBIGUOUS`, `E_EDIT_PATH` (outside the root, `node_modules`, `.git`), `E_EDIT_EXISTS`; a diff that does not apply: `E_PATCH_APPLY`. `launchApp(config.app, cwd)` → `{ url, target, stop }`, `E_APP_START` on exit or timeout (the process is killed). Root `pinpoint.config.json` added for ShopZero; `e2e/helpers/app-process.ts` now uses `launchApp` (M2 gate re-run: 3/3). Root devDependencies gain `@pinpoint/llm` and `@pinpoint/repair`. Tests: `packages/repair/test/workspace.test.ts` (8).
 
@@ -179,10 +179,12 @@ If gate 1 fails, gates 2–8 are reported as not run.
 
 **Real-app check:** the e2e test in Task 11 covers it. A unit test with the `--fixed`-equivalent patch on ShopZero runs only in e2e, to keep `pnpm check` fast.
 
-- [ ] Step 1: failing tests written and run (FAIL)
-- [ ] Step 2: implemented; tests PASS
-- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [x] Step 1: failing tests written and run (FAIL)
+- [x] Step 2: implemented; tests PASS
+- [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
 - [ ] Step 4: committed `[P3.4]` and pushed; CI green
+
+> DONE 2026-12-04: replay `RunOptions.headers` (sent alongside `x-pinpoint-replay`) and `keepResponses` (`RunOutcome.responses`: step id → status and JSON body); test in `packages/replay/test/http-runner.test.ts`. `packages/repair/src/gates/{run,replays,detail,exec,persist,index}.ts`, exported from `@pinpoint/repair/gates`. `runGates(patch: PatchInput, ctx: GateContext, deps?: GateDeps) → { diff, report }`; `GateDeps` (`workspace`, `launch`, `exec`) are injectable, the real ones are `withWorkspace`, `launchApp` and `execNode` (`node <args>` with `NO_COLOR`). Gate 1 fails with the `E_EDIT_*`/`E_PATCH_APPLY` reason when the patch does not apply; the rest are then "not run: gate 1 failed". Gate 4's baseline is computed lazily (only after gate 1 passes), once per `GateContext`, from an unpatched worktree; runs that do not pass on the baseline are skipped. `stableDetail` strips the worktree and root folders, `127.0.0.1:<port>` → `<host>`, timings → `<n> ms`. `patchIdOf(diff)`; a patch that did not apply gets an id from its edits. `writePatch(handle, patch, report)`. Smoke: `tsc` in a worktree of this repo with linked `node_modules` exits 0 in 1.6 s. Note: the worktree base is HEAD plus uncommitted *tracked* changes; untracked files are not copied. Tests: `packages/repair/test/gates.test.ts` (6).
 
 ### Task 5: Gates 5–8
 

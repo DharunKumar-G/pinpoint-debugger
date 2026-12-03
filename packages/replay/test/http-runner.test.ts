@@ -147,6 +147,17 @@ describe('runSteps', () => {
       expect(seen.map((request) => request.headers['x-pinpoint-replay'])).toEqual(['1', '1']);
       expect(seen[1]?.path).toBe('/orders/7/refund');
       expect(JSON.parse(seen[1]?.body ?? '')).toEqual({ orderId: 7, note: 'order 7' });
+      expect(outcome.responses).toBeUndefined();
+
+      seen.length = 0;
+      const withExtras = await runSteps(
+        [{ id: 's0001', kind: 'http', t: 0, method: 'POST', path: '/orders' }],
+        fake,
+        { timeoutMs: 2000, headers: { authorization: 'Bearer t1' }, keepResponses: true },
+      );
+      expect(seen[0]?.headers.authorization).toBe('Bearer t1');
+      expect(seen[0]?.headers['x-pinpoint-replay']).toBe('1');
+      expect(withExtras.responses).toEqual({ s0001: { status: 200, body: { orderId: 7 } } });
     } finally {
       echo.closeAllConnections();
       await new Promise((resolve) => echo.close(resolve));

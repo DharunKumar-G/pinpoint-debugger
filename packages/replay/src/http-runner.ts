@@ -1,7 +1,14 @@
 import { type Clock, type FailureSignature, type HttpStep, systemClock } from '@pinpoint/core';
 import type { Target } from './target';
 
-export type RunOptions = { timeoutMs: number; clock?: Clock };
+export type RunOptions = {
+  timeoutMs: number;
+  clock?: Clock;
+  /** Extra request headers for every step (e.g. another user's authorization). */
+  headers?: Record<string, string>;
+  /** Keep each step's response status and JSON body in `RunOutcome.responses`. */
+  keepResponses?: boolean;
+};
 
 export type RunOutcome = {
   completed: boolean;
@@ -11,6 +18,8 @@ export type RunOutcome = {
   missingLocator?: string;
   failure?: FailureSignature;
   statuses: Record<string, number>;
+  /** With `keepResponses`: step id -> status and JSON body (undefined when not JSON). */
+  responses?: Record<string, { status: number; body: unknown }>;
   durationMs: number;
 };
 
@@ -33,11 +42,15 @@ export async function runSteps(
   const elapsed = () => clock.now() - started;
   const vars = new Map<string, unknown>();
   const statuses: Record<string, number> = {};
+  const responses: Record<string, { status: number; body: unknown }> | undefined =
+    opts.keepResponses ? {} : undefined;
+  const baseHeaders = { ...opts.headers, ...REPLAY_HEADERS };
+  const kept = () => (responses === undefined ? {} : { responses });
 
   for (const step of steps) {
     const unboundVar = variablesOf(step).find((name) => !vars.has(name));
     if (unboundVar !== undefined) {
-      return { completed: false, unboundVar, statuses, durationMs: elapsed() };
+      return { completed: false, unboundVar, statuses, ...kept(), durationMs: elapsed() };
     }
 
     let status: number;
@@ -47,8 +60,8 @@ export async function runSteps(
         method: step.method,
         headers:
           step.body === undefined
-            ? REPLAY_HEADERS
-            : { ...REPLAY_HEADERS, 'content-type': 'application/json' },
+            ? baseHeaders
+            : { ...baseHeaders, 'content-type': 'application/json' },
         ...(step.body === undefined ? {} : { body: JSON.stringify(fillValue(step.body, vars)) }),
         signal: AbortSignal.timeout(opts.timeoutMs),
       });
@@ -56,13 +69,14 @@ export async function runSteps(
       text = await res.text();
     } catch (error) {
       if (isTimeout(error)) {
-        return { completed: false, timedOut: true, statuses, durationMs: elapsed() };
+        return { completed: false, timedOut: true, statuses, ...kept(), durationMs: elapsed() };
       }
       throw error;
     }
 
     statuses[step.id] = status;
     const body = parseJson(text);
+    if (responses !== undefined) responses[step.id] = { status, body };
     for (const [name, pointer] of Object.entries(step.binds ?? {})) {
       const value = resolvePointer(body, pointer);
       if (value !== undefined) vars.set(name, value);
@@ -73,6 +87,7 @@ export async function runSteps(
   return {
     completed: true,
     statuses,
+    ...kept(),
     durationMs: elapsed(),
     ...(failure === undefined ? {} : { failure }),
   };
