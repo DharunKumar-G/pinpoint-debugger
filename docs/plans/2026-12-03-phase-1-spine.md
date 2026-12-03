@@ -463,7 +463,7 @@ git commit -m "feat(recorder): express middleware and templatize [P1.4]"
   - `interface Tester { test(stepIds: readonly string[]): Promise<Verdict>; readonly runs: RunRecord[]; readonly requested: number; readonly replays: number }`
   - `makeTester(trace: Trace, target: Target, opts?: TesterOptions): Tester`: keeps original step order; `skip` returning a reason gives `UNRESOLVED` without a replay (recorded with that `reason` and `durationMs: 0`); otherwise reset → run → judge, `repeats` times; all FAIL → `FAIL`, all PASS → `PASS`, a mix → `UNRESOLVED` with `flaky: true`. Run ids are `r0001`, `r0002`, … `requested` counts calls to `test`; `replays` counts runs actually executed (repeats included).
 
-- [ ] **Step 1: Write the failing tests** (ShopZero in test mode with the recorder, store in a temp dir; `trace` is `packages/core/test/fixtures/trace.valid.json` with `failure` taken from a first real failing run)
+- [x] **Step 1: Write the failing tests** (ShopZero in test mode with the recorder, store in a temp dir; `trace` is `packages/core/test/fixtures/trace.valid.json` with `failure` taken from a first real failing run)
 
 ```ts
 it('the full recipe fails', async () => {
@@ -508,19 +508,19 @@ it('skip avoids a replay', async () => {
 
 `oracle.test.ts` covers `judge` as a pure function for each row of its rules (5 cases).
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm install` then `pnpm test packages/replay`
 Expected: FAIL, modules are missing.
 
-- [ ] **Step 3: Implement `target.ts`, `http-runner.ts`, `oracle.ts` and `tester.ts` per the Produces block** (use `fetch` with an `AbortSignal.timeout(timeoutMs)` per request)
+- [x] **Step 3: Implement `target.ts`, `http-runner.ts`, `oracle.ts` and `tester.ts` per the Produces block** (use `fetch` with an `AbortSignal.timeout(timeoutMs)` per request)
 
-- [ ] **Step 4: Run the tests and the check**
+- [x] **Step 4: Run the tests and the check**
 
 Run: `pnpm test packages/replay` then `pnpm check`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add packages/replay pnpm-lock.yaml
