@@ -7,9 +7,12 @@
   },
   "dependencies": {
     "@pinpoint/core": "workspace:*",
+    "@pinpoint/guards": "workspace:*",
+    "@pinpoint/localize": "workspace:*",
     "@pinpoint/replay": "workspace:*",
     "@pinpoint/report": "workspace:*",
-    "@pinpoint/shrink": "workspace:*"
+    "@pinpoint/shrink": "workspace:*",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@pinpoint/recorder": "workspace:*"

@@ -3,6 +3,9 @@ import { parseArgs } from 'node:util';
 import { openCaseStore, PinpointError } from '@pinpoint/core';
 import { casesCommand } from './commands/cases';
 import { exportCommand } from './commands/export';
+import { GUARDS, type GuardName, guardCommand } from './commands/guard';
+import { localizeCommand } from './commands/localize';
+import { serve } from './commands/serve';
 import { showCommand } from './commands/show';
 import { shrinkCommand } from './commands/shrink';
 
@@ -10,39 +13,74 @@ export type CliIO = {
   stdout: { write(s: string): void };
   stderr: { write(s: string): void };
   cwd: string;
+  /** Input for `serve --stdio` (default process.stdin). */
+  stdin?: NodeJS.ReadableStream;
 };
 
 const USAGE = [
-  'usage: pinpoint <cases|show|shrink|export> ...',
+  'usage: pinpoint <cases|show|shrink|export|localize|guard|serve> ...',
   '  pinpoint cases',
   '  pinpoint show <caseId>',
   '  pinpoint shrink <caseId> --base-url <url> [--mode http|ui] [--repeats N] [--budget-ms N]',
   '  pinpoint export <caseId> [--kind http|playwright]',
+  '  pinpoint localize <caseId> --base-url <url> [--mode http|ui] [--root <dir>]',
+  '  pinpoint guard [paths...] [--only package,api,redos]',
+  '  pinpoint serve --stdio',
 ].join('\n');
 
 class UsageError extends Error {}
 
-type Option = { type: 'string' };
+type Option = { type: 'string' } | { type: 'boolean' };
 
-/** Parses one command's arguments: exactly `positionals` positionals, and only the given options. */
-function parse(args: readonly string[], options: Record<string, Option>, positionals: number) {
+/**
+ * Parses one command's arguments: exactly `positionals` positionals (any number when 'any'), and
+ * only the given options.
+ */
+function parse(
+  args: readonly string[],
+  options: Record<string, Option>,
+  positionals: number | 'any',
+) {
   let parsed: { values: Record<string, unknown>; positionals: string[] };
   try {
     parsed = parseArgs({ args: [...args], options, allowPositionals: true, strict: true });
   } catch (error) {
     throw new UsageError((error as Error).message);
   }
-  if (parsed.positionals.length !== positionals) {
+  if (positionals !== 'any' && parsed.positionals.length !== positionals) {
     throw new UsageError(`expected ${positionals} argument(s), got ${parsed.positionals.length}`);
   }
   return {
-    values: parsed.values as Record<string, string | undefined>,
+    values: parsed.values as Record<string, string | boolean | undefined>,
     positionals: parsed.positionals,
   };
 }
 
-function positiveInt(name: string, value: string | undefined): number | undefined {
-  if (value === undefined) return undefined;
+function text(value: string | boolean | undefined): string | undefined {
+  return typeof value === 'string' ? value : undefined;
+}
+
+function modeOf(value: string | boolean | undefined): 'http' | 'ui' | undefined {
+  const mode = text(value);
+  if (mode !== undefined && mode !== 'http' && mode !== 'ui') {
+    throw new UsageError(`--mode must be http or ui, not "${mode}"`);
+  }
+  return mode;
+}
+
+function guardsOf(value: string | boolean | undefined): GuardName[] {
+  const only = text(value);
+  if (only === undefined) return [...GUARDS];
+  const names = only.split(',').map((name) => name.trim());
+  const unknown = names.filter((name) => !(GUARDS as readonly string[]).includes(name));
+  if (unknown.length > 0 || names.length === 0) {
+    throw new UsageError(`--only takes ${GUARDS.join(', ')}; not "${unknown.join(', ')}"`);
+  }
+  return names as GuardName[];
+}
+
+function positiveInt(name: string, value: string | boolean | undefined): number | undefined {
+  if (typeof value !== 'string') return undefined;
   const n = Number(value);
   if (!Number.isSafeInteger(n) || n < 1) {
     throw new UsageError(`--${name} must be a whole number above 0, not "${value}"`);
@@ -72,26 +110,47 @@ export async function main(argv: readonly string[], io: CliIO): Promise<number> 
           },
           1,
         );
-        const baseUrl = values['base-url'];
+        const baseUrl = text(values['base-url']);
         if (baseUrl === undefined) throw new UsageError('shrink needs --base-url <url>');
-        const mode = values.mode;
-        if (mode !== undefined && mode !== 'http' && mode !== 'ui') {
-          throw new UsageError(`--mode must be http or ui, not "${mode}"`);
-        }
         return await shrinkCommand(store, positionals[0] ?? '', io, {
           baseUrl,
-          mode,
+          mode: modeOf(values.mode),
           repeats: positiveInt('repeats', values.repeats),
           budgetMs: positiveInt('budget-ms', values['budget-ms']),
         });
       }
       case 'export': {
         const { values, positionals } = parse(args, { kind: { type: 'string' } }, 1);
-        const kind = values.kind ?? 'http';
+        const kind = text(values.kind) ?? 'http';
         if (kind !== 'http' && kind !== 'playwright') {
           throw new UsageError(`--kind must be http or playwright, not "${kind}"`);
         }
         return await exportCommand(store, positionals[0] ?? '', io, kind);
+      }
+      case 'localize': {
+        const { values, positionals } = parse(
+          args,
+          { 'base-url': { type: 'string' }, mode: { type: 'string' }, root: { type: 'string' } },
+          1,
+        );
+        const baseUrl = text(values['base-url']);
+        if (baseUrl === undefined) throw new UsageError('localize needs --base-url <url>');
+        return await localizeCommand(store, positionals[0] ?? '', io, {
+          baseUrl,
+          mode: modeOf(values.mode),
+          root: text(values.root),
+        });
+      }
+      case 'guard': {
+        const { values, positionals } = parse(args, { only: { type: 'string' } }, 'any');
+        const only = guardsOf(values.only);
+        return await guardCommand(positionals.length > 0 ? positionals : ['src'], only, io);
+      }
+      case 'serve': {
+        const { values } = parse(args, { stdio: { type: 'boolean' } }, 0);
+        if (values.stdio !== true) throw new UsageError('serve needs --stdio');
+        await serve(io.stdin ?? process.stdin, io.stdout, io);
+        return 0;
       }
       default:
         throw new UsageError(

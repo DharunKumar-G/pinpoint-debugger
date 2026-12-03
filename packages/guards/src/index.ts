@@ -8,6 +8,7 @@ export {
   nearPopularName,
 } from './packages/heuristics';
 export { importedPackages, type PackageUse, packageName } from './packages/imports';
+export { loadPopularNpm } from './packages/popular';
 export { npmRegistryClient, type Packument, type RegistryClient } from './packages/registry';
 export { checkRedos, type RedosOptions } from './redos';
 export { analyzeRegex, type RegexAnalysis, type RegexAttack } from './regex/analyze';

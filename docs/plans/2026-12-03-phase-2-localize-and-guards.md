@@ -668,7 +668,7 @@ git commit -m "feat(guards): API guard on the TypeScript 6 compiler API [P2.8]"
   - `pinpoint guard [paths...] [--only package,api,redos]`: prints `<severity>\t<guard>\t<file>:<line>\t<message>` per finding (default paths: `src`), uses `npmRegistryClient` with `<cwd>/.pinpoint/cache/registry`, exit code 0 (findings are output, not errors).
   - `serve(input: NodeJS.ReadableStream, output: NodeJS.WritableStream, io: CliIO): Promise<void>` and `pinpoint serve --stdio`: JSON-RPC 2.0, one JSON object per line. Methods: `cases.list` → `CaseFile[]`; `case.get { id }` → `{ meta, trace, minimal?, ranked? }`; `case.localize { id, baseUrl, mode? }` → `RankedLine[]`; `guard.run { paths, only? }` → `Finding[]`. A `PinpointError` becomes `{ code: -32000, message, data: { code } }`; an unknown method `-32601`; bad JSON `-32700`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 it('localize prints the faulty function first', async () => {
@@ -689,24 +689,30 @@ it('maps PinpointError and unknown methods to JSON-RPC errors', async () => { /*
 it('answers bad JSON with -32700 and keeps serving', async () => { /* then cases.list still works */ });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm install` then `pnpm test packages/cli`
 Expected: FAIL, the commands and `serve` are missing.
 
-- [ ] **Step 3: Implement `rpc.ts`, `serve`, `localize` and `guard`**
+- [x] **Step 3: Implement `rpc.ts`, `serve`, `localize` and `guard`**
 
-- [ ] **Step 4: Run the tests, the check and the commands by hand**
+- [x] **Step 4: Run the tests, the check and the commands by hand**
 
 Run: `pnpm test packages/cli`, `pnpm check`; then `pnpm demo --record`, reproduce the bug, and run `pnpm pinpoint localize <id> --base-url http://127.0.0.1:3000` and `pnpm pinpoint guard demo/shopzero/src demo/shopzero/fixtures/ai-diff`.
 Expected: PASS; `checkout` is rank 1; the login regex, the hallucinated package and both hallucinated API uses are printed.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add packages pnpm-lock.yaml
 git commit -m "feat(cli): engine server, localize and guard commands [P2.9]"
 ```
+
+> DONE 2026-12-03. Changes to this task as written:
+> - `pinpoint localize` also takes `--root <dir>` (default: the working directory): where the case's source paths are read for function names. `case.localize` takes `root?` the same way. The CLI test runs ShopZero as a tsx child process (coverage needs it) with its cases in the CLI's `<cwd>/.pinpoint`.
+> - `pinpoint guard` reads files and folders (recursively, skipping node_modules, .git, .pinpoint, dist, coverage): source files go to the redos and package guards, TypeScript files to the API guard (with `tsconfig.base.json` or `tsconfig.json` from the working directory), and `package.json` files to the package guard. Messages are printed on one line. `--only` rejects anything but package, api and redos (exit 2).
+> - The engine server answers requests concurrently and replies to notifications (no id) with nothing; bad params are -32602, other errors -32603. The usage line now lists the new commands, so the usage test's expected first line changed with it. `CliIO` gained an optional `stdin` for `serve`. Guards export `loadPopularNpm()`.
+> - By hand on 2026-12-03: `pnpm demo --record`, a 9-request session ending in the quantity-0 checkout, then `pnpm pinpoint localize <id> --base-url http://127.0.0.1:3000` printed `checkout` at rank 1 (the reduce line 5th, 2.3 s) and `pnpm pinpoint guard demo/shopzero/src demo/shopzero/fixtures/ai-diff` printed the login regex, `express-slugify-utils` in both files and both API uses (7.5 s, registry answers from npm).
 
 ---
 

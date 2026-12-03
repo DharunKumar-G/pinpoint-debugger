@@ -6,6 +6,7 @@ import { type CaseStore, openCaseStore } from '@pinpoint/core';
 import { pinpointRecorder } from '@pinpoint/recorder';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { type RunningApp, startShopZero } from '../../../demo/shopzero/src/app';
+import { startShopZeroProcess } from '../../../e2e/helpers/app-process';
 import { type CliIO, main } from '../src/main';
 
 const PROJECT_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -21,11 +22,11 @@ const err = () => stderr;
 let io: CliIO;
 
 /** The 13-request session from Task 7: padding, a first cart, then the failing quantity-0 cart. */
-async function recordPaddedSession(running: RunningApp): Promise<void> {
+async function recordPaddedSession(running: { url: string }, session = 'cli'): Promise<void> {
   const send = async (method: string, path: string, body?: unknown) => {
     const res = await fetch(`${running.url}${path}`, {
       method,
-      headers: { 'content-type': 'application/json', 'x-pinpoint-session': 'cli' },
+      headers: { 'content-type': 'application/json', 'x-pinpoint-session': session },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
     return res.json();
@@ -108,7 +109,7 @@ describe('pinpoint CLI', () => {
 
   it('rejects unknown commands with usage', async () => {
     expect(await main(['nope'], io)).toBe(2);
-    expect(err()).toMatch(/^usage: pinpoint <cases\|show\|shrink\|export>/);
+    expect(err()).toMatch(/^usage: pinpoint <cases\|show\|shrink\|export\|localize\|guard\|serve>/);
   });
 
   it('rejects shrink without --base-url as a usage error', async () => {
@@ -125,5 +126,47 @@ describe('pinpoint CLI', () => {
   it('rejects an unknown --mode as a usage error', async () => {
     expect(await main(['shrink', id, '--base-url', app.url, '--mode', 'browser'], io)).toBe(2);
     expect(err()).toContain('--mode must be http or ui');
+  });
+
+  it('localize prints the faulty function first', async () => {
+    const proc = await startShopZeroProcess({ casesDir: join(cwd, '.pinpoint') });
+    try {
+      await recordPaddedSession(proc, 'cli-process');
+      const recorded = (await store.list()).find((meta) => meta.sessionId === 'cli-process');
+      const args = ['localize', recorded?.id ?? '', '--base-url', proc.url, '--root', PROJECT_ROOT];
+      expect(await main(args, io)).toBe(0);
+    } finally {
+      await proc.stop();
+    }
+    const lines = out().trim().split(String.fromCharCode(10));
+    expect(lines[0]).toBe('RANK\tSCORE\tLINE\tFUNCTION\tWHY');
+    expect(lines[1]).toMatch(/^1\t[0-9.]+\tdemo\/shopzero\/src\/checkout\.ts:[0-9]+\tcheckout\t/);
+    expect(lines).toHaveLength(6);
+  }, 120_000);
+
+  it('guard prints the login regex finding', async () => {
+    const repo = { ...io, cwd: PROJECT_ROOT };
+    expect(await main(['guard', 'demo/shopzero/src', '--only', 'redos'], repo)).toBe(0);
+    expect(out().trim().split(String.fromCharCode(10))).toEqual([
+      expect.stringMatching(
+        /^high\tredos\tdemo\/shopzero\/src\/auth\.ts:[0-9]+\t\/\^\(\[a-zA-Z0-9_\.-\]\+\)\+@/,
+      ),
+    ]);
+  }, 60_000);
+
+  it('guard reads files and folders, and api findings stay on one line', async () => {
+    const repo = { ...io, cwd: PROJECT_ROOT };
+    const args = ['guard', 'demo/shopzero/fixtures/ai-diff/orders.ts', '--only', 'api'];
+    expect(await main(args, repo)).toBe(0);
+    const lines = out().trim().split(String.fromCharCode(10));
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toMatch(
+      /^high\tapi\tdemo\/shopzero\/fixtures\/ai-diff\/orders\.ts:8\t.*caseSensitive/,
+    );
+  }, 60_000);
+
+  it('rejects an unknown --only value as a usage error', async () => {
+    expect(await main(['guard', 'src', '--only', 'redos,crypto'], io)).toBe(2);
+    expect(err()).toContain('--only');
   });
 });
