@@ -1,0 +1,17 @@
+{
+  "name": "@pinpoint/cli",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/main.ts"
+  },
+  "dependencies": {
+    "@pinpoint/core": "workspace:*",
+    "@pinpoint/replay": "workspace:*",
+    "@pinpoint/report": "workspace:*",
+    "@pinpoint/shrink": "workspace:*"
+  },
+  "devDependencies": {
+    "@pinpoint/recorder": "workspace:*"
+  }
+}

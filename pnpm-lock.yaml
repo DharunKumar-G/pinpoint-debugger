@@ -217,6 +217,25 @@ importers:
         specifier: 5.0.6
         version: 5.0.6
 
+  packages/cli:
+    dependencies:
+      '@pinpoint/core':
+        specifier: workspace:*
+        version: link:../core
+      '@pinpoint/replay':
+        specifier: workspace:*
+        version: link:../replay
+      '@pinpoint/report':
+        specifier: workspace:*
+        version: link:../report
+      '@pinpoint/shrink':
+        specifier: workspace:*
+        version: link:../shrink
+    devDependencies:
+      '@pinpoint/recorder':
+        specifier: workspace:*
+        version: link:../recorder
+
   packages/core:
     dependencies:
       zod:

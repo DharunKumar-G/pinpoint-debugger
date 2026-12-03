@@ -776,7 +776,7 @@ Output formats the tests pin:
 - `export <id> [--kind http]`: the written path.
 - Anything else: stderr `usage: pinpoint <cases|show|shrink|export> ...`, exit code 2.
 
-- [ ] **Step 1: Write the failing tests** (temp working directory holding a case recorded as in Task 7; capture output with string buffers)
+- [x] **Step 1: Write the failing tests** (temp working directory holding a case recorded as in Task 7; capture output with string buffers)
 
 ```ts
 it('lists cases', async () => {
@@ -803,19 +803,19 @@ it('reports unknown cases', async () => {
 });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm install` then `pnpm test packages/cli`
 Expected: FAIL, `../src/main` is missing.
 
-- [ ] **Step 3: Implement `main.ts`, `bin.ts` and the four commands**
+- [x] **Step 3: Implement `main.ts`, `bin.ts` and the four commands**
 
-- [ ] **Step 4: Run the tests, the check, and the CLI by hand**
+- [x] **Step 4: Run the tests, the check, and the CLI by hand**
 
 Run: `pnpm test packages/cli`, `pnpm check`; then `pnpm demo --record` in one terminal, reproduce the bug in the browser, and in another terminal run `pnpm pinpoint cases` and `pnpm pinpoint shrink <id> --base-url http://127.0.0.1:3000`.
 Expected: PASS, and the manual run prints `shrunk … 4 steps`.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add packages/cli package.json pnpm-lock.yaml
