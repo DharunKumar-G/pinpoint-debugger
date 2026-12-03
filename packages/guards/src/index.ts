@@ -1,3 +1,4 @@
+export { checkApis } from './api/check-apis';
 export { checkPackages, type PackageCheckInput } from './packages/check-packages';
 export {
   HALLUCINATION_PREFIXES,

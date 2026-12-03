@@ -42,7 +42,7 @@ The planted bugs, with where they live and how to fix them. Tests and people use
 
 - **File:** `demo/shopzero/fixtures/ai-diff/orders.ts`
 - **Cause:** two Express APIs that do not exist: `express.Router({ caseInsensitive: true })` (the option is `caseSensitive`) and `res.sendJson(order)` (the method is `json`). TypeScript would reject both against `@types/express`.
-- **Expected finding:** guard `api`, `high`, two findings, with TypeScript's suggestions (`caseSensitive`, `json`).
+- **Expected finding:** guard `api`, `high`, two findings: line 8 (TS2561, with TypeScript's suggestion `Did you mean to write 'caseSensitive'?`) and line 16 (TS2339, no suggestion).
 - **Fix:** `express.Router({ caseSensitive: false })` (or no options) and `res.json(order)`.
 
 ## 5–6. Later bugs

@@ -614,7 +614,7 @@ First step: `/reuse-first api-hallucination` (decision `use`: `typescript-api` =
 - Consumes: `Finding` (core); `loadTypeScript` (Task 6).
 - Produces: `checkApis(files: readonly string[], opts: { root: string; tsconfig?: string }): Promise<Finding[]>` builds one program over `files` with the compiler options of `tsconfig` (default `<root>/tsconfig.base.json`) and turns diagnostics 2305 and 2724 (missing export), 2339 and 2551 (missing property) and 2353 and 2561 (unknown object-literal property) into `high` findings, but only when the type or module involved is declared under `node_modules`. The message keeps TypeScript's suggestion (`Did you mean 'caseSensitive'?`).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 it('flags the hallucinated Express option and method', async () => {
@@ -631,24 +631,26 @@ it('reports nothing for ShopZero src', async () => {
 it('ignores errors in the project\'s own types', async () => { /* a fixture with a typo on a local interface → [] */ });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm test packages/guards`
 Expected: FAIL, `checkApis` is missing.
 
-- [ ] **Step 3: Implement `checkApis`**
+- [x] **Step 3: Implement `checkApis`**
 
-- [ ] **Step 4: Run the tests and the check**
+- [x] **Step 4: Run the tests and the check**
 
 Run: `pnpm test packages/guards` then `pnpm check`
 Expected: PASS.
 
-- [ ] **Step 5: Commit (registry in the same commit)**
+- [x] **Step 5: Commit (registry in the same commit)**
 
 ```bash
 git add packages research/registry.yaml pnpm-lock.yaml
 git commit -m "feat(guards): API guard on the TypeScript 6 compiler API [P2.8]"
 ```
+
+> DONE 2026-12-03. Notes: TypeScript suggests `caseSensitive` (TS2561) but has no suggestion for `sendJson` (TS2339), so only the first finding carries one (the plan's test only asks for that). Whether a module or type is a package's: the module symbol of the import (missing exports), the type of the accessed expression (missing properties) or the object literal's contextual type (unknown literal properties) must be declared under `node_modules`. The fixture with deliberate type errors (`packages/guards/test/fixtures/local-types.ts`) is excluded from the root `tsc` (`exclude: packages/*/test/fixtures` in `tsconfig.json`).
 
 ---
 

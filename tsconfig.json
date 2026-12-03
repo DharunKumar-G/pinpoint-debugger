@@ -3,5 +3,6 @@
   "compilerOptions": {
     "noEmit": true
   },
-  "include": ["packages/*/src", "packages/*/test", "demo/*/src", "demo/*/test", "e2e"]
+  "include": ["packages/*/src", "packages/*/test", "demo/*/src", "demo/*/test", "e2e"],
+  "exclude": ["packages/*/test/fixtures"]
 }

@@ -539,8 +539,16 @@ entries:
     decision: use
     decision_reason: The type checker already knows what exists; we turn its errors into findings with suggestions.
     fallback: Parse the package's .d.ts files directly.
-    status: candidate
-    spike_log: []
+    status: adopted
+    spike_log:
+      - date: 2026-12-03
+        tried: checkApis (one typescript@6.0.3 program with tsconfig.base.json's options) on the ShopZero ai-diff fixture
+        command: pnpm test packages/guards
+        result: >-
+          Two findings in orders.ts: TS2561 "'caseInsensitive' does not exist in type 'RouterOptions'. Did you mean to
+          write 'caseSensitive'?" (line 8) and TS2339 "Property 'sendJson' does not exist on type 'Response<...>'" (line
+          16, no suggestion). ShopZero src gives none; a fixture with typos on its own interface (TS2353, TS2551) gives
+          none, because only types and modules declared under node_modules count.
 
   - id: rsa-aggregation
     technique: Recursive Self-Aggregation for patch candidates (population N, subset K, rounds T)
