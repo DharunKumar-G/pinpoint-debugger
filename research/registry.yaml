@@ -508,8 +508,24 @@ entries:
       Socket reports that nearly half of hallucinated names are six or more edits from any real package,
       so registry existence and package age matter more than typo distance.
     fallback: Registry existence and age checks only.
-    status: candidate
-    spike_log: []
+    status: reimplemented
+    popular_list: "packages/guards/data/popular-npm.json: top 1000 of npm-high-impact 1.13.0 lib/top-download.js (MIT, Titus Wormer), fetched 2026-12-03"
+    spike_log:
+      - date: 2026-12-03
+        tried: Downloaded the slopcheck 0.6.1 wheel (pip download --no-deps, not installed) and read LICENSE, detect.py and registries.py
+        command: python -m pip download --no-deps slopcheck==0.6.1 -d third_party/_spikes/package-hallucination/dl
+        result: >-
+          LICENSE is MIT, "Copyright (c) 2026 ToxSec". Its npm signals: registry 404, age (<7 critical, <30 warning,
+          <90 info), monthly downloads (<100 warning), naming prefixes and suffixes (unless established), no repository
+          link, Levenshtein <= 2 from a 32-name popular list. Ported the naming lists, the pattern check, Levenshtein
+          and the near-name search to packages/guards/src/packages/heuristics.ts; severities follow the plan (high,
+          medium, low), downloads are weekly, and install scripts are an added signal.
+      - date: 2026-12-03
+        tried: checkPackages on the ShopZero ai-diff fixture with registry answers recorded from registry.npmjs.org
+        command: pnpm test packages/guards
+        result: >-
+          express-slugify-utils (registry 404) is high in slugs.ts and package.json; express, zod and @types/express pass;
+          expresss (a real package created in 2016, 796 downloads last week) is medium with "did you mean express?".
 
   - id: api-hallucination
     technique: Flag imported symbols, methods and options that do not exist in the installed package version

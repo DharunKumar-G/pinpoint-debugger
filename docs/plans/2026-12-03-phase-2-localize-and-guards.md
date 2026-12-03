@@ -563,7 +563,7 @@ First step: `/reuse-first package-hallucination` (decision `reimplement`: port s
   - `importedPackages(files: readonly string[], root: string): Promise<{ name: string; file: string; line: number }[]>` (bare specifiers reduced to package names; skips `node:` and Node built-ins, relative paths and `@pinpoint/*`).
   - `checkPackages(input: { files: readonly string[]; manifests: readonly string[]; root: string }, client: RegistryClient, opts: { clock: Clock; popular: readonly string[] }): Promise<Finding[]>`: `high` for a package missing from the registry (message ends with `never install it`); `medium` for one created fewer than 30 days ago, with install scripts, or 1â€“2 edits from a popular name it is not (`did you mean <name>?`); `low` for fewer than 100 weekly downloads or no repository link.
 
-- [ ] **Step 1: Write the failing tests** (a fake `RegistryClient` reads the fixtures; no network)
+- [x] **Step 1: Write the failing tests** (a fake `RegistryClient` reads the fixtures; no network)
 
 ```ts
 it('flags the hallucinated import and manifest entry', async () => {
@@ -579,24 +579,26 @@ it('flags a package created last week', async () => { /* created = AT - 7 days â
 it('caches registry answers for 24 hours', async () => { /* npmRegistryClient with a counting fake fetch and fixedClock */ });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm test packages/guards`
 Expected: FAIL, `checkPackages` is missing.
 
-- [ ] **Step 3: Implement the import scan, the registry client, the heuristics and `checkPackages`**
+- [x] **Step 3: Implement the import scan, the registry client, the heuristics and `checkPackages`**
 
-- [ ] **Step 4: Run the tests and the check**
+- [x] **Step 4: Run the tests and the check**
 
 Run: `pnpm test packages/guards` then `pnpm check`
 Expected: PASS.
 
-- [ ] **Step 5: Commit (registry and notices in the same commit)**
+- [x] **Step 5: Commit (registry and notices in the same commit)**
 
 ```bash
 git add packages research/registry.yaml THIRD_PARTY_NOTICES.md
 git commit -m "reuse(package-hallucination): package guard with registry heuristics [P2.7]"
 ```
+
+> DONE 2026-12-03. Notes: `popular-npm.json` is the first 1000 names of npm-high-impact 1.13.0's download ranking (MIT; row in `THIRD_PARTY_NOTICES.md`). Besides the plan's signals, slopcheck's naming pattern (`-utils`, `easy-`, ...) is ported: it adds a hint to a missing package and is `medium` on an existing one unless the package is established (at least 10,000 weekly downloads and a year old); the near-popular-name check is skipped for established packages too, and a near name must be within a third of the name's length (so `ms` is not near `ws`). Each use gets one finding with all its reasons and the highest severity. Manifest entries with `workspace:`, `file:`, `link:`, git or URL specs are skipped; `npm:` aliases are checked under their real name. Fixtures were recorded with the real client on 2026-12-03 (`test/fixtures/registry/README.md`).
 
 ---
 

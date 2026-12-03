@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2020-03-07T21:19:15.387Z",
+    "installScripts": false,
+    "latest": "4.6.7",
+    "name": "zod",
+    "repository": "git+https://github.com/colinhacks/zod.git"
+  },
+  "weeklyDownloads": 438538364
+}
