@@ -16,6 +16,7 @@ export function unresolvedReason(outcome: RunOutcome, verdict: Verdict): string 
   if (verdict !== 'UNRESOLVED') return undefined;
   if (outcome.timedOut) return 'timeout';
   if (outcome.unboundVar !== undefined) return `unbound:${outcome.unboundVar}`;
+  if (outcome.missingLocator !== undefined) return `locator:${outcome.missingLocator}`;
   if (outcome.failure !== undefined) return `other-failure:${outcome.failure.hash}`;
   return 'incomplete';
 }

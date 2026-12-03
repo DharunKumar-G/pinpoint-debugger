@@ -5,6 +5,7 @@ Every source Pinpoint uses, vendors or ports, with its license. Decisions behind
 | Source | License | Used in | How (use/vendor/port) |
 | --- | --- | --- | --- |
 | [The Debugging Book](https://github.com/uds-se/debuggingbook), `DeltaDebugger.ddmin`, debuggingbook 1.3.2 | MIT | `packages/shrink` (`src/ddmin.ts`) | port |
+| [Playwright](https://playwright.dev) 1.65.2 (`playwright`, `@playwright/test`) | Apache-2.0 | `packages/replay` (UI runner), `packages/report` (exported tests), `packages/cli` | use (npm, unmodified) |
 
 ## Notices
 

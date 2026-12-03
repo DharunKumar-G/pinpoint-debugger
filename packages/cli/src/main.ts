@@ -16,8 +16,8 @@ const USAGE = [
   'usage: pinpoint <cases|show|shrink|export> ...',
   '  pinpoint cases',
   '  pinpoint show <caseId>',
-  '  pinpoint shrink <caseId> --base-url <url> [--repeats N] [--budget-ms N]',
-  '  pinpoint export <caseId> [--kind http]',
+  '  pinpoint shrink <caseId> --base-url <url> [--mode http|ui] [--repeats N] [--budget-ms N]',
+  '  pinpoint export <caseId> [--kind http|playwright]',
 ].join('\n');
 
 class UsageError extends Error {}
@@ -66,6 +66,7 @@ export async function main(argv: readonly string[], io: CliIO): Promise<number> 
           args,
           {
             'base-url': { type: 'string' },
+            mode: { type: 'string' },
             repeats: { type: 'string' },
             'budget-ms': { type: 'string' },
           },
@@ -73,8 +74,13 @@ export async function main(argv: readonly string[], io: CliIO): Promise<number> 
         );
         const baseUrl = values['base-url'];
         if (baseUrl === undefined) throw new UsageError('shrink needs --base-url <url>');
+        const mode = values.mode;
+        if (mode !== undefined && mode !== 'http' && mode !== 'ui') {
+          throw new UsageError(`--mode must be http or ui, not "${mode}"`);
+        }
         return await shrinkCommand(store, positionals[0] ?? '', io, {
           baseUrl,
+          mode,
           repeats: positiveInt('repeats', values.repeats),
           budgetMs: positiveInt('budget-ms', values['budget-ms']),
         });

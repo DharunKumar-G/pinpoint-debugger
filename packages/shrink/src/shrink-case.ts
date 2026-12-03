@@ -19,6 +19,8 @@ export type ShrinkOptions = {
   /** Stop after this many ms (by `clock`) and return the smallest failing subset seen so far. */
   budgetMs?: number;
   clock?: Clock;
+  /** Which steps to shrink: 'ui' (default when the trace has UI steps, needs a UI target) or 'http'. */
+  mode?: 'http' | 'ui';
 };
 
 export type ShrinkResult = {
@@ -31,9 +33,10 @@ export type ShrinkResult = {
 class BudgetSpent extends Error {}
 
 /**
- * Shrinks a case to a minimal recipe: reproduces the full trace, then runs ddmin over its steps,
- * skipping (without replaying) subsets that drop a step another step depends on. Writes
- * minimal.json and runs/<runId>.json into the case folder.
+ * Shrinks a case to a minimal recipe: reproduces the full trace, then runs ddmin over its steps of
+ * one kind (UI steps in 'ui' mode, HTTP steps in 'http' mode). In HTTP mode, subsets that drop a
+ * step another step depends on are skipped without a replay. Writes minimal.json and
+ * runs/<runId>.json into the case folder.
  */
 export async function shrinkCase(
   handle: CaseHandle,
@@ -43,13 +46,18 @@ export async function shrinkCase(
   const clock = opts.clock ?? systemClock;
   const started = clock.now();
   const trace = await handle.read('trace.json', TraceSchema);
+  const mode = opts.mode ?? (trace.steps.some((step) => step.kind === 'ui') ? 'ui' : 'http');
+  const all = trace.steps.filter((step) => step.kind === mode).map((step) => step.id);
+  if (all.length === 0) {
+    throw new PinpointError('E_NOTHING_TO_SHRINK', `case ${handle.id} has no ${mode} steps`);
+  }
   const tester = makeTester(trace, target, {
     repeats: opts.repeats,
     timeoutMs: opts.timeoutMs,
     clock,
-    skip: (ids) => violatesDeps(ids, trace.deps),
+    mode,
+    ...(mode === 'http' ? { skip: (ids: readonly string[]) => violatesDeps(ids, trace.deps) } : {}),
   });
-  const all = trace.steps.map((step) => step.id);
 
   try {
     const verdict = await tester.test(all);

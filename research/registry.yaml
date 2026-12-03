@@ -278,8 +278,16 @@ entries:
         notes: Records locator-based scripts, but users must browse inside the codegen window. Reference only.
     decision: use
     decision_reason: Standard, cross-platform, already needed for replay.
-    status: candidate
-    spike_log: []
+    version: 1.65.2
+    status: adopted
+    spike_log:
+      - date: 2026-12-03
+        tried: playwright@1.65.2 and @playwright/test@1.65.2 (exact pins, root devDependencies), Chromium via playwright install
+        command: pnpm test packages/replay packages/report
+        result: >-
+          OK on Windows. UI steps recorded by the browser recorder replay with getByTestId (full FAIL, without
+          fill PASS, without add UNRESOLVED locator:testid=qty-p1), and the exported @playwright/test file
+          fails on buggy ShopZero and passes with --fixed. Phase 1 Task 10.
 
   - id: session-recording
     technique: Visual session recording and playback for the dashboard

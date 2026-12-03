@@ -843,7 +843,7 @@ First step: `/reuse-first ui-replay`. The decision is `use` Playwright; record t
   - `makeTester(trace, target, { ...opts, mode: 'http' | 'ui' })`: in UI mode the items are the trace's UI steps only. `shrinkCase(handle, target, { ...opts, mode })` defaults to `'ui'` when the trace has UI steps.
   - `exportPlaywrightTest(recipe: MinimalRecipe, opts: { caseId: string; signature: FailureSignature }): string`: a `@playwright/test` file that resets, collects responses with status ≥ 500 through `page.on('response')`, replays the steps with `getByTestId`, waits for `networkidle`, and asserts that the collected list is `[]`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 it('records UI steps into the case', async () => {
@@ -868,19 +868,19 @@ it('the exported Playwright test fails on buggy and passes on fixed', async () =
 });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm install`, `pnpm exec playwright install chromium`, then `pnpm test packages/replay packages/report`
 Expected: FAIL, `runUiSteps` and `exportPlaywrightTest` are missing.
 
-- [ ] **Step 3: Implement the recorder script, the middleware routes, the UI runner, the tester mode and the exporter**
+- [x] **Step 3: Implement the recorder script, the middleware routes, the UI runner, the tester mode and the exporter**
 
-- [ ] **Step 4: Run the tests and the check**
+- [x] **Step 4: Run the tests and the check**
 
 Run: `pnpm test packages/replay packages/report` then `pnpm check`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A

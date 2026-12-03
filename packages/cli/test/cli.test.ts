@@ -121,4 +121,9 @@ describe('pinpoint CLI', () => {
     expect(await main(['show', 'missing'], io)).toBe(1);
     expect(err()).toContain('E_CASE_NOT_FOUND');
   });
+
+  it('rejects an unknown --mode as a usage error', async () => {
+    expect(await main(['shrink', id, '--base-url', app.url, '--mode', 'browser'], io)).toBe(2);
+    expect(err()).toContain('--mode must be http or ui');
+  });
 });

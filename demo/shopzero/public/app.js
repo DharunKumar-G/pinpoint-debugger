@@ -1,6 +1,11 @@
 const statusEl = document.querySelector('[data-testid="status"]');
 const productsEl = document.getElementById('products');
+const cartEl = document.getElementById('cart');
+const cartEmptyEl = document.getElementById('cart-empty');
 const checkoutButton = document.querySelector('[data-testid="checkout-button"]');
+const productNames = new Map();
+/** productId -> the quantity input of that cart line */
+const quantityInputs = new Map();
 let cartId;
 
 function setStatus(text, isError = false) {
@@ -21,11 +26,52 @@ async function api(method, path, body) {
   return data;
 }
 
+/** The cart line for a product, created the first time the product is in the cart. */
+function cartLine(productId) {
+  const existing = quantityInputs.get(productId);
+  if (existing) return existing;
+  const name = productNames.get(productId) ?? productId;
+  const row = document.createElement('li');
+  const label = document.createElement('span');
+  label.textContent = name;
+
+  const qty = document.createElement('input');
+  qty.type = 'number';
+  qty.min = '0';
+  qty.dataset.testid = `qty-${productId}`;
+  qty.setAttribute('aria-label', `Quantity of ${name}`);
+  qty.addEventListener('change', async () => {
+    try {
+      const cart = await api('PATCH', `/api/cart/${cartId}/items/${productId}`, {
+        qty: Number(qty.value),
+      });
+      showCart(cart);
+      setStatus(`${name} quantity set to ${qty.value}`);
+    } catch (error) {
+      setStatus(`Could not change ${name}: ${error.message}`, true);
+    }
+  });
+
+  row.append(label, qty);
+  cartEl.append(row);
+  quantityInputs.set(productId, qty);
+  return qty;
+}
+
 function showCart(cart) {
-  for (const input of productsEl.querySelectorAll('input')) {
-    const item = cart.items.find((entry) => entry.productId === input.dataset.productId);
-    input.value = String(item ? item.qty : 0);
+  const inCart = new Set(cart.items.map((item) => item.productId));
+  for (const [productId, input] of quantityInputs) {
+    if (!inCart.has(productId)) {
+      input.closest('li')?.remove();
+      quantityInputs.delete(productId);
+    }
   }
+  for (const item of cart.items) {
+    const input = cartLine(item.productId);
+    // Never overwrite the field someone is typing in: a reply to an earlier change can arrive meanwhile.
+    if (input !== document.activeElement) input.value = String(item.qty);
+  }
+  cartEmptyEl.hidden = cart.items.length > 0;
 }
 
 async function newCart() {
@@ -35,28 +81,10 @@ async function newCart() {
 }
 
 function renderProduct(product) {
+  productNames.set(product.id, product.name);
   const row = document.createElement('li');
   const label = document.createElement('span');
   label.textContent = `${product.name} · ${money(product.price)}`;
-
-  const qty = document.createElement('input');
-  qty.type = 'number';
-  qty.min = '0';
-  qty.value = '0';
-  qty.dataset.productId = product.id;
-  qty.dataset.testid = `qty-${product.id}`;
-  qty.setAttribute('aria-label', `Quantity of ${product.name}`);
-  qty.addEventListener('change', async () => {
-    try {
-      const cart = await api('PATCH', `/api/cart/${cartId}/items/${product.id}`, {
-        qty: Number(qty.value),
-      });
-      showCart(cart);
-      setStatus(`${product.name} quantity set to ${qty.value}`);
-    } catch (error) {
-      setStatus(`Could not change ${product.name}: ${error.message}`, true);
-    }
-  });
 
   const add = document.createElement('button');
   add.type = 'button';
@@ -71,7 +99,7 @@ function renderProduct(product) {
     }
   });
 
-  row.append(label, qty, add);
+  row.append(label, add);
   return row;
 }
 

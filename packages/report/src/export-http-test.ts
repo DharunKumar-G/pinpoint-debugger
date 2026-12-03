@@ -272,11 +272,11 @@ function safeDecode(text: string): string {
 const LINE_TERMINATORS = new RegExp(`[${String.fromCharCode(0x0a, 0x0d, 0x2028, 0x2029)}]+`, 'g');
 
 /** Comments must stay on one line, so a message can never break out into code. */
-function oneLine(text: string): string {
+export function oneLine(text: string): string {
   return text.replace(LINE_TERMINATORS, ' ');
 }
 
-function describeFailure(signature: FailureSignature): string {
+export function describeFailure(signature: FailureSignature): string {
   const where = signature.frames[0] === undefined ? '' : ` at ${signature.frames[0]}`;
   const route = signature.route === undefined ? '' : ` (${signature.route})`;
   return oneLine(`${signature.type ?? signature.kind}: ${signature.message}${where}${route}`);
@@ -284,7 +284,7 @@ function describeFailure(signature: FailureSignature): string {
 
 /** A single-quoted JS string literal. JSON escapes are all valid in JS, so start from them. */
 const BACKSLASH = String.fromCharCode(92);
-function quote(text: string): string {
+export function quote(text: string): string {
   const escaped = JSON.stringify(text)
     .slice(1, -1)
     .replaceAll(BACKSLASH + String.fromCharCode(34), String.fromCharCode(34))

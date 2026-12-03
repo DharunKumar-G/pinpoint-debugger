@@ -7,6 +7,8 @@ export type RunOutcome = {
   completed: boolean;
   unboundVar?: string;
   timedOut?: boolean;
+  /** UI runs: the target of a step whose element never appeared ("testid=qty-p1"). */
+  missingLocator?: string;
   failure?: FailureSignature;
   statuses: Record<string, number>;
   durationMs: number;

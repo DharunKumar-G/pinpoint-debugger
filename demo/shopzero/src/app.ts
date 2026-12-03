@@ -1,5 +1,7 @@
+import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import express, { type ErrorRequestHandler, type Express, type RequestHandler } from 'express';
@@ -18,6 +20,15 @@ export type RunningApp = { url: string; close(): Promise<void> };
 
 const PUBLIC_DIR = fileURLToPath(new URL('../public', import.meta.url));
 const MAX_SLOW_MS = 60_000;
+const RECORDER_TAG = '<script type="module" src="/__pinpoint/recorder.js"></script>';
+
+/** index.html with the Pinpoint browser recorder loaded ahead of the page's own scripts. */
+async function pageWithRecorder(): Promise<string> {
+  const html = await readFile(join(PUBLIC_DIR, 'index.html'), 'utf8');
+  const at = html.indexOf('<script');
+  const insertAt = at === -1 ? html.lastIndexOf('</body>') : at;
+  return `${html.slice(0, insertAt)}${RECORDER_TAG}\n    ${html.slice(insertAt)}`;
+}
 
 /** Calls to /api/flaky since the process started. POST /__pinpoint/reset does not clear it. */
 let flakyCalls = 0;
@@ -70,6 +81,11 @@ export function createApp(opts: AppOptions): Express {
     res.json(checkout(store, cartId, { fixed }));
   });
 
+  if (opts.testMode && opts.recorder) {
+    app.get(['/', '/index.html'], async (_req, res) => {
+      res.type('html').send(await pageWithRecorder());
+    });
+  }
   app.use(express.static(PUBLIC_DIR));
   if (opts.recorder) app.use(opts.recorder.after);
   app.use(handleErrors);

@@ -4,18 +4,23 @@ import {
   type HttpStep,
   PinpointError,
   type RunRecord,
+  type Step,
   systemClock,
   type Trace,
+  type UiStep,
   type Verdict,
 } from '@pinpoint/core';
-import { runSteps } from './http-runner';
+import { type RunOutcome, runSteps } from './http-runner';
 import { judge, unresolvedReason } from './oracle';
 import type { Target } from './target';
+import { runUiSteps, type UiTarget } from './ui-runner';
 
 export type TesterOptions = {
   repeats?: number;
   timeoutMs?: number;
   clock?: Clock;
+  /** 'http' replays the trace's HTTP steps; 'ui' replays its UI steps in a browser (default 'http'). */
+  mode?: 'http' | 'ui';
   /** Returns a reason to skip a subset without replaying it (it is then UNRESOLVED). */
   skip?: (stepIds: readonly string[]) => string | undefined;
 };
@@ -42,6 +47,13 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
   const repeats = opts.repeats ?? 1;
   const timeoutMs = opts.timeoutMs ?? 5000;
   const clock = opts.clock ?? systemClock;
+  const mode = opts.mode ?? 'http';
+  if (mode === 'ui' && !isUiTarget(target)) {
+    throw new PinpointError(
+      'E_TARGET',
+      'UI mode needs a UI target: create one with uiTarget(baseUrl, browser)',
+    );
+  }
   const position = new Map(trace.steps.map((step, index) => [step.id, index]));
   const runs: RunRecord[] = [];
   let requested = 0;
@@ -55,14 +67,28 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
     return [...new Set(stepIds)].sort((a, b) => (position.get(a) ?? 0) - (position.get(b) ?? 0));
   }
 
-  function httpSteps(stepIds: readonly string[]): HttpStep[] {
+  function stepsOf<K extends Step['kind']>(
+    kind: K,
+    stepIds: readonly string[],
+  ): Extract<Step, { kind: K }>[] {
     return stepIds.map((id) => {
       const step = trace.steps[position.get(id) ?? -1];
-      if (step?.kind !== 'http') {
-        throw new PinpointError('E_STEP_KIND', `step ${id} is not an HTTP step`);
+      if (step?.kind !== kind) {
+        throw new PinpointError(
+          'E_STEP_KIND',
+          `step ${id} is not a${kind === 'ui' ? ' UI' : 'n HTTP'} step`,
+        );
       }
-      return step;
+      return step as Extract<Step, { kind: K }>;
     });
+  }
+
+  /** One replay of the subset in the tester's mode. */
+  function replay(ids: readonly string[]): Promise<RunOutcome> {
+    const runOptions = { timeoutMs, clock };
+    return mode === 'ui'
+      ? runUiSteps(stepsOf('ui', ids) as UiStep[], target as UiTarget, runOptions)
+      : runSteps(stepsOf('http', ids) as HttpStep[], target, runOptions);
   }
 
   function record(run: Omit<RunRecord, 'id'>): Verdict {
@@ -78,14 +104,14 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
       return record({ stepIds: ids, verdict: 'UNRESOLVED', durationMs: 0, reason: skipReason });
     }
 
-    const steps = httpSteps(ids);
+    stepsOf(mode, ids); // fail fast on a step of the wrong kind
     const verdicts: Verdict[] = [];
     let durationMs = 0;
     let signature: FailureSignature | undefined;
     let reason: string | undefined;
     for (let attempt = 0; attempt < repeats; attempt += 1) {
       await target.reset();
-      const outcome = await runSteps(steps, target, { timeoutMs, clock });
+      const outcome = await replay(ids);
       replays += 1;
       const verdict = judge(outcome, expected);
       verdicts.push(verdict);
@@ -116,4 +142,8 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
       return replays;
     },
   };
+}
+
+function isUiTarget(target: Target): target is UiTarget {
+  return typeof (target as Partial<UiTarget>).newPage === 'function';
 }

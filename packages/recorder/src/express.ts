@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import {
   type CaseStore,
   type Clock,
@@ -5,12 +6,19 @@ import {
   type HttpStep,
   makeSignature,
   SCHEMA_VERSION,
+  type Step,
   systemClock,
   type Trace,
+  UiStepSchema,
 } from '@pinpoint/core';
 import type { ErrorRequestHandler, Request, RequestHandler, Response } from 'express';
-import { SessionLog } from './session-log';
-import { templatize } from './templatize';
+import { isUiStep, SessionLog } from './session-log';
+import { type RecordedHttp, templatize } from './templatize';
+
+/** The browser recorder script, served at /__pinpoint/recorder.js in test mode. */
+const RECORDER_SCRIPT = fileURLToPath(new URL('../browser/recorder.js', import.meta.url));
+/** What the browser recorder posts to /__pinpoint/ui-events. */
+const UiEventSchema = UiStepSchema.pick({ action: true, target: true, value: true });
 
 export type RecorderOptions = {
   store: CaseStore;
@@ -33,9 +41,9 @@ const REPLAY_HEADER = 'x-pinpoint-replay';
 const METHODS = new Set<string>(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']);
 
 /**
- * Express middleware that records each session's API requests and saves a case when one fails.
- * Mount `before` after `express.json()` and ahead of the routes, and `after` ahead of the app's own
- * error handler.
+ * Express middleware that records each session's API requests (and, in test mode, the UI steps the
+ * browser recorder posts) and saves a case when one fails. Mount `before` after `express.json()`
+ * and ahead of the routes, and `after` ahead of the app's own error handler.
  */
 export function pinpointRecorder(opts: RecorderOptions): Recorder {
   const clock = opts.clock ?? systemClock;
@@ -45,7 +53,15 @@ export function pinpointRecorder(opts: RecorderOptions): Recorder {
   let lastFailure: FailureSignature | undefined;
 
   async function saveCase(sessionId: string, req: Request, failure: FailureSignature) {
-    const { steps, deps } = templatize(sessions.finished(sessionId));
+    const logged = sessions.finished(sessionId);
+    const http = logged.filter((step): step is RecordedHttp => !isUiStep(step));
+    const templated = templatize(http);
+    const httpById = new Map(templated.steps.map((step) => [step.id, step]));
+    // UI steps keep their place; HTTP steps are swapped for their templated form.
+    const steps: Step[] = logged.map((step) =>
+      isUiStep(step) ? step : (httpById.get(step.id) as HttpStep),
+    );
+    const deps = templated.deps;
     const trace: Trace = {
       schemaVersion: SCHEMA_VERSION,
       sessionId,
@@ -67,6 +83,25 @@ export function pinpointRecorder(opts: RecorderOptions): Recorder {
       lastFailure = undefined;
       sessions.clear();
       next(); // the app resets its own state too
+      return;
+    }
+    if (opts.testMode && req.method === 'GET' && req.path === '/__pinpoint/recorder.js') {
+      res.type('text/javascript').sendFile(RECORDER_SCRIPT, (error) => {
+        if (error) next(error);
+      });
+      return;
+    }
+    if (opts.testMode && req.method === 'POST' && req.path === '/__pinpoint/ui-events') {
+      // Replays drive the page again; their UI events are not part of any recording.
+      if (req.get(REPLAY_HEADER) !== '1') {
+        const event = UiEventSchema.safeParse(req.body);
+        if (!event.success) {
+          res.status(400).json({ error: 'BAD_UI_EVENT' });
+          return;
+        }
+        sessions.addUi(req.get(SESSION_HEADER) ?? 'default', clock.now(), event.data);
+      }
+      res.status(204).end();
       return;
     }
     if (req.get(REPLAY_HEADER) === '1' || !isHttpMethod(req.method) || !shouldRecord(req.path)) {

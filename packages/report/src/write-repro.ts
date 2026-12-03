@@ -8,26 +8,37 @@ import {
   TraceSchema,
 } from '@pinpoint/core';
 import { exportHttpTest } from './export-http-test';
+import { exportPlaywrightTest } from './export-playwright-test';
 
 /**
- * Writes the case's regression test into its folder and returns the file's path. Uses minimal.json
- * when the case has been shrunk, and the full recorded trace otherwise.
+ * Writes the case's regression test into its folder and returns the file's path: repro.test.ts
+ * (Vitest, HTTP steps) or repro.spec.ts (Playwright, UI steps). Uses minimal.json when it has steps
+ * of that kind, and the full recorded trace otherwise.
  */
 export async function writeRepro(handle: CaseHandle, kind: 'http' | 'playwright'): Promise<string> {
-  if (kind !== 'http') {
-    throw new PinpointError('E_NOT_SUPPORTED', 'Playwright export is not available yet');
-  }
+  const stepKind = kind === 'http' ? 'http' : 'ui';
   const trace = await handle.read('trace.json', TraceSchema);
   const signature = (await handle.meta()).signature ?? trace.failure;
   if (signature === undefined) {
     throw new PinpointError('E_NO_FAILURE', `case ${handle.id} has no failure signature`);
   }
-  const recipe: MinimalRecipe = (await hasMinimal(handle))
+  const minimal = (await hasMinimal(handle))
     ? await handle.read('minimal.json', MinimalRecipeSchema)
-    : { stepIds: trace.steps.map((step) => step.id), steps: trace.steps, from: trace.steps.length };
+    : undefined;
+  const source =
+    minimal?.steps.some((step) => step.kind === stepKind) === true
+      ? minimal
+      : { steps: trace.steps, from: trace.steps.length };
+  const steps = source.steps.filter((step) => step.kind === stepKind);
+  const recipe: MinimalRecipe = { ...source, stepIds: steps.map((step) => step.id), steps };
 
-  const file = join(handle.dir, 'repro.test.ts');
-  await writeFile(file, exportHttpTest(recipe, { caseId: handle.id, signature }), 'utf8');
+  const opts = { caseId: handle.id, signature };
+  const [name, code] =
+    kind === 'http'
+      ? ['repro.test.ts', exportHttpTest(recipe, opts)]
+      : ['repro.spec.ts', exportPlaywrightTest(recipe, opts)];
+  const file = join(handle.dir, name);
+  await writeFile(file, code, 'utf8');
   return file;
 }
 
