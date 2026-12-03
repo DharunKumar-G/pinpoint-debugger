@@ -125,7 +125,7 @@ vitest.e2e.config.ts (+repair), .github/workflows/ci.yml (+repair, Python and Sc
 - [x] Step 1: failing tests written and run (FAIL)
 - [x] Step 2: implemented; tests PASS
 - [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
-- [ ] Step 4: committed `[P3.2]` and pushed; CI green
+- [x] Step 4: committed `[P3.2]` and pushed; CI green
 
 > DONE 2026-12-04: core gains `PatchSchema`, `GateResultSchema` (`gate: z.literal([1..8])`), `GateReportSchema`, `ProjectConfigSchema` (`app.command` node args, `app.ready` regex whose first group is the base URL, optional `typecheck`, `tests`); tests in `packages/core/test/schema.test.ts`. `packages/repair` (subpath export `./gates` reserved for Task 4) with `buildContext(handle, root, { budgetChars = 24_000 })` and `isPrivatePath` (absolute, `..`, `.pinpoint/`, `node_modules/`, `BUGS.md`, `.env*`). Secret keys are redacted in request and response bodies (a login token too). Budget order: lower suspects, then findings, then the top suspect's code trimmed to +-10/5/2 lines. Tests: `packages/repair/test/context.test.ts` (3).
 
@@ -149,10 +149,12 @@ vitest.e2e.config.ts (+repair), .github/workflows/ci.yml (+repair, Python and Sc
 
 **Also:** add the root `pinpoint.config.json` for ShopZero.
 
-- [ ] Step 1: failing tests written and run (FAIL)
-- [ ] Step 2: implemented; tests PASS
-- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [x] Step 1: failing tests written and run (FAIL)
+- [x] Step 2: implemented; tests PASS
+- [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
 - [ ] Step 4: committed `[P3.3]` and pushed; CI green
+
+> DONE 2026-12-04: `packages/repair/src/{git,config}.ts`, `src/workspace/{worktree,launch}.ts`. `withWorkspace(root, patch | undefined, fn)`: `git worktree add --detach <tmp>/pinpoint-wt-* HEAD`, then `git diff HEAD --binary` of the main checkout applied and staged (`git add -A`), so `ws.diff()` (`git add -A -N` + `git diff`) is only the patch. `node_modules` folders up to two levels down are linked (junctions on Windows) and unlinked *before* `git worktree remove --force`, so cleanup can never reach the main checkout's modules (tested). Edit errors: `E_EDIT_NOT_FOUND`, `E_EDIT_AMBIGUOUS`, `E_EDIT_PATH` (outside the root, `node_modules`, `.git`), `E_EDIT_EXISTS`; a diff that does not apply: `E_PATCH_APPLY`. `launchApp(config.app, cwd)` → `{ url, target, stop }`, `E_APP_START` on exit or timeout (the process is killed). Root `pinpoint.config.json` added for ShopZero; `e2e/helpers/app-process.ts` now uses `launchApp` (M2 gate re-run: 3/3). Root devDependencies gain `@pinpoint/llm` and `@pinpoint/repair`. Tests: `packages/repair/test/workspace.test.ts` (8).
 
 ### Task 4: Gates 1–4 and replay options [H gates 2–4]
 

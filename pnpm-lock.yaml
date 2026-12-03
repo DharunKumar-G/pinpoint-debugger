@@ -200,12 +200,18 @@ importers:
       '@pinpoint/guards':
         specifier: workspace:*
         version: link:packages/guards
+      '@pinpoint/llm':
+        specifier: workspace:*
+        version: link:packages/llm
       '@pinpoint/localize':
         specifier: workspace:*
         version: link:packages/localize
       '@pinpoint/recorder':
         specifier: workspace:*
         version: link:packages/recorder
+      '@pinpoint/repair':
+        specifier: workspace:*
+        version: link:packages/repair
       '@pinpoint/replay':
         specifier: workspace:*
         version: link:packages/replay
