@@ -177,7 +177,7 @@ Rules that the tests pin:
 - `hash`: the first 16 hex characters of the sha256 of `JSON.stringify([kind, type ?? null, message, frames, route ?? null, status ?? null])`, using the normalised message.
 - Case ids: `c-YYYYMMDD-HHMMSS-<6 hex>` from the clock (UTC) and the rng. `create` writes `case.json` (status `recorded`, `createdAt` from the clock) and `trace.json` under `<root>/cases/<id>/`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `packages/core/test/signature.test.ts`:
 
@@ -242,21 +242,21 @@ describe('signature', () => {
 - `get rejects unknown ids`: `store.get('nope')` rejects with `{ code: 'E_CASE_NOT_FOUND' }`.
 - `readJson validates`: reading `{"schemaVersion":2}` with `CaseFileSchema` rejects with `{ code: 'E_SCHEMA' }`.
 
-- [ ] **Step 2: Run them and watch them fail**
+- [x] **Step 2: Run them and watch them fail**
 
 Run: `pnpm test packages/core`
 Expected: FAIL, imports such as `makeSignature` and `openCaseStore` are missing.
 
-- [ ] **Step 3: Implement the files listed under Produces**
+- [x] **Step 3: Implement the files listed under Produces**
 
 `seededRng` is mulberry32; the id suffix is `Math.floor(rng.next() * 0x1000000).toString(16).padStart(6, '0')`. Use `node:crypto` `createHash('sha256')`.
 
-- [ ] **Step 4: Run the tests and the check**
+- [x] **Step 4: Run the tests and the check**
 
 Run: `pnpm test packages/core` then `pnpm check`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add packages/core
