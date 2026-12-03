@@ -643,7 +643,7 @@ git commit -m "reuse(ddmin): port debuggingbook ddmin with parity vectors [P1.6]
   - `type ShrinkResult = { recipe: MinimalRecipe; runs: RunRecord[]; requested: number; replays: number }`
   - `shrinkCase(handle: CaseHandle, target: Target, opts?: ShrinkOptions): Promise<ShrinkResult>`: reads `trace.json`; first runs the full trace and throws `PinpointError('E_NOT_REPRODUCED')` unless it fails (status then becomes `reproduced`); runs `ddmin` over step ids with `skip: (ids) => violatesDeps(ids, trace.deps)`; tracks the smallest failing subset seen; when `budgetMs` passes (measured with the injected clock), stops and returns that subset with `partial: true`; writes `minimal.json` and `runs/<runId>.json`; sets the status to `shrunk`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `dependency.test.ts`:
 
@@ -684,19 +684,19 @@ it('refuses a case that no longer fails', async () => { /* shrink against an app
 });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm test packages/shrink`
 Expected: FAIL, `violatesDeps` and `shrinkCase` are missing.
 
-- [ ] **Step 3: Implement `dependency.ts` and `shrink-case.ts` per the Produces block**
+- [x] **Step 3: Implement `dependency.ts` and `shrink-case.ts` per the Produces block**
 
-- [ ] **Step 4: Run the tests and the check**
+- [x] **Step 4: Run the tests and the check**
 
 Run: `pnpm test packages/shrink` then `pnpm check`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add packages/shrink

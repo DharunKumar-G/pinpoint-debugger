@@ -251,6 +251,13 @@ importers:
       '@pinpoint/core':
         specifier: workspace:*
         version: link:../core
+      '@pinpoint/replay':
+        specifier: workspace:*
+        version: link:../replay
+    devDependencies:
+      '@pinpoint/recorder':
+        specifier: workspace:*
+        version: link:../recorder
 
 packages:
 

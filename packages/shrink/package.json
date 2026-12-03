@@ -6,6 +6,10 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@pinpoint/core": "workspace:*"
+    "@pinpoint/core": "workspace:*",
+    "@pinpoint/replay": "workspace:*"
+  },
+  "devDependencies": {
+    "@pinpoint/recorder": "workspace:*"
   }
 }

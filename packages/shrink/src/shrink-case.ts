@@ -1,0 +1,103 @@
+import { rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import {
+  type CaseHandle,
+  type Clock,
+  type MinimalRecipe,
+  PinpointError,
+  type RunRecord,
+  systemClock,
+  TraceSchema,
+} from '@pinpoint/core';
+import { makeTester, type Target, type Tester } from '@pinpoint/replay';
+import { ddmin } from './ddmin';
+import { violatesDeps } from './dependency';
+
+export type ShrinkOptions = {
+  repeats?: number;
+  timeoutMs?: number;
+  /** Stop after this many ms (by `clock`) and return the smallest failing subset seen so far. */
+  budgetMs?: number;
+  clock?: Clock;
+};
+
+export type ShrinkResult = {
+  recipe: MinimalRecipe;
+  runs: RunRecord[];
+  requested: number;
+  replays: number;
+};
+
+class BudgetSpent extends Error {}
+
+/**
+ * Shrinks a case to a minimal recipe: reproduces the full trace, then runs ddmin over its steps,
+ * skipping (without replaying) subsets that drop a step another step depends on. Writes
+ * minimal.json and runs/<runId>.json into the case folder.
+ */
+export async function shrinkCase(
+  handle: CaseHandle,
+  target: Target,
+  opts: ShrinkOptions = {},
+): Promise<ShrinkResult> {
+  const clock = opts.clock ?? systemClock;
+  const started = clock.now();
+  const trace = await handle.read('trace.json', TraceSchema);
+  const tester = makeTester(trace, target, {
+    repeats: opts.repeats,
+    timeoutMs: opts.timeoutMs,
+    clock,
+    skip: (ids) => violatesDeps(ids, trace.deps),
+  });
+  const all = trace.steps.map((step) => step.id);
+
+  try {
+    const verdict = await tester.test(all);
+    if (verdict !== 'FAIL') {
+      const reason = tester.runs.at(-1)?.reason;
+      throw new PinpointError(
+        'E_NOT_REPRODUCED',
+        `case ${handle.id} did not fail on replay: ${verdict}${reason ? ` (${reason})` : ''}`,
+      );
+    }
+    await handle.setStatus('reproduced');
+
+    let smallest: readonly string[] = all;
+    let partial = false;
+    try {
+      const { result } = await ddmin(all, async (subset) => {
+        if (subset.length === all.length) return 'FAIL'; // the full trace was just reproduced
+        if (opts.budgetMs !== undefined && clock.now() - started > opts.budgetMs) {
+          throw new BudgetSpent();
+        }
+        const subsetVerdict = await tester.test(subset);
+        if (subsetVerdict === 'FAIL' && subset.length < smallest.length) smallest = subset;
+        return subsetVerdict;
+      });
+      smallest = result;
+    } catch (error) {
+      if (!(error instanceof BudgetSpent)) throw error;
+      partial = true;
+    }
+
+    const keep = new Set(smallest);
+    const steps = trace.steps.filter((step) => keep.has(step.id));
+    const recipe: MinimalRecipe = {
+      stepIds: steps.map((step) => step.id),
+      steps,
+      from: trace.steps.length,
+      ...(partial ? { partial: true } : {}),
+    };
+    await handle.write('minimal.json', recipe);
+    await handle.setStatus('shrunk');
+    return { recipe, runs: tester.runs, requested: tester.requested, replays: tester.replays };
+  } finally {
+    await saveRuns(handle, tester);
+  }
+}
+
+/** Replaces runs/ with this shrink's run records, so no stale records from an earlier shrink remain. */
+async function saveRuns(handle: CaseHandle, tester: Tester): Promise<void> {
+  await rm(join(handle.dir, 'runs'), { recursive: true, force: true });
+  await Promise.all(tester.runs.map((run) => handle.write(`runs/${run.id}.json`, run)));
+}
