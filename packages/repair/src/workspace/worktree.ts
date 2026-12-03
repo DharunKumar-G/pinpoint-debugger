@@ -29,6 +29,8 @@ export interface Workspace {
 }
 
 const SKIP = new Set(['node_modules', '.git', '.pinpoint']);
+/** Ignore rule for the linked folders: unlike "node_modules/", it also matches symlinks. */
+const LINKS_IGNORE = 'node_modules\n';
 
 /**
  * Runs `fn` in a fresh worktree of `root` with `patch` applied, then removes the worktree even
@@ -40,6 +42,7 @@ export async function withWorkspace<T>(
   fn: (ws: Workspace) => Promise<T>,
 ): Promise<T> {
   const dir = await mkdtemp(join(tmpdir(), 'pinpoint-wt-'));
+  const excludes = `${dir}.exclude`;
   let links: string[] = [];
   try {
     await runGit(root, ['worktree', 'add', '--detach', dir, 'HEAD']);
@@ -51,7 +54,11 @@ export async function withWorkspace<T>(
     return await fn({
       dir,
       async diff() {
-        await runGit(dir, ['add', '-A', '-N']);
+        // On Linux the linked node_modules are symlinks, which a "node_modules/" ignore rule
+        // (directories only) does not cover. An extra excludes file for this command alone keeps
+        // them out of the patch without touching the repository's own ignore files.
+        await writeFile(excludes, LINKS_IGNORE, 'utf8');
+        await runGit(dir, ['-c', `core.excludesFile=${excludes}`, 'add', '-A', '-N']);
         return runGit(dir, ['diff', '--no-color', '--no-ext-diff']);
       },
     });
@@ -60,6 +67,7 @@ export async function withWorkspace<T>(
     await Promise.all(links.map((link) => unlink(link).catch(() => undefined)));
     await runGit(root, ['worktree', 'remove', '--force', dir]).catch(() => undefined);
     await rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    await rm(excludes, { force: true });
     await runGit(root, ['worktree', 'prune']).catch(() => undefined);
   }
 }

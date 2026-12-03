@@ -93,6 +93,7 @@ describe('workspace', { timeout: 60_000 }, () => {
     expect(diff).toContain('+TWO');
     expect(diff).toContain('+++ b/src/new.txt');
     expect(diff).not.toContain('+four'); // the uncommitted change is the base, not the patch
+    expect(diff).not.toContain('node_modules'); // linked folders (symlinks on Linux) stay out
   });
 
   it('withWorkspace: a unified diff applies with git apply', async () => {
