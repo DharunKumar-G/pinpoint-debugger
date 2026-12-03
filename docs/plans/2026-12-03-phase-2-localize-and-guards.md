@@ -734,7 +734,7 @@ Add the VS Code test tooling to `research/registry.yaml` `tooling:` with exact p
   - Commands `pinpoint.openCase`, `pinpoint.showHeatmap`, `pinpoint.jumpToBug`; a `pinpoint.suspects` tree view. The extension activates when the workspace has a `.pinpoint` folder.
   - Scripts: `test` (Vitest, the model and client) and `test:vscode` (`@vscode/test-electron`, the suite below).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 // model.test.ts (Vitest)
@@ -756,24 +756,30 @@ it('jumpToBug opens the top suspect at its line', async () => {
 });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm install` then `pnpm test packages/vscode`
 Expected: FAIL, the model and client are missing.
 
-- [ ] **Step 3: Implement the model, the client and `extension.ts`**
+- [x] **Step 3: Implement the model, the client and `extension.ts`**
 
-- [ ] **Step 4: Run the tests, the check and the VS Code suite**
+- [x] **Step 4: Run the tests, the check and the VS Code suite**
 
 Run: `pnpm test packages/vscode`, `pnpm check`, then `pnpm --filter @pinpoint/vscode test:vscode`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add packages .gitignore .github/workflows/ci.yml research/registry.yaml pnpm-lock.yaml
 git commit -m "feat(vscode): heatmap, Top suspects, guard diagnostics and Jump to bug [P2.10]"
 ```
+
+> DONE 2026-12-03. Changes to this task as written:
+> - **A fourth command, `pinpoint.runGuards`**, fills the diagnostics: it calls `guard.run` with the settings `pinpoint.guardPaths` (default `["src"]`) and `pinpoint.guards` (default all three). Without it nothing would produce findings for the extension (no task writes `findings.json`). `pinpoint.serverCommand` is a string array; empty means Node with tsx running this repository's CLI (found by walking up from the extension).
+> - **The test build.** VS Code needs a plain extension name, so `test/vscode/run.ts` bundles `src/extension.ts` and the suite with esbuild 0.28.2 into `packages/vscode/.build/` (gitignored) with a manifest named `pinpoint` (publisher `pinpoint`), then runs VS Code 1.146.0 on the fixture workspace with `--disable-extensions`. The suite uses a small runner with `node:assert` (no mocha); `packages/vscode/vitest.config.ts` keeps Vitest to `test/*.test.ts`.
+> - **Jump to bug** goes to `ranked[0]` of the fixture's real localized case, which is line 12 of `checkout` (the function-level tie noted under Task 2), so the suite checks the fixture's own top suspect rather than the reduce line. The fixture case was made with the real pipeline (tsx process, shrink with coverage, localize) and kept without its `runs/`; `.gitignore` re-includes its `.pinpoint/`.
+> - The model test imports `serve` from `@pinpoint/cli` (now exported from `main.ts`); `rpcClient(input, output)` is the stream-level client that `connect` wraps. Locally on Windows the VS Code suite takes about 2 min 45 s including the first download.
 
 ---
 

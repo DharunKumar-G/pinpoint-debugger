@@ -9,6 +9,8 @@ import { serve } from './commands/serve';
 import { showCommand } from './commands/show';
 import { shrinkCommand } from './commands/shrink';
 
+export { serve };
+
 export type CliIO = {
   stdout: { write(s: string): void };
   stderr: { write(s: string): void };

@@ -14,3 +14,7 @@ playwright-report/
 __pycache__/
 .DS_Store
 Thumbs.db
+.vscode-test/
+packages/vscode/.build/
+# The VS Code fixture workspace keeps its localized case.
+!packages/vscode/test/fixtures/workspace/.pinpoint/

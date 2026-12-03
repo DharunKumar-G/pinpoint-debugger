@@ -1,0 +1,1032 @@
+[
+  {
+    "ef": 2,
+    "ep": 2,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 66,
+    "nf": 5,
+    "np": 7,
+    "ochiai": 0.377964,
+    "tarantula": 0.5625
+  },
+  {
+    "ef": 2,
+    "ep": 2,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 67,
+    "nf": 5,
+    "np": 7,
+    "ochiai": 0.377964,
+    "tarantula": 0.5625
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 69,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 70,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 8,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 72,
+    "nf": 0,
+    "np": 1,
+    "ochiai": 0.68313,
+    "tarantula": 0.529412
+  },
+  {
+    "ef": 7,
+    "ep": 8,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 73,
+    "nf": 0,
+    "np": 1,
+    "ochiai": 0.68313,
+    "tarantula": 0.529412
+  },
+  {
+    "ef": 7,
+    "ep": 8,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 74,
+    "nf": 0,
+    "np": 1,
+    "ochiai": 0.68313,
+    "tarantula": 0.529412
+  },
+  {
+    "ef": 7,
+    "ep": 8,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 75,
+    "nf": 0,
+    "np": 1,
+    "ochiai": 0.68313,
+    "tarantula": 0.529412
+  },
+  {
+    "ef": 7,
+    "ep": 7,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 77,
+    "nf": 0,
+    "np": 2,
+    "ochiai": 0.707107,
+    "tarantula": 0.5625
+  },
+  {
+    "ef": 7,
+    "ep": 7,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 78,
+    "nf": 0,
+    "np": 2,
+    "ochiai": 0.707107,
+    "tarantula": 0.5625
+  },
+  {
+    "ef": 7,
+    "ep": 7,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 79,
+    "nf": 0,
+    "np": 2,
+    "ochiai": 0.707107,
+    "tarantula": 0.5625
+  },
+  {
+    "ef": 7,
+    "ep": 5,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 81,
+    "nf": 0,
+    "np": 4,
+    "ochiai": 0.763763,
+    "tarantula": 0.642857
+  },
+  {
+    "ef": 7,
+    "ep": 5,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 82,
+    "nf": 0,
+    "np": 4,
+    "ochiai": 0.763763,
+    "tarantula": 0.642857
+  },
+  {
+    "ef": 7,
+    "ep": 5,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 83,
+    "nf": 0,
+    "np": 4,
+    "ochiai": 0.763763,
+    "tarantula": 0.642857
+  },
+  {
+    "ef": 7,
+    "ep": 4,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 123,
+    "nf": 0,
+    "np": 5,
+    "ochiai": 0.797724,
+    "tarantula": 0.692308
+  },
+  {
+    "ef": 7,
+    "ep": 4,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 127,
+    "nf": 0,
+    "np": 5,
+    "ochiai": 0.797724,
+    "tarantula": 0.692308
+  },
+  {
+    "ef": 2,
+    "ep": 4,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 128,
+    "nf": 5,
+    "np": 5,
+    "ochiai": 0.308607,
+    "tarantula": 0.391304
+  },
+  {
+    "ef": 2,
+    "ep": 4,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 129,
+    "nf": 5,
+    "np": 5,
+    "ochiai": 0.308607,
+    "tarantula": 0.391304
+  },
+  {
+    "ef": 2,
+    "ep": 4,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 130,
+    "nf": 5,
+    "np": 5,
+    "ochiai": 0.308607,
+    "tarantula": 0.391304
+  },
+  {
+    "ef": 7,
+    "ep": 0,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 131,
+    "nf": 0,
+    "np": 9,
+    "ochiai": 1,
+    "tarantula": 1
+  },
+  {
+    "ef": 7,
+    "ep": 4,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 132,
+    "nf": 0,
+    "np": 5,
+    "ochiai": 0.797724,
+    "tarantula": 0.692308
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 134,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 135,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 136,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 138,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 140,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 141,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 142,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 143,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 145,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 146,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 147,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 148,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 149,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/app.ts",
+    "line": 150,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 2,
+    "ep": 2,
+    "file": "demo/shopzero/src/catalog.ts",
+    "line": 12,
+    "nf": 5,
+    "np": 7,
+    "ochiai": 0.377964,
+    "tarantula": 0.5625
+  },
+  {
+    "ef": 2,
+    "ep": 2,
+    "file": "demo/shopzero/src/catalog.ts",
+    "line": 13,
+    "nf": 5,
+    "np": 7,
+    "ochiai": 0.377964,
+    "tarantula": 0.5625
+  },
+  {
+    "ef": 2,
+    "ep": 2,
+    "file": "demo/shopzero/src/catalog.ts",
+    "line": 14,
+    "nf": 5,
+    "np": 7,
+    "ochiai": 0.377964,
+    "tarantula": 0.5625
+  },
+  {
+    "ef": 7,
+    "ep": 6,
+    "file": "demo/shopzero/src/catalog.ts",
+    "line": 16,
+    "nf": 0,
+    "np": 3,
+    "ochiai": 0.733799,
+    "tarantula": 0.6
+  },
+  {
+    "ef": 7,
+    "ep": 6,
+    "file": "demo/shopzero/src/catalog.ts",
+    "line": 17,
+    "nf": 0,
+    "np": 3,
+    "ochiai": 0.733799,
+    "tarantula": 0.6
+  },
+  {
+    "ef": 7,
+    "ep": 6,
+    "file": "demo/shopzero/src/catalog.ts",
+    "line": 18,
+    "nf": 0,
+    "np": 3,
+    "ochiai": 0.733799,
+    "tarantula": 0.6
+  },
+  {
+    "ef": 7,
+    "ep": 5,
+    "file": "demo/shopzero/src/catalog.ts",
+    "line": 19,
+    "nf": 0,
+    "np": 4,
+    "ochiai": 0.763763,
+    "tarantula": 0.642857
+  },
+  {
+    "ef": 7,
+    "ep": 6,
+    "file": "demo/shopzero/src/catalog.ts",
+    "line": 20,
+    "nf": 0,
+    "np": 3,
+    "ochiai": 0.733799,
+    "tarantula": 0.6
+  },
+  {
+    "ef": 7,
+    "ep": 5,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 8,
+    "nf": 0,
+    "np": 4,
+    "ochiai": 0.763763,
+    "tarantula": 0.642857
+  },
+  {
+    "ef": 7,
+    "ep": 5,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 9,
+    "nf": 0,
+    "np": 4,
+    "ochiai": 0.763763,
+    "tarantula": 0.642857
+  },
+  {
+    "ef": 7,
+    "ep": 5,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 10,
+    "nf": 0,
+    "np": 4,
+    "ochiai": 0.763763,
+    "tarantula": 0.642857
+  },
+  {
+    "ef": 7,
+    "ep": 1,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 12,
+    "nf": 0,
+    "np": 8,
+    "ochiai": 0.935414,
+    "tarantula": 0.9
+  },
+  {
+    "ef": 7,
+    "ep": 1,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 13,
+    "nf": 0,
+    "np": 8,
+    "ochiai": 0.935414,
+    "tarantula": 0.9
+  },
+  {
+    "ef": 7,
+    "ep": 1,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 14,
+    "nf": 0,
+    "np": 8,
+    "ochiai": 0.935414,
+    "tarantula": 0.9
+  },
+  {
+    "ef": 7,
+    "ep": 1,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 15,
+    "nf": 0,
+    "np": 8,
+    "ochiai": 0.935414,
+    "tarantula": 0.9
+  },
+  {
+    "ef": 7,
+    "ep": 1,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 17,
+    "nf": 0,
+    "np": 8,
+    "ochiai": 0.935414,
+    "tarantula": 0.9
+  },
+  {
+    "ef": 7,
+    "ep": 1,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 18,
+    "nf": 0,
+    "np": 8,
+    "ochiai": 0.935414,
+    "tarantula": 0.9
+  },
+  {
+    "ef": 7,
+    "ep": 1,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 19,
+    "nf": 0,
+    "np": 8,
+    "ochiai": 0.935414,
+    "tarantula": 0.9
+  },
+  {
+    "ef": 7,
+    "ep": 1,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 20,
+    "nf": 0,
+    "np": 8,
+    "ochiai": 0.935414,
+    "tarantula": 0.9
+  },
+  {
+    "ef": 7,
+    "ep": 1,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 22,
+    "nf": 0,
+    "np": 8,
+    "ochiai": 0.935414,
+    "tarantula": 0.9
+  },
+  {
+    "ef": 7,
+    "ep": 1,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 23,
+    "nf": 0,
+    "np": 8,
+    "ochiai": 0.935414,
+    "tarantula": 0.9
+  },
+  {
+    "ef": 7,
+    "ep": 5,
+    "file": "demo/shopzero/src/checkout.ts",
+    "line": 24,
+    "nf": 0,
+    "np": 4,
+    "ochiai": 0.763763,
+    "tarantula": 0.642857
+  },
+  {
+    "ef": 2,
+    "ep": 4,
+    "file": "demo/shopzero/src/errors.ts",
+    "line": 3,
+    "nf": 5,
+    "np": 5,
+    "ochiai": 0.308607,
+    "tarantula": 0.391304
+  },
+  {
+    "ef": 2,
+    "ep": 4,
+    "file": "demo/shopzero/src/errors.ts",
+    "line": 4,
+    "nf": 5,
+    "np": 5,
+    "ochiai": 0.308607,
+    "tarantula": 0.391304
+  },
+  {
+    "ef": 2,
+    "ep": 4,
+    "file": "demo/shopzero/src/errors.ts",
+    "line": 6,
+    "nf": 5,
+    "np": 5,
+    "ochiai": 0.308607,
+    "tarantula": 0.391304
+  },
+  {
+    "ef": 2,
+    "ep": 4,
+    "file": "demo/shopzero/src/errors.ts",
+    "line": 7,
+    "nf": 5,
+    "np": 5,
+    "ochiai": 0.308607,
+    "tarantula": 0.391304
+  },
+  {
+    "ef": 2,
+    "ep": 4,
+    "file": "demo/shopzero/src/errors.ts",
+    "line": 8,
+    "nf": 5,
+    "np": 5,
+    "ochiai": 0.308607,
+    "tarantula": 0.391304
+  },
+  {
+    "ef": 2,
+    "ep": 4,
+    "file": "demo/shopzero/src/errors.ts",
+    "line": 9,
+    "nf": 5,
+    "np": 5,
+    "ochiai": 0.308607,
+    "tarantula": 0.391304
+  },
+  {
+    "ef": 2,
+    "ep": 4,
+    "file": "demo/shopzero/src/errors.ts",
+    "line": 10,
+    "nf": 5,
+    "np": 5,
+    "ochiai": 0.308607,
+    "tarantula": 0.391304
+  },
+  {
+    "ef": 2,
+    "ep": 4,
+    "file": "demo/shopzero/src/errors.ts",
+    "line": 11,
+    "nf": 5,
+    "np": 5,
+    "ochiai": 0.308607,
+    "tarantula": 0.391304
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/shipping.ts",
+    "line": 4,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/shipping.ts",
+    "line": 5,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/shipping.ts",
+    "line": 6,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/shipping.ts",
+    "line": 8,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/shipping.ts",
+    "line": 9,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/shipping.ts",
+    "line": 12,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 15,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 16,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 17,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 18,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 19,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 20,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 22,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 23,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 24,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 25,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 9,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 26,
+    "nf": 0,
+    "np": 0,
+    "ochiai": 0.661438,
+    "tarantula": 0.5
+  },
+  {
+    "ef": 7,
+    "ep": 6,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 28,
+    "nf": 0,
+    "np": 3,
+    "ochiai": 0.733799,
+    "tarantula": 0.6
+  },
+  {
+    "ef": 7,
+    "ep": 6,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 29,
+    "nf": 0,
+    "np": 3,
+    "ochiai": 0.733799,
+    "tarantula": 0.6
+  },
+  {
+    "ef": 7,
+    "ep": 6,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 30,
+    "nf": 0,
+    "np": 3,
+    "ochiai": 0.733799,
+    "tarantula": 0.6
+  },
+  {
+    "ef": 7,
+    "ep": 6,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 31,
+    "nf": 0,
+    "np": 3,
+    "ochiai": 0.733799,
+    "tarantula": 0.6
+  },
+  {
+    "ef": 7,
+    "ep": 6,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 32,
+    "nf": 0,
+    "np": 3,
+    "ochiai": 0.733799,
+    "tarantula": 0.6
+  },
+  {
+    "ef": 7,
+    "ep": 5,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 33,
+    "nf": 0,
+    "np": 4,
+    "ochiai": 0.763763,
+    "tarantula": 0.642857
+  },
+  {
+    "ef": 7,
+    "ep": 5,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 34,
+    "nf": 0,
+    "np": 4,
+    "ochiai": 0.763763,
+    "tarantula": 0.642857
+  },
+  {
+    "ef": 7,
+    "ep": 6,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 35,
+    "nf": 0,
+    "np": 3,
+    "ochiai": 0.733799,
+    "tarantula": 0.6
+  },
+  {
+    "ef": 7,
+    "ep": 7,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 37,
+    "nf": 0,
+    "np": 2,
+    "ochiai": 0.707107,
+    "tarantula": 0.5625
+  },
+  {
+    "ef": 7,
+    "ep": 7,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 38,
+    "nf": 0,
+    "np": 2,
+    "ochiai": 0.707107,
+    "tarantula": 0.5625
+  },
+  {
+    "ef": 7,
+    "ep": 7,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 39,
+    "nf": 0,
+    "np": 2,
+    "ochiai": 0.707107,
+    "tarantula": 0.5625
+  },
+  {
+    "ef": 7,
+    "ep": 7,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 40,
+    "nf": 0,
+    "np": 2,
+    "ochiai": 0.707107,
+    "tarantula": 0.5625
+  },
+  {
+    "ef": 7,
+    "ep": 3,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 41,
+    "nf": 0,
+    "np": 6,
+    "ochiai": 0.83666,
+    "tarantula": 0.75
+  },
+  {
+    "ef": 7,
+    "ep": 3,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 42,
+    "nf": 0,
+    "np": 6,
+    "ochiai": 0.83666,
+    "tarantula": 0.75
+  },
+  {
+    "ef": 7,
+    "ep": 7,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 43,
+    "nf": 0,
+    "np": 2,
+    "ochiai": 0.707107,
+    "tarantula": 0.5625
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 45,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 46,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 47,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 48,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 49,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  },
+  {
+    "ef": 0,
+    "ep": 1,
+    "file": "demo/shopzero/src/store.ts",
+    "line": 50,
+    "nf": 7,
+    "np": 8,
+    "ochiai": 0,
+    "tarantula": 0
+  }
+]

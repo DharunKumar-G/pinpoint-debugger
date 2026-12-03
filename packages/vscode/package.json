@@ -1,0 +1,98 @@
+{
+  "name": "@pinpoint/vscode",
+  "displayName": "Pinpoint",
+  "description": "Ranked suspect lines, a heatmap and guard diagnostics from Pinpoint cases.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/extension.ts"
+  },
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "activationEvents": [
+    "workspaceContains:.pinpoint"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "pinpoint.openCase",
+        "title": "Pinpoint: Open Case"
+      },
+      {
+        "command": "pinpoint.showHeatmap",
+        "title": "Pinpoint: Show Heatmap"
+      },
+      {
+        "command": "pinpoint.jumpToBug",
+        "title": "Pinpoint: Jump to Bug"
+      },
+      {
+        "command": "pinpoint.runGuards",
+        "title": "Pinpoint: Run Guards"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "pinpoint.suspects",
+          "name": "Top suspects"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Pinpoint",
+      "properties": {
+        "pinpoint.serverCommand": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Command and arguments that start the engine server (JSON-RPC on stdio). Empty: Node with tsx running this repository's CLI, `serve --stdio`."
+        },
+        "pinpoint.guardPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "src"
+          ],
+          "description": "Files and folders Pinpoint: Run Guards checks, relative to the workspace folder."
+        },
+        "pinpoint.guards": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "package",
+              "api",
+              "redos"
+            ]
+          },
+          "default": [
+            "package",
+            "api",
+            "redos"
+          ],
+          "description": "Guards Pinpoint: Run Guards runs. The package guard reads npm registry metadata."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:vscode": "tsx test/vscode/run.ts"
+  },
+  "dependencies": {
+    "@pinpoint/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@pinpoint/cli": "workspace:*",
+    "@types/vscode": "1.146.0",
+    "@vscode/test-electron": "3.1.0",
+    "esbuild": "0.28.2"
+  }
+}

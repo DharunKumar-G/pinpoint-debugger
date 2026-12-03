@@ -1,0 +1,97 @@
+{
+  "from": 11,
+  "stepIds": [
+    "s0008",
+    "s0009",
+    "s0010",
+    "s0011"
+  ],
+  "steps": [
+    {
+      "binds": {
+        "cartId_2": "/cartId"
+      },
+      "id": "s0008",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/cart",
+      "response": {
+        "body": {
+          "cartId": "c2"
+        },
+        "status": 201
+      },
+      "t": 130
+    },
+    {
+      "body": {
+        "productId": "p1",
+        "qty": 1
+      },
+      "id": "s0009",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/cart/{{cartId_2}}/items",
+      "response": {
+        "body": {
+          "cartId": "c2",
+          "items": [
+            {
+              "productId": "p1",
+              "qty": 2
+            }
+          ]
+        },
+        "status": 200
+      },
+      "t": 135,
+      "uses": [
+        "cartId_2"
+      ]
+    },
+    {
+      "body": {
+        "qty": 0
+      },
+      "id": "s0010",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/cart/{{cartId_2}}/items/p1",
+      "response": {
+        "body": {
+          "cartId": "c2",
+          "items": [
+            {
+              "productId": "p1",
+              "qty": 0
+            }
+          ]
+        },
+        "status": 200
+      },
+      "t": 140,
+      "uses": [
+        "cartId_2"
+      ]
+    },
+    {
+      "body": {
+        "cartId": "{{cartId_2}}"
+      },
+      "id": "s0011",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/checkout",
+      "response": {
+        "body": {
+          "error": "INTERNAL"
+        },
+        "status": 500
+      },
+      "t": 144,
+      "uses": [
+        "cartId_2"
+      ]
+    }
+  ]
+}

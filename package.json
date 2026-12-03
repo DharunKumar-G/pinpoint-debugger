@@ -15,6 +15,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@pinpoint/cli": "workspace:*",
     "@pinpoint/core": "workspace:*",
     "@pinpoint/demo-shopzero": "workspace:*",
     "@pinpoint/guards": "workspace:*",
@@ -23,6 +24,7 @@
     "@pinpoint/replay": "workspace:*",
     "@pinpoint/report": "workspace:*",
     "@pinpoint/shrink": "workspace:*",
+    "@pinpoint/vscode": "workspace:*",
     "@playwright/test": "1.65.2",
     "@types/node": "26.6.11",
     "playwright": "1.65.2",

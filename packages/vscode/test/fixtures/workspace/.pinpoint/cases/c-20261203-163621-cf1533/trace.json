@@ -1,0 +1,319 @@
+{
+  "app": {
+    "baseUrl": "http://127.0.0.1:60064",
+    "name": "shopzero"
+  },
+  "deps": {
+    "s0005": [
+      "s0004"
+    ],
+    "s0006": [
+      "s0004"
+    ],
+    "s0007": [
+      "s0004"
+    ],
+    "s0009": [
+      "s0008"
+    ],
+    "s0010": [
+      "s0008"
+    ],
+    "s0011": [
+      "s0008"
+    ]
+  },
+  "failure": {
+    "frames": [
+      "demo/shopzero/src/checkout.ts:checkout",
+      "demo/shopzero/src/app.ts:<anonymous>"
+    ],
+    "hash": "be668d3c58de04e4",
+    "kind": "exception",
+    "message": "Reduce of empty array with no initial value",
+    "route": "POST /api/checkout",
+    "status": 500,
+    "type": "TypeError"
+  },
+  "schemaVersion": 1,
+  "sessionId": "vscode-fixture",
+  "steps": [
+    {
+      "id": "s0001",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/products",
+      "response": {
+        "body": [
+          {
+            "id": "p1",
+            "name": "Mug",
+            "price": 499,
+            "weight": 350
+          },
+          {
+            "id": "p2",
+            "name": "Notebook",
+            "price": 299,
+            "weight": 200
+          },
+          {
+            "id": "p3",
+            "name": "Lamp",
+            "price": 1999,
+            "weight": 1200
+          }
+        ],
+        "status": 200
+      },
+      "t": 0
+    },
+    {
+      "id": "s0002",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/products",
+      "response": {
+        "body": [
+          {
+            "id": "p1",
+            "name": "Mug",
+            "price": 499,
+            "weight": 350
+          },
+          {
+            "id": "p2",
+            "name": "Notebook",
+            "price": 299,
+            "weight": 200
+          },
+          {
+            "id": "p3",
+            "name": "Lamp",
+            "price": 1999,
+            "weight": 1200
+          }
+        ],
+        "status": 200
+      },
+      "t": 35
+    },
+    {
+      "id": "s0003",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/products",
+      "response": {
+        "body": [
+          {
+            "id": "p1",
+            "name": "Mug",
+            "price": 499,
+            "weight": 350
+          },
+          {
+            "id": "p2",
+            "name": "Notebook",
+            "price": 299,
+            "weight": 200
+          },
+          {
+            "id": "p3",
+            "name": "Lamp",
+            "price": 1999,
+            "weight": 1200
+          }
+        ],
+        "status": 200
+      },
+      "t": 40
+    },
+    {
+      "binds": {
+        "cartId": "/cartId"
+      },
+      "id": "s0004",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/cart",
+      "response": {
+        "body": {
+          "cartId": "c1"
+        },
+        "status": 201
+      },
+      "t": 102
+    },
+    {
+      "body": {
+        "productId": "p2",
+        "qty": 1
+      },
+      "id": "s0005",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/cart/{{cartId}}/items",
+      "response": {
+        "body": {
+          "cartId": "c1",
+          "items": [
+            {
+              "productId": "p2",
+              "qty": 1
+            }
+          ]
+        },
+        "status": 200
+      },
+      "t": 112,
+      "uses": [
+        "cartId"
+      ]
+    },
+    {
+      "body": {
+        "productId": "p3",
+        "qty": 2
+      },
+      "id": "s0006",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/cart/{{cartId}}/items",
+      "response": {
+        "body": {
+          "cartId": "c1",
+          "items": [
+            {
+              "productId": "p2",
+              "qty": 1
+            },
+            {
+              "productId": "p3",
+              "qty": 2
+            }
+          ]
+        },
+        "status": 200
+      },
+      "t": 121,
+      "uses": [
+        "cartId"
+      ]
+    },
+    {
+      "body": {
+        "qty": 3
+      },
+      "id": "s0007",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/cart/{{cartId}}/items/p2",
+      "response": {
+        "body": {
+          "cartId": "c1",
+          "items": [
+            {
+              "productId": "p2",
+              "qty": 3
+            },
+            {
+              "productId": "p3",
+              "qty": 2
+            }
+          ]
+        },
+        "status": 200
+      },
+      "t": 125,
+      "uses": [
+        "cartId"
+      ]
+    },
+    {
+      "binds": {
+        "cartId_2": "/cartId"
+      },
+      "id": "s0008",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/cart",
+      "response": {
+        "body": {
+          "cartId": "c2"
+        },
+        "status": 201
+      },
+      "t": 130
+    },
+    {
+      "body": {
+        "productId": "p1",
+        "qty": 2
+      },
+      "id": "s0009",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/cart/{{cartId_2}}/items",
+      "response": {
+        "body": {
+          "cartId": "c2",
+          "items": [
+            {
+              "productId": "p1",
+              "qty": 2
+            }
+          ]
+        },
+        "status": 200
+      },
+      "t": 135,
+      "uses": [
+        "cartId_2"
+      ]
+    },
+    {
+      "body": {
+        "qty": 0
+      },
+      "id": "s0010",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/cart/{{cartId_2}}/items/p1",
+      "response": {
+        "body": {
+          "cartId": "c2",
+          "items": [
+            {
+              "productId": "p1",
+              "qty": 0
+            }
+          ]
+        },
+        "status": 200
+      },
+      "t": 140,
+      "uses": [
+        "cartId_2"
+      ]
+    },
+    {
+      "body": {
+        "cartId": "{{cartId_2}}"
+      },
+      "id": "s0011",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/checkout",
+      "response": {
+        "body": {
+          "error": "INTERNAL"
+        },
+        "status": 500
+      },
+      "t": 144,
+      "uses": [
+        "cartId_2"
+      ]
+    }
+  ]
+}

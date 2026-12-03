@@ -36,6 +36,9 @@ tooling:
   - { package: "@playwright/test", version: "same as playwright", license: Apache-2.0, use: "exported UI regression tests" }
   - { package: "@types/node", version: "matches your Node major", license: MIT, use: types }
   - { package: "@types/express", version: "latest at install", license: MIT, use: types }
+  - { package: "@types/vscode", version: 1.146.0, license: MIT, use: "VS Code API types; packages/vscode engines.vscode ^1.146.0" }
+  - { package: "@vscode/test-electron", version: 3.1.0, license: MIT, use: "runs the extension suite in VS Code 1.146.0 (downloaded into .vscode-test/)" }
+  - { package: esbuild, version: 0.28.2, license: MIT, use: "bundles the VS Code extension and its suite for tests (the version tsx uses)" }
 
 entries:
   - id: ddmin

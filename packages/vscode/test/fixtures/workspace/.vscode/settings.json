@@ -1,0 +1,4 @@
+{
+  "pinpoint.guardPaths": ["demo/shopzero/src"],
+  "pinpoint.guards": ["redos"]
+}

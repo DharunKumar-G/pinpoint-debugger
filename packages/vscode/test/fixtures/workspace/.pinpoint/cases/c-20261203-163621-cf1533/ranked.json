@@ -1,0 +1,962 @@
+[
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 12,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.935 (failing 7/7, passing 1/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.935414
+  },
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 13,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.935 (failing 7/7, passing 1/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.935414
+  },
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 14,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.935 (failing 7/7, passing 1/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.935414
+  },
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 15,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.935 (failing 7/7, passing 1/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.935414
+  },
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 17,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.935 (failing 7/7, passing 1/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.935414
+  },
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 18,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.935 (failing 7/7, passing 1/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.935414
+  },
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 19,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.935 (failing 7/7, passing 1/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.935414
+  },
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 20,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.935 (failing 7/7, passing 1/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.935414
+  },
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 22,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.935 (failing 7/7, passing 1/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.935414
+  },
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 23,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.935 (failing 7/7, passing 1/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.935414
+  },
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 8,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.764 (failing 7/7, passing 5/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.763763
+  },
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 9,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.764 (failing 7/7, passing 5/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.763763
+  },
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 10,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.764 (failing 7/7, passing 5/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.763763
+  },
+  {
+    "file": "demo/shopzero/src/checkout.ts",
+    "fn": "checkout",
+    "line": 24,
+    "reasons": [
+      "on the crash stack (frame 1: checkout)",
+      "ochiai 0.764 (failing 7/7, passing 5/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.763763
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "handleErrors",
+    "line": 131,
+    "reasons": [
+      "ochiai 1.000 (failing 7/7, passing 0/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 1
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "setQuantity",
+    "line": 41,
+    "reasons": [
+      "ochiai 0.837 (failing 7/7, passing 3/9)"
+    ],
+    "score": 0.83666
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "setQuantity",
+    "line": 42,
+    "reasons": [
+      "ochiai 0.837 (failing 7/7, passing 3/9)"
+    ],
+    "score": 0.83666
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "handleErrors",
+    "line": 123,
+    "reasons": [
+      "ochiai 0.798 (failing 7/7, passing 4/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.797724
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "handleErrors",
+    "line": 127,
+    "reasons": [
+      "ochiai 0.798 (failing 7/7, passing 4/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.797724
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "handleErrors",
+    "line": 132,
+    "reasons": [
+      "ochiai 0.798 (failing 7/7, passing 4/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.797724
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 81,
+    "reasons": [
+      "ochiai 0.764 (failing 7/7, passing 5/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.763763
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 82,
+    "reasons": [
+      "ochiai 0.764 (failing 7/7, passing 5/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.763763
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 83,
+    "reasons": [
+      "ochiai 0.764 (failing 7/7, passing 5/9)",
+      "only in the failing run, not in its nearest passing run"
+    ],
+    "score": 0.763763
+  },
+  {
+    "file": "demo/shopzero/src/catalog.ts",
+    "fn": "getProduct",
+    "line": 19,
+    "reasons": [
+      "ochiai 0.764 (failing 7/7, passing 5/9)"
+    ],
+    "score": 0.763763
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addItem",
+    "line": 33,
+    "reasons": [
+      "ochiai 0.764 (failing 7/7, passing 5/9)"
+    ],
+    "score": 0.763763
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addItem",
+    "line": 34,
+    "reasons": [
+      "ochiai 0.764 (failing 7/7, passing 5/9)"
+    ],
+    "score": 0.763763
+  },
+  {
+    "file": "demo/shopzero/src/catalog.ts",
+    "fn": "getProduct",
+    "line": 16,
+    "reasons": [
+      "ochiai 0.734 (failing 7/7, passing 6/9)"
+    ],
+    "score": 0.733799
+  },
+  {
+    "file": "demo/shopzero/src/catalog.ts",
+    "fn": "getProduct",
+    "line": 17,
+    "reasons": [
+      "ochiai 0.734 (failing 7/7, passing 6/9)"
+    ],
+    "score": 0.733799
+  },
+  {
+    "file": "demo/shopzero/src/catalog.ts",
+    "fn": "getProduct",
+    "line": 18,
+    "reasons": [
+      "ochiai 0.734 (failing 7/7, passing 6/9)"
+    ],
+    "score": 0.733799
+  },
+  {
+    "file": "demo/shopzero/src/catalog.ts",
+    "fn": "getProduct",
+    "line": 20,
+    "reasons": [
+      "ochiai 0.734 (failing 7/7, passing 6/9)"
+    ],
+    "score": 0.733799
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addItem",
+    "line": 28,
+    "reasons": [
+      "ochiai 0.734 (failing 7/7, passing 6/9)"
+    ],
+    "score": 0.733799
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addItem",
+    "line": 29,
+    "reasons": [
+      "ochiai 0.734 (failing 7/7, passing 6/9)"
+    ],
+    "score": 0.733799
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addItem",
+    "line": 30,
+    "reasons": [
+      "ochiai 0.734 (failing 7/7, passing 6/9)"
+    ],
+    "score": 0.733799
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addItem",
+    "line": 31,
+    "reasons": [
+      "ochiai 0.734 (failing 7/7, passing 6/9)"
+    ],
+    "score": 0.733799
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addItem",
+    "line": 32,
+    "reasons": [
+      "ochiai 0.734 (failing 7/7, passing 6/9)"
+    ],
+    "score": 0.733799
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addItem",
+    "line": 35,
+    "reasons": [
+      "ochiai 0.734 (failing 7/7, passing 6/9)"
+    ],
+    "score": 0.733799
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 77,
+    "reasons": [
+      "ochiai 0.707 (failing 7/7, passing 7/9)"
+    ],
+    "score": 0.707107
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 78,
+    "reasons": [
+      "ochiai 0.707 (failing 7/7, passing 7/9)"
+    ],
+    "score": 0.707107
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 79,
+    "reasons": [
+      "ochiai 0.707 (failing 7/7, passing 7/9)"
+    ],
+    "score": 0.707107
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "setQuantity",
+    "line": 37,
+    "reasons": [
+      "ochiai 0.707 (failing 7/7, passing 7/9)"
+    ],
+    "score": 0.707107
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "setQuantity",
+    "line": 38,
+    "reasons": [
+      "ochiai 0.707 (failing 7/7, passing 7/9)"
+    ],
+    "score": 0.707107
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "setQuantity",
+    "line": 39,
+    "reasons": [
+      "ochiai 0.707 (failing 7/7, passing 7/9)"
+    ],
+    "score": 0.707107
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "setQuantity",
+    "line": 40,
+    "reasons": [
+      "ochiai 0.707 (failing 7/7, passing 7/9)"
+    ],
+    "score": 0.707107
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "setQuantity",
+    "line": 43,
+    "reasons": [
+      "ochiai 0.707 (failing 7/7, passing 7/9)"
+    ],
+    "score": 0.707107
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 72,
+    "reasons": [
+      "ochiai 0.683 (failing 7/7, passing 8/9)"
+    ],
+    "score": 0.68313
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 73,
+    "reasons": [
+      "ochiai 0.683 (failing 7/7, passing 8/9)"
+    ],
+    "score": 0.68313
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 74,
+    "reasons": [
+      "ochiai 0.683 (failing 7/7, passing 8/9)"
+    ],
+    "score": 0.68313
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 75,
+    "reasons": [
+      "ochiai 0.683 (failing 7/7, passing 8/9)"
+    ],
+    "score": 0.68313
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 69,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 70,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "bodyOf",
+    "line": 134,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "bodyOf",
+    "line": 135,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "bodyOf",
+    "line": 136,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "bodyOf",
+    "line": 138,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "stringField",
+    "line": 140,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "stringField",
+    "line": 141,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "stringField",
+    "line": 142,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "stringField",
+    "line": 143,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "quantity",
+    "line": 145,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "quantity",
+    "line": 146,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "quantity",
+    "line": 149,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "quantity",
+    "line": 150,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "createCart",
+    "line": 15,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "createCart",
+    "line": 16,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "createCart",
+    "line": 17,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "createCart",
+    "line": 18,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "createCart",
+    "line": 19,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "createCart",
+    "line": 20,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "cart",
+    "line": 22,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "cart",
+    "line": 23,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "cart",
+    "line": 24,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "cart",
+    "line": 25,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "cart",
+    "line": 26,
+    "reasons": [
+      "ochiai 0.661 (failing 7/7, passing 9/9)"
+    ],
+    "score": 0.661438
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 66,
+    "reasons": [
+      "ochiai 0.378 (failing 2/7, passing 2/9)"
+    ],
+    "score": 0.377964
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "createApp",
+    "line": 67,
+    "reasons": [
+      "ochiai 0.378 (failing 2/7, passing 2/9)"
+    ],
+    "score": 0.377964
+  },
+  {
+    "file": "demo/shopzero/src/catalog.ts",
+    "fn": "listProducts",
+    "line": 12,
+    "reasons": [
+      "ochiai 0.378 (failing 2/7, passing 2/9)"
+    ],
+    "score": 0.377964
+  },
+  {
+    "file": "demo/shopzero/src/catalog.ts",
+    "fn": "listProducts",
+    "line": 13,
+    "reasons": [
+      "ochiai 0.378 (failing 2/7, passing 2/9)"
+    ],
+    "score": 0.377964
+  },
+  {
+    "file": "demo/shopzero/src/catalog.ts",
+    "fn": "listProducts",
+    "line": 14,
+    "reasons": [
+      "ochiai 0.378 (failing 2/7, passing 2/9)"
+    ],
+    "score": 0.377964
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "handleErrors",
+    "line": 128,
+    "reasons": [
+      "ochiai 0.309 (failing 2/7, passing 4/9)"
+    ],
+    "score": 0.308607
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "handleErrors",
+    "line": 129,
+    "reasons": [
+      "ochiai 0.309 (failing 2/7, passing 4/9)"
+    ],
+    "score": 0.308607
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "handleErrors",
+    "line": 130,
+    "reasons": [
+      "ochiai 0.309 (failing 2/7, passing 4/9)"
+    ],
+    "score": 0.308607
+  },
+  {
+    "file": "demo/shopzero/src/errors.ts",
+    "line": 3,
+    "reasons": [
+      "ochiai 0.309 (failing 2/7, passing 4/9)"
+    ],
+    "score": 0.308607
+  },
+  {
+    "file": "demo/shopzero/src/errors.ts",
+    "line": 4,
+    "reasons": [
+      "ochiai 0.309 (failing 2/7, passing 4/9)"
+    ],
+    "score": 0.308607
+  },
+  {
+    "file": "demo/shopzero/src/errors.ts",
+    "fn": "constructor",
+    "line": 6,
+    "reasons": [
+      "ochiai 0.309 (failing 2/7, passing 4/9)"
+    ],
+    "score": 0.308607
+  },
+  {
+    "file": "demo/shopzero/src/errors.ts",
+    "fn": "constructor",
+    "line": 7,
+    "reasons": [
+      "ochiai 0.309 (failing 2/7, passing 4/9)"
+    ],
+    "score": 0.308607
+  },
+  {
+    "file": "demo/shopzero/src/errors.ts",
+    "fn": "constructor",
+    "line": 8,
+    "reasons": [
+      "ochiai 0.309 (failing 2/7, passing 4/9)"
+    ],
+    "score": 0.308607
+  },
+  {
+    "file": "demo/shopzero/src/errors.ts",
+    "fn": "constructor",
+    "line": 9,
+    "reasons": [
+      "ochiai 0.309 (failing 2/7, passing 4/9)"
+    ],
+    "score": 0.308607
+  },
+  {
+    "file": "demo/shopzero/src/errors.ts",
+    "fn": "constructor",
+    "line": 10,
+    "reasons": [
+      "ochiai 0.309 (failing 2/7, passing 4/9)"
+    ],
+    "score": 0.308607
+  },
+  {
+    "file": "demo/shopzero/src/errors.ts",
+    "fn": "constructor",
+    "line": 11,
+    "reasons": [
+      "ochiai 0.309 (failing 2/7, passing 4/9)"
+    ],
+    "score": 0.308607
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "quantity",
+    "line": 147,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  },
+  {
+    "file": "demo/shopzero/src/app.ts",
+    "fn": "quantity",
+    "line": 148,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  },
+  {
+    "file": "demo/shopzero/src/shipping.ts",
+    "fn": "shippingFor",
+    "line": 4,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  },
+  {
+    "file": "demo/shopzero/src/shipping.ts",
+    "fn": "shippingFor",
+    "line": 5,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  },
+  {
+    "file": "demo/shopzero/src/shipping.ts",
+    "fn": "shippingFor",
+    "line": 6,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  },
+  {
+    "file": "demo/shopzero/src/shipping.ts",
+    "fn": "bandRate",
+    "line": 8,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  },
+  {
+    "file": "demo/shopzero/src/shipping.ts",
+    "fn": "bandRate",
+    "line": 9,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  },
+  {
+    "file": "demo/shopzero/src/shipping.ts",
+    "fn": "bandRate",
+    "line": 12,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addOrder",
+    "line": 45,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addOrder",
+    "line": 46,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addOrder",
+    "line": 47,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addOrder",
+    "line": 48,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addOrder",
+    "line": 49,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  },
+  {
+    "file": "demo/shopzero/src/store.ts",
+    "fn": "addOrder",
+    "line": 50,
+    "reasons": [
+      "ochiai 0.000 (failing 0/7, passing 1/9)"
+    ],
+    "score": 0
+  }
+]
