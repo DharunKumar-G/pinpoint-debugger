@@ -77,7 +77,7 @@ Pinned configuration:
 - CI: matrix `ubuntu-latest` and `windows-latest`, Node 22, `pnpm install --frozen-lockfile`, `pnpm check`.
 - `THIRD_PARTY_NOTICES.md`: a heading and a table with columns Source, License, Used in, How (use/vendor/port).
 
-- [ ] **Step 1: Write the fixture and the failing tests**
+- [x] **Step 1: Write the fixture and the failing tests**
 
 `packages/core/test/fixtures/trace.valid.json`:
 
@@ -128,21 +128,21 @@ describe('schema', () => {
 
 `packages/core/test/boundaries.test.ts`: read every `packages/*/package.json` and `demo/*/package.json`; test `only repair, report and llm may depend on model code` asserts that the list of packages, other than `@pinpoint/repair`, `@pinpoint/report` and `@pinpoint/llm`, whose `dependencies` or `devDependencies` include any of `@pinpoint/llm`, `openai`, `@anthropic-ai/sdk`, `@azure/openai`, `ollama` equals `[]`.
 
-- [ ] **Step 2: Run the tests and watch them fail**
+- [x] **Step 2: Run the tests and watch them fail**
 
 Run: `pnpm install` then `pnpm test packages/core`
 Expected: FAIL, `schema.test.ts` cannot resolve `../src/index`.
 
-- [ ] **Step 3: Implement the schemas and `parseTrace(input: unknown): Trace` in `packages/core/src/schema.ts`; re-export from `src/index.ts`**
+- [x] **Step 3: Implement the schemas and `parseTrace(input: unknown): Trace` in `packages/core/src/schema.ts`; re-export from `src/index.ts`**
 
 `StepSchema` is `z.discriminatedUnion('kind', [HttpStepSchema, UiStepSchema])`; `schemaVersion` is `z.literal(1)`.
 
-- [ ] **Step 4: Run the tests and the full check**
+- [x] **Step 4: Run the tests and the full check**
 
 Run: `pnpm test packages/core` and then `pnpm check`
 Expected: PASS for both (Biome clean, `tsc` clean, 5 tests passing).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A

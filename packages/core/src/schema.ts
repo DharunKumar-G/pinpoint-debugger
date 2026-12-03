@@ -1,0 +1,118 @@
+// Case file, schema version 1 (docs/TECHNICAL_PLAN.md §3.1).
+// Changing a shape means: bump SCHEMA_VERSION, add a migration, update fixtures, in one commit.
+import { z } from 'zod';
+
+export const SCHEMA_VERSION = 1;
+
+const HttpMethodSchema = z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']);
+
+export const HttpStepSchema = z.object({
+  /** "s0001": unique in a trace, in recorded order. */
+  id: z.string(),
+  kind: z.literal('http'),
+  /** Milliseconds since session start. */
+  t: z.number(),
+  method: HttpMethodSchema,
+  /** May contain {{var}}: "/api/cart/{{cartId}}/items". */
+  path: z.string(),
+  /** JSON; string leaves may be "{{var}}". */
+  body: z.unknown().optional(),
+  response: z.object({ status: z.number().int(), body: z.unknown().optional() }).optional(),
+  /** var -> JSON Pointer into the response body: { cartId: "/cartId" }. */
+  binds: z.record(z.string(), z.string()).optional(),
+  /** Vars referenced by path or body, sorted. */
+  uses: z.array(z.string()).optional(),
+});
+
+export const UiStepSchema = z.object({
+  id: z.string(),
+  kind: z.literal('ui'),
+  t: z.number(),
+  action: z.enum(['goto', 'click', 'fill', 'press']),
+  /** "testid=checkout-button" or 'role=button[name="Checkout"]'. */
+  target: z.string().optional(),
+  /** Path for goto, text for fill, key for press. */
+  value: z.string().optional(),
+});
+
+export const StepSchema = z.discriminatedUnion('kind', [HttpStepSchema, UiStepSchema]);
+
+export const FailureSignatureSchema = z.object({
+  kind: z.enum(['exception', 'http5xx', 'timeout', 'console-error']),
+  /** "TypeError". */
+  type: z.string().optional(),
+  /** Normalised: numbers -> <n>, uuids -> <uuid>, long hex -> <hex>, LF. */
+  message: z.string(),
+  /** Up to 3 in-app frames: "demo/shopzero/src/checkout.ts:checkout". */
+  frames: z.array(z.string()),
+  /** "POST /api/checkout". */
+  route: z.string().optional(),
+  status: z.number().int().optional(),
+  /** First 16 hex chars of sha256 over [kind, type, message, frames, route, status]. */
+  hash: z.string(),
+});
+
+export const TraceSchema = z.object({
+  schemaVersion: z.literal(1),
+  sessionId: z.string(),
+  app: z.object({ name: z.string(), baseUrl: z.string() }),
+  steps: z.array(StepSchema),
+  /** stepId -> ids of the steps that produce what it uses. */
+  deps: z.record(z.string(), z.array(z.string())),
+  failure: FailureSignatureSchema.optional(),
+});
+
+export const VerdictSchema = z.enum(['PASS', 'FAIL', 'UNRESOLVED']);
+
+export const RunRecordSchema = z.object({
+  /** "r0001". */
+  id: z.string(),
+  stepIds: z.array(z.string()),
+  verdict: VerdictSchema,
+  signature: FailureSignatureSchema.optional(),
+  durationMs: z.number(),
+  flaky: z.boolean().optional(),
+  /** For UNRESOLVED: "unbound:cartId", "timeout", "locator:testid=qty-p2", "deps:s0004<-s0001". */
+  reason: z.string().optional(),
+  /** Phase 2: "runs/r0001.coverage.json". */
+  coverageFile: z.string().optional(),
+});
+
+export const MinimalRecipeSchema = z.object({
+  stepIds: z.array(z.string()),
+  steps: z.array(StepSchema),
+  /** Number of steps in the original trace. */
+  from: z.number().int(),
+  /** True when the time budget ran out. */
+  partial: z.boolean().optional(),
+});
+
+export const CaseStatusSchema = z.enum(['recorded', 'reproduced', 'shrunk', 'localized', 'fixed']);
+
+export const CaseFileSchema = z.object({
+  schemaVersion: z.literal(1),
+  /** "c-20261203-153012-a1b2c3". */
+  id: z.string(),
+  /** ISO 8601. */
+  createdAt: z.iso.datetime(),
+  sessionId: z.string(),
+  status: CaseStatusSchema,
+  signature: FailureSignatureSchema.optional(),
+});
+
+export type HttpMethod = z.infer<typeof HttpMethodSchema>;
+export type HttpStep = z.infer<typeof HttpStepSchema>;
+export type UiStep = z.infer<typeof UiStepSchema>;
+export type Step = z.infer<typeof StepSchema>;
+export type FailureSignature = z.infer<typeof FailureSignatureSchema>;
+export type Trace = z.infer<typeof TraceSchema>;
+export type Verdict = z.infer<typeof VerdictSchema>;
+export type RunRecord = z.infer<typeof RunRecordSchema>;
+export type MinimalRecipe = z.infer<typeof MinimalRecipeSchema>;
+export type CaseStatus = z.infer<typeof CaseStatusSchema>;
+export type CaseFile = z.infer<typeof CaseFileSchema>;
+
+/** Validates untrusted input as a Trace; throws on anything that does not match schema v1. */
+export function parseTrace(input: unknown): Trace {
+  return TraceSchema.parse(input);
+}

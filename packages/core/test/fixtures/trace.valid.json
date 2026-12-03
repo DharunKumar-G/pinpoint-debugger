@@ -1,0 +1,16 @@
+{
+  "app": { "baseUrl": "http://127.0.0.1:3000", "name": "shopzero" },
+  "deps": { "s0002": ["s0001"], "s0003": ["s0001"], "s0004": ["s0001"] },
+  "schemaVersion": 1,
+  "sessionId": "sess-1",
+  "steps": [
+    { "binds": { "cartId": "/cartId" }, "id": "s0001", "kind": "http", "method": "POST", "path": "/api/cart",
+      "response": { "body": { "cartId": "c1" }, "status": 201 }, "t": 0 },
+    { "body": { "productId": "p1", "qty": 2 }, "id": "s0002", "kind": "http", "method": "POST",
+      "path": "/api/cart/{{cartId}}/items", "response": { "status": 200 }, "t": 40, "uses": ["cartId"] },
+    { "body": { "qty": 0 }, "id": "s0003", "kind": "http", "method": "PATCH",
+      "path": "/api/cart/{{cartId}}/items/p1", "response": { "status": 200 }, "t": 90, "uses": ["cartId"] },
+    { "body": { "cartId": "{{cartId}}" }, "id": "s0004", "kind": "http", "method": "POST",
+      "path": "/api/checkout", "response": { "status": 500 }, "t": 130, "uses": ["cartId"] }
+  ]
+}
