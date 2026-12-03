@@ -291,7 +291,7 @@ Behaviour the tests pin:
 - `public/` page: product buttons `data-testid="add-p1"` (and so on), quantity inputs `data-testid="qty-p1"` that send the PATCH on `change`, `data-testid="checkout-button"`, and `data-testid="status"`. The page creates a cart on load.
 - `BUGS.md` holds the answer key (file, function, cause, fix) for the quantity-0 bug, plus placeholders for the bugs added in Phases 2–4. No comment in `src/` reveals the bug.
 
-- [ ] **Step 1: Write the failing tests** (`demo/shopzero/test/app.test.ts`; start a fresh app on port 0 in `beforeEach`, close it in `afterEach`; small helpers `post(url, path, body?)` and `patch(...)` return the parsed JSON)
+- [x] **Step 1: Write the failing tests** (`demo/shopzero/test/app.test.ts`; start a fresh app on port 0 in `beforeEach`, close it in `afterEach`; small helpers `post(url, path, body?)` and `patch(...)` return the parsed JSON)
 
 ```ts
 it('checks out a normal cart', async () => {
@@ -334,19 +334,19 @@ it('has no test routes outside test mode', async () => { /* app started with tes
 });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm install` then `pnpm test demo/shopzero`
 Expected: FAIL, `../src/app` is missing.
 
-- [ ] **Step 3: Implement the app as specified above**
+- [x] **Step 3: Implement the app as specified above**
 
-- [ ] **Step 4: Run the tests, the check, and the app by hand**
+- [x] **Step 4: Run the tests, the check, and the app by hand**
 
 Run: `pnpm test demo/shopzero`, then `pnpm check`, then `pnpm demo` and open http://127.0.0.1:3000.
 Expected: PASS; the page lists three products, and setting the only item to 0 then checking out shows an error.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add demo package.json pnpm-lock.yaml

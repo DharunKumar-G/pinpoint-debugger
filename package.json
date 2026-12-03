@@ -8,6 +8,7 @@
   "packageManager": "pnpm@12.25.1",
   "scripts": {
     "check": "biome check . && tsc -p tsconfig.json --noEmit && vitest run",
+    "demo": "tsx demo/shopzero/src/main.ts --test-mode",
     "test": "vitest run"
   },
   "devDependencies": {
