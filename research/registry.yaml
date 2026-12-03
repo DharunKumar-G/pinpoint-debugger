@@ -26,7 +26,7 @@ license_policy:
 # Pre-approved tooling: add with an exact pin, no full reuse-first run needed.
 tooling:
   - { package: typescript, version: 7.0.2, license: Apache-2.0, use: "type checker (native tsc); its JS API is under ./unstable/*" }
-  - { package: "typescript-api (npm:typescript@6.0.3)", version: 6.0.3, license: Apache-2.0, use: "stable compiler JS API for the API guard (Phase 2)" }
+  - { package: "typescript-api (npm:typescript@6.0.3)", version: 6.0.3, license: Apache-2.0, use: "stable compiler JS API for the API guard and localize's functionAt (Phase 2)" }
   - { package: vitest, version: 5.1.2, license: MIT, use: "tests; engines node ^22.12.0 || ^24.0.0 || >=26.0.0" }
   - { package: zod, version: 4.6.7, license: MIT, use: "schemas at every boundary" }
   - { package: "@biomejs/biome", version: 2.6.10, license: "MIT OR Apache-2.0", use: "lint and format" }
@@ -188,8 +188,21 @@ entries:
     decision_reason: The formulas are a few lines; the value is in our spectra. Lock them with vectors from debuggingbook.
     parity: bench/parity/sbfl-ochiai/ (middle() example scores from debuggingbook)
     fallback: Check values against the formulas in the papers by hand.
-    status: candidate
-    spike_log: []
+    status: reimplemented
+    spike_log:
+      - date: 2026-12-03
+        tried: debuggingbook 1.3.2 OchiaiDebugger and TarantulaDebugger on middle() over the chapter's 100 passing and 100 failing inputs
+        command: .venv/Scripts/python bench/parity/sbfl-ochiai/generate.py bench/parity/sbfl-ochiai/vectors.json
+        result: >-
+          OK. 11 executed lines; line 6 (return y, the chapter's bug) scores highest (Ochiai 0.990148, Tarantula
+          0.980392). debuggingbook's Tarantula is 1 - hue = failed% / (failed% + passed%), the same formula.
+      - date: 2026-12-03
+        tried: Reimplemented ochiai and tarantula in packages/localize/src/sbfl.ts (Phase 2 Task 2)
+        command: pnpm test packages/localize
+        result: >-
+          All 11 vectors match to 6 decimals. On ShopZero's padded quantity-0 case, checkout ranks first; the
+          reduce line is 5th of 10 lines tied at Ochiai 0.926 inside checkout, because V8 block coverage has no
+          counter after a call that throws (the lines after the crash count as run).
 
   - id: stat-predicates
     technique: Value predicates for statistical debugging (e.g. qty == 0 is true only in failing runs)
@@ -261,7 +274,7 @@ entries:
           Functions compiled before startPreciseCoverage get no block counters, and stop + start loses
           them for already-compiled functions, so coverage starts with the recorder and is never stopped.
           (b) tsx scripts carry an inline source map (one source, the .ts file) and map back to TS lines.
-          Linux is checked by CI (the coverage tests run on ubuntu-latest).
+          Linux confirmed: the coverage tests pass on ubuntu-latest and windows-latest in CI run 47144690527.
       - date: 2026-12-03
         tried: The same under Vitest 5.1.2 (ShopZero imported in a test file)
         command: node node_modules/vitest/vitest.mjs run --root third_party/_spikes/v8-coverage/vt

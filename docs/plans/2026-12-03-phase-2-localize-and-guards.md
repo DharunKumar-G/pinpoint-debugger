@@ -198,7 +198,7 @@ First step: `/reuse-first sbfl-ochiai` (decision `reimplement`, with vectors fro
   - `localizeCase(handle: CaseHandle, opts?: { root?: string; findings?: readonly Finding[] }): Promise<RankedLine[]>`: reads `runs/*.json` and their coverage files, writes `spectrum.json` and `ranked.json`, sets the status to `localized`. `root` (default: the working directory) is where `file` paths are read for `functionOf`.
   - `type ContextEntry = { file: string; line: number; fn?: string; snippet: string }`; `contextPack(ranked: readonly RankedLine[], root: string, k?: number): Promise<ContextEntry[]>` (default `k` 5; `snippet` is the enclosing function's text, or the 5 lines around the line when there is none).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 // sbfl.test.ts
@@ -253,24 +253,30 @@ it('contextPack returns the top 5 with their function text', async () => {
 });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm install` then `pnpm test packages/localize`
 Expected: FAIL, `ochiai`, `buildSpectrum`, `rankLines`, `localizeCase` and `contextPack` are missing.
 
-- [ ] **Step 3: Implement the formulas, the spectrum, `functionAt`, the ranking, `localizeCase` and `contextPack`**
+- [x] **Step 3: Implement the formulas, the spectrum, `functionAt`, the ranking, `localizeCase` and `contextPack`**
 
-- [ ] **Step 4: Run the tests and the check**
+- [x] **Step 4: Run the tests and the check**
 
 Run: `pnpm test packages/localize` then `pnpm check`
 Expected: PASS; every `middle()` vector matches to 6 decimals.
 
-- [ ] **Step 5: Commit (registry in the same commit)**
+- [x] **Step 5: Commit (registry in the same commit)**
 
 ```bash
 git add packages bench/parity/sbfl-ochiai research/registry.yaml pnpm-lock.yaml
 git commit -m "feat(localize): spectrum, Ochiai and Tarantula with crash-stack ranking [P2.2]"
 ```
+
+> DONE 2026-12-03. Notes for review:
+> - **Line precision is function level, as P2.1's [H] tag expects.** On the padded quantity-0 case, `checkout` ranks first, and the reduce line is 5th of 10 `checkout` lines tied at Ochiai 0.926 (lines 12-23), placed by the line-order tie-break. V8 block coverage has no counter after a call that throws, so the lines after the crash count as run in failing runs too. The test is deterministic, but one more code line between 12 and 17 would push the reduce line out of the top 5. Line-level precision needs the crash line, which signatures leave out on purpose (they must survive patches); proposed for Phase 4: keep the innermost frame's line next to the signature (in the run record, not the hash) and rank it first within its function.
+> - `functionAt` treats an arrow passed as an argument as part of its enclosing function (ShopZero's route handlers belong to `createApp`); a frame `file:<anonymous>` matches lines outside any named function.
+> - Extra exports: `enclosingFunction`, `functionSpans`, `innermostSpan` (`contextPack` uses the span). `localizeCase` throws `E_NO_RUNS` without runs and `E_NO_COVERAGE` when no run has coverage.
+> - `@pinpoint/shrink`'s coverage test uses a fake probe, so shrink does not depend on localize (localize's tests use shrink).
 
 ---
 

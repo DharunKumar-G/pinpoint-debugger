@@ -1,0 +1,95 @@
+{
+  "source": "debuggingbook 1.3.2, StatisticalDebugger: middle() over MIDDLE_PASSING_TESTCASES and MIDDLE_FAILING_TESTCASES",
+  "F": 100,
+  "P": 100,
+  "lines": [
+    {
+      "line": 1,
+      "text": "def middle(x, y, z):  # type: ignore",
+      "ef": 100,
+      "ep": 100,
+      "ochiai": 0.707107,
+      "tarantula": 0.5
+    },
+    {
+      "line": 2,
+      "text": "    if y < z:",
+      "ef": 100,
+      "ep": 100,
+      "ochiai": 0.707107,
+      "tarantula": 0.5
+    },
+    {
+      "line": 3,
+      "text": "        if x < y:",
+      "ef": 100,
+      "ep": 37,
+      "ochiai": 0.854358,
+      "tarantula": 0.729927
+    },
+    {
+      "line": 4,
+      "text": "            return y",
+      "ef": 0,
+      "ep": 15,
+      "ochiai": 0.0,
+      "tarantula": 0.0
+    },
+    {
+      "line": 5,
+      "text": "        elif x < z:",
+      "ef": 100,
+      "ep": 22,
+      "ochiai": 0.905357,
+      "tarantula": 0.819672
+    },
+    {
+      "line": 6,
+      "text": "            return y",
+      "ef": 100,
+      "ep": 2,
+      "ochiai": 0.990148,
+      "tarantula": 0.980392
+    },
+    {
+      "line": 8,
+      "text": "        if x > y:",
+      "ef": 0,
+      "ep": 63,
+      "ochiai": 0.0,
+      "tarantula": 0.0
+    },
+    {
+      "line": 9,
+      "text": "            return y",
+      "ef": 0,
+      "ep": 18,
+      "ochiai": 0.0,
+      "tarantula": 0.0
+    },
+    {
+      "line": 10,
+      "text": "        elif x > z:",
+      "ef": 0,
+      "ep": 45,
+      "ochiai": 0.0,
+      "tarantula": 0.0
+    },
+    {
+      "line": 11,
+      "text": "            return x",
+      "ef": 0,
+      "ep": 19,
+      "ochiai": 0.0,
+      "tarantula": 0.0
+    },
+    {
+      "line": 12,
+      "text": "    return z",
+      "ef": 0,
+      "ep": 46,
+      "ochiai": 0.0,
+      "tarantula": 0.0
+    }
+  ]
+}

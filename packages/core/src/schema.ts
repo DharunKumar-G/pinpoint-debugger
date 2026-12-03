@@ -87,6 +87,46 @@ export const LineHitsSchema = z.record(
   z.record(z.string().regex(/^[1-9][0-9]*$/), z.number().int().positive()),
 );
 
+/** One line of the spectrum (spectrum.json): run counts and both suspiciousness scores. */
+export const SpectrumRowSchema = z.object({
+  /** Project-relative POSIX path. */
+  file: z.string(),
+  line: z.number().int().positive(),
+  /** Failing runs that executed the line. */
+  ef: z.number().int().nonnegative(),
+  /** Passing runs that executed the line. */
+  ep: z.number().int().nonnegative(),
+  /** Failing runs that did not. */
+  nf: z.number().int().nonnegative(),
+  /** Passing runs that did not. */
+  np: z.number().int().nonnegative(),
+  ochiai: z.number(),
+  tarantula: z.number(),
+});
+
+/** A suspect line (ranked.json), most suspicious first. */
+export const RankedLineSchema = z.object({
+  file: z.string(),
+  line: z.number().int().positive(),
+  /** The enclosing named function, if any. */
+  fn: z.string().optional(),
+  /** The Ochiai score. */
+  score: z.number(),
+  /** Why it ranks where it does, one reason per ranking key that applies. */
+  reasons: z.array(z.string()),
+});
+
+/** A guard's finding (findings.json). */
+export const FindingSchema = z.object({
+  id: z.string(),
+  guard: z.enum(['package', 'api', 'redos', 'crypto', 'secret']),
+  file: z.string(),
+  line: z.number().int().positive(),
+  severity: z.enum(['low', 'medium', 'high']),
+  message: z.string(),
+  proof: z.record(z.string(), z.unknown()).optional(),
+});
+
 export const MinimalRecipeSchema = z.object({
   stepIds: z.array(z.string()),
   steps: z.array(StepSchema),
@@ -118,6 +158,9 @@ export type Trace = z.infer<typeof TraceSchema>;
 export type Verdict = z.infer<typeof VerdictSchema>;
 export type RunRecord = z.infer<typeof RunRecordSchema>;
 export type LineHits = z.infer<typeof LineHitsSchema>;
+export type SpectrumRow = z.infer<typeof SpectrumRowSchema>;
+export type RankedLine = z.infer<typeof RankedLineSchema>;
+export type Finding = z.infer<typeof FindingSchema>;
 export type MinimalRecipe = z.infer<typeof MinimalRecipeSchema>;
 export type CaseStatus = z.infer<typeof CaseStatusSchema>;
 export type CaseFile = z.infer<typeof CaseFileSchema>;

@@ -277,10 +277,16 @@ importers:
       '@pinpoint/replay':
         specifier: workspace:*
         version: link:../replay
+      typescript-api:
+        specifier: npm:typescript@6.0.3
+        version: typescript@6.0.3
     devDependencies:
       '@pinpoint/recorder':
         specifier: workspace:*
         version: link:../recorder
+      '@pinpoint/shrink':
+        specifier: workspace:*
+        version: link:../shrink
 
   packages/recorder:
     dependencies:
@@ -323,9 +329,6 @@ importers:
         specifier: workspace:*
         version: link:../replay
     devDependencies:
-      '@pinpoint/localize':
-        specifier: workspace:*
-        version: link:../localize
       '@pinpoint/recorder':
         specifier: workspace:*
         version: link:../recorder
@@ -1282,6 +1285,11 @@ packages:
     resolution: {integrity: sha512-faYHw0anBbc/kWF3zFTEnxSFOAGUX9GFbOBthvDdLsIlEoWOFOtS0zgCiQYwIskL9iGXZL3kAXD8OoZ4GmMATA==}
     engines: {node: '>= 18'}
 
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
   typescript@7.0.2:
     resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
     engines: {node: '>=16.20.0'}
@@ -2161,6 +2169,8 @@ snapshots:
       content-type: 2.1.0
       media-typer: 1.1.1
       mime-types: 3.0.2
+
+  typescript@6.0.3: {}
 
   typescript@7.0.2:
     optionalDependencies:

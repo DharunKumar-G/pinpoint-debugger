@@ -1,0 +1,75 @@
+import { readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import {
+  type CaseHandle,
+  type Finding,
+  type LineHits,
+  LineHitsSchema,
+  PinpointError,
+  type RankedLine,
+  RunRecordSchema,
+  TraceSchema,
+} from '@pinpoint/core';
+import { innermostSpan } from './functions';
+import { rankLines } from './rank';
+import { type SourceFile, sourceFiles } from './source-files';
+import { buildSpectrum, compareText } from './spectrum';
+
+export type LocalizeOptions = {
+  /** Where the spectrum's project-relative files are read from (default: the working directory). */
+  root?: string;
+  /** Guard findings, used as a tie-break. */
+  findings?: readonly Finding[];
+};
+
+const RUN_FILE = /^r[0-9]+\.json$/;
+
+/**
+ * Ranks a shrunk case's lines: reads runs/*.json and their coverage, writes spectrum.json and
+ * ranked.json, and sets the status to `localized`. The case must have been shrunk with a coverage
+ * probe.
+ */
+export async function localizeCase(
+  handle: CaseHandle,
+  opts: LocalizeOptions = {},
+): Promise<RankedLine[]> {
+  const root = opts.root ?? process.cwd();
+  const runFiles = (await readdir(join(handle.dir, 'runs')).catch(() => []))
+    .filter((name) => RUN_FILE.test(name))
+    .sort(compareText);
+  if (runFiles.length === 0) {
+    throw new PinpointError('E_NO_RUNS', `case ${handle.id} has no runs; shrink it first`);
+  }
+  const runs = await Promise.all(
+    runFiles.map((name) => handle.read(`runs/${name}`, RunRecordSchema)),
+  );
+  const hits = new Map<string, LineHits>();
+  for (const run of runs) {
+    if (run.coverageFile !== undefined) {
+      hits.set(run.id, await handle.read(run.coverageFile, LineHitsSchema));
+    }
+  }
+  if (hits.size === 0) {
+    throw new PinpointError(
+      'E_NO_COVERAGE',
+      `case ${handle.id} has no run coverage; shrink it with a coverage probe (app in test mode)`,
+    );
+  }
+
+  const rows = buildSpectrum(runs, hits);
+  const read = sourceFiles(root);
+  const files = new Map<string, SourceFile>();
+  for (const file of new Set(rows.map((row) => row.file))) files.set(file, await read(file));
+  const signature =
+    (await handle.meta()).signature ?? (await handle.read('trace.json', TraceSchema)).failure;
+  const ranked = rankLines(rows, {
+    frames: signature?.frames ?? [],
+    ...(opts.findings === undefined ? {} : { findings: opts.findings }),
+    functionOf: (file, line) => innermostSpan(files.get(file)?.spans ?? [], line)?.name,
+  });
+
+  await handle.write('spectrum.json', rows);
+  await handle.write('ranked.json', ranked);
+  await handle.setStatus('localized');
+  return ranked;
+}

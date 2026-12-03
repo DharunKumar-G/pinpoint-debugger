@@ -7,9 +7,11 @@
   },
   "dependencies": {
     "@pinpoint/core": "workspace:*",
-    "@pinpoint/replay": "workspace:*"
+    "@pinpoint/replay": "workspace:*",
+    "typescript-api": "npm:typescript@6.0.3"
   },
   "devDependencies": {
-    "@pinpoint/recorder": "workspace:*"
+    "@pinpoint/recorder": "workspace:*",
+    "@pinpoint/shrink": "workspace:*"
   }
 }
