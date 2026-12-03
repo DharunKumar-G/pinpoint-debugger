@@ -384,7 +384,7 @@ First step: `/reuse-first producer-consumer`. The registry decision is `reimplem
 - When a marked request finishes: if the `x-pinpoint-replay: 1` header is absent, templatize the session's steps so far and `store.create(trace, signature)` with `trace.failure` set. With the header, no case is created.
 - Test mode only: `GET /__pinpoint/last-failure` → 200 with the signature, or 204. `POST /__pinpoint/reset` clears `lastFailure` and all session logs, then calls `next()` so the app resets too.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `packages/recorder/test/templatize.test.ts`:
 
@@ -424,19 +424,19 @@ it('does not bind from GET responses or rebind echoed ids', () => {
 - `reset clears the last failure`: after `POST /__pinpoint/reset`, `GET /__pinpoint/last-failure` returns 204.
 - `static files are not recorded`: `GET /` adds no step to the session.
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm install` then `pnpm test packages/recorder`
 Expected: FAIL, `templatize` and `pinpointRecorder` are missing.
 
-- [ ] **Step 3: Implement `templatize`, the session log and `pinpointRecorder` per the rules above; wire `--record` in ShopZero's `main.ts`**
+- [x] **Step 3: Implement `templatize`, the session log and `pinpointRecorder` per the rules above; wire `--record` in ShopZero's `main.ts`**
 
-- [ ] **Step 4: Run the tests and the check**
+- [x] **Step 4: Run the tests and the check**
 
 Run: `pnpm test packages/recorder` then `pnpm check`
 Expected: PASS.
 
-- [ ] **Step 5: Commit and update the registry entry `producer-consumer` (status `reimplemented`)**
+- [x] **Step 5: Commit and update the registry entry `producer-consumer` (status `reimplemented`)**
 
 ```bash
 git add packages/recorder demo research/registry.yaml pnpm-lock.yaml

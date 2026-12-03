@@ -323,8 +323,14 @@ entries:
     decision_reason: >-
       We infer dependencies from recorded traffic rather than from a spec, so the logic is our own (about 100 lines).
       Cite RESTler.
-    status: candidate
-    spike_log: []
+    status: reimplemented
+    spike_log:
+      - date: 2026-12-03
+        tried: RESTler (ICSE 2019) as the reference design; no candidate code to try
+        command: "none: RESTler infers producer-consumer pairs from an OpenAPI spec, and Pinpoint has only recorded traffic"
+        result: >-
+          Reimplemented in packages/recorder/src/templatize.ts (header cites RESTler; no RESTler code used).
+          Rules pinned by packages/recorder/test/templatize.test.ts. Phase 1 Task 4.
 
   - id: redos-detect
     technique: Find super-linear regexes, produce attack strings, verify rewrites

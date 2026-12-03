@@ -1,4 +1,7 @@
+import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { openCaseStore } from '@pinpoint/core';
+import { pinpointRecorder } from '@pinpoint/recorder';
 import { startShopZero } from './app';
 
 const USAGE = 'usage: main.ts [--test-mode] [--fixed] [--record] [--port <n>]';
@@ -25,10 +28,24 @@ if (!Number.isInteger(port) || port < 0 || port > 65535) {
   console.error(`--port must be a whole number from 0 to 65535, not "${flags.port}"\n${USAGE}`);
   process.exit(2);
 }
-if (flags.record) {
-  console.warn('--record is not available yet; starting without recording.');
-}
+// Cases go to <cwd>/.pinpoint, and stack frames are shown relative to the working directory.
+const root = process.cwd();
+const casesRoot = join(root, '.pinpoint');
+const recorder = flags.record
+  ? pinpointRecorder({
+      store: openCaseStore(casesRoot),
+      projectRoot: root,
+      appName: 'shopzero',
+      testMode: flags['test-mode'],
+    })
+  : undefined;
 
-const app = await startShopZero({ testMode: flags['test-mode'], fixed: flags.fixed, port });
+const app = await startShopZero({
+  testMode: flags['test-mode'],
+  fixed: flags.fixed,
+  port,
+  ...(recorder === undefined ? {} : { recorder }),
+});
 const modes = [flags['test-mode'] && 'test mode', flags.fixed && 'fixed'].filter(Boolean);
 console.log(`ShopZero on ${app.url}${modes.length > 0 ? ` (${modes.join(', ')})` : ''}`);
+if (recorder) console.log(`Recording failing sessions into ${join(casesRoot, 'cases')}`);
