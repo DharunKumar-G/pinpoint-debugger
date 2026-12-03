@@ -479,8 +479,10 @@ it('without the cart it is unresolved and sends nothing', async () => {
   expect(tester.runs.at(-1)?.reason).toBe('unbound:cartId');
 });
 it('runSteps: the second cart binds even when the first is removed', async () => {
-  // twoCartTrace = templatize() of the Task 4 fixture, with failure from a real run
-  expect(await twoCartTester.test(['s0004', 's0005', 's0006'])).toBe('FAIL');
+  // twoCartTrace = templatize() of the Task 4 fixture plus one step, s0005, that adds p1 to the second
+  // cart (renumbering PATCH and checkout to s0006 and s0007), with failure from a real run. Without
+  // s0005, ShopZero answers the PATCH with 404 ITEM_NOT_FOUND and the checkout with 400, so nothing fails.
+  expect(await twoCartTester.test(['s0004', 's0005', 's0006', 's0007'])).toBe('FAIL');
 });
 it('runSteps: a slow step times out and is UNRESOLVED', async () => {
   const slow: HttpStep = { id: 's0001', kind: 'http', t: 0, method: 'GET', path: '/api/slow?ms=2000' };
