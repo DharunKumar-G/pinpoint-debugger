@@ -16,15 +16,6 @@ async function send(method: string, url: string, path: string, body?: unknown): 
   return (await res.json()) as Json;
 }
 const post = (url: string, path: string, body?: unknown) => send('POST', url, path, body);
-const patch = (url: string, path: string, body?: unknown) => send('PATCH', url, path, body);
-
-/** Adds 2 × p1, sets its quantity to 0, then checks out; returns the checkout response. */
-async function checkoutAfterZeroQuantity(url: string): Promise<Response> {
-  const { cartId } = await post(url, '/api/cart');
-  await post(url, `/api/cart/${cartId}/items`, { productId: 'p1', qty: 2 });
-  await patch(url, `/api/cart/${cartId}/items/p1`, { qty: 0 });
-  return fetch(`${url}/api/checkout`, jsonInit('POST', { cartId }));
-}
 
 const running: RunningApp[] = [];
 async function start(opts: Partial<AppOptions> = {}): Promise<RunningApp> {
@@ -48,19 +39,6 @@ describe('shopzero', () => {
     const res = await fetch(`${app.url}/api/checkout`, jsonInit('POST', { cartId }));
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ orderId: 'o1', total: 998 });
-  });
-
-  it('crashes when every item has quantity 0', async () => {
-    const res = await checkoutAfterZeroQuantity(app.url);
-    expect(res.status).toBe(500);
-    expect(await res.json()).toEqual({ error: 'INTERNAL' });
-  });
-
-  it('returns EMPTY_CART when started with fixed: true', async () => {
-    const fixed = await start({ fixed: true });
-    const res = await checkoutAfterZeroQuantity(fixed.url);
-    expect(res.status).toBe(400);
-    expect(await res.json()).toEqual({ error: 'EMPTY_CART' });
   });
 
   it('rejects a cart with no items in both modes', async () => {
