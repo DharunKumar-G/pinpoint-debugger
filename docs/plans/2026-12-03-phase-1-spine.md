@@ -946,7 +946,7 @@ Expected: FAIL until the helpers exist.
 Run: `pnpm check` and `pnpm e2e --project spine`, locally and in CI on both OSes
 Expected: PASS. Both log lines show at least 60 requests or actions shrinking to 5 steps or fewer.
 
-- [ ] **Step 5: Commit, then plan Phase 2**
+- [x] **Step 5: Commit, then plan Phase 2**
 
 ```bash
 git add -A
@@ -955,7 +955,7 @@ git commit -m "test(e2e): gate M1 spine [P1.11]"
 
 Then run `/plan-next-phase 2`.
 
-> STATUS 2026-12-03: gate M1 passed. Locally on Windows in 5 of 5 runs (`M1 http: 65 requests -> 4 steps in 32 replays`, `M1 ui: 60 actions -> 4 steps in 30 replays`), and in CI run 47119379169 (check and e2e green on ubuntu-latest and windows-latest). Still open: `/plan-next-phase 2`.
+> STATUS 2026-12-03: gate M1 passed. Locally on Windows in 5 of 5 runs (`M1 http: 65 requests -> 4 steps in 32 replays`, `M1 ui: 60 actions -> 4 steps in 30 replays`), and in CI run 47119379169 (check and e2e green on ubuntu-latest and windows-latest). Phase 2 planned in `docs/plans/2026-12-03-phase-2-localize-and-guards.md`.
 
 ---
 
