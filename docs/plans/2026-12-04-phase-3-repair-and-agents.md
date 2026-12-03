@@ -1,0 +1,354 @@
+# Phase 3 (Repair and agents) Implementation Plan
+
+> **For agentic workers:** do one task at a time, exactly as written. Steps use checkbox (`- [ ]`) syntax for tracking; tick them as you go. Each task: failing test -> run (FAIL) -> implement -> run (PASS) -> `pnpm check` -> commit `<type>(<pkg>): <summary> [P3.N]`. The exact test code is written under each task when it starts (DONE notes record what changed).
+
+**Goal:** Gate M3: `pnpm e2e --project repair` passes offline with LLM cassettes: Verified RSA produces an all-green patch for the quantity-0 bug, the MCP tool `verify_patch` returns a `GateReport`, and the Explorer finds the orders IDOR (ShopZero bug 5). The model only drafts; eight deterministic gates decide.
+
+**Architecture:** `@pinpoint/llm` (one `ModelProvider` interface, five providers, cassettes). `@pinpoint/repair`: context pack with a size budget and redaction; a workspace layer (temporary git worktree, the main checkout's `node_modules` linked in, the app launched from `pinpoint.config.json`); the eight gates (subpath `@pinpoint/repair/gates`, which never loads model SDKs); the ladder single shot -> best of N -> Verified RSA. `@pinpoint/mcp` wraps package functions over stdio. `@pinpoint/explore`: spec inference, Schemathesis subprocess, cross-user checker. VS Code gains Apply verified fix.
+
+**Tech Stack:** Phase 2's stack plus, pinned exactly at task time: `@anthropic-ai/sdk` and `openai` (providers; Ollama over `fetch`, Claude Code through `claude -p`), `@modelcontextprotocol/sdk@1.32.2`, `schemathesis==4.34.4` (Python CLI in `.venv` locally, pip in CI).
+
+**Spec:** `docs/DESIGN.md` (modules 5 Explorer, 7 Repair loop; "Where AI goes"; "What to ship") and `docs/TECHNICAL_PLAN.md` §2-§5 (constraints, contracts incl. §3.5 MCP tools, Phase 3 rows, reuse map).
+
+## Prerequisites
+
+- Gate M2: CI run 47154091425 (commit e625655) green; re-run locally on 2026-12-04 (`pnpm check` 202 tests, `pnpm e2e --project localize` 3/3).
+- Model for recording cassettes (user decision, 2026-12-04): the Claude Code CLI (`claude -p`) with the developer's own login. No API keys or Ollama on the dev machine. CI only replays cassettes.
+- Python 3.12 `.venv` (Phase 2) gets `schemathesis==4.34.4` in Task 8.
+
+## Plan corrections (drift against the code, 2026-12-04)
+
+1. **Model call shape:** §3.3's `complete(req): Promise<string>` stays. The request is `{ system?, messages: {role, content}[], maxTokens? }`, and the model comes from a provider spec such as `claude-code:claude-opus-5-5`.
+2. **A fifth provider, `claude-code`**, is added by the user's decision; it is the one used to record cassettes. The Anthropic provider defaults to `claude-opus-5-5`, sets effort explicitly, and sends `fallbacks: "default"` (per the claude-api skill).
+3. **`pinpoint fix` takes no `--base-url`.** The gates start the app themselves from `pinpoint.config.json`, once for the baseline (HEAD) and once for the patched worktree. The new root config file is validated with zod.
+4. **Patches are edit blocks, not raw diffs.** The model returns JSON edits `{file, search, replace}`. We apply them in the worktree, and `git diff` produces `Patch.diff`. `verify_patch(caseId, diff)` takes a unified diff and runs `git apply`.
+5. **Replay gains two `runSteps` options:** `headers` (extra request headers) and `keepResponses` (`RunOutcome.responses`). Gate 4 and the cross-user checker need them. No case-file shape changes.
+6. **New case files:** `patches/<id>.json` (`Patch`), `patches/<id>.diff` and `patches/<id>.gates.json` (`GateReport`). The schemas are added to `schema.ts`; existing shapes do not change, so `SCHEMA_VERSION` stays 1.
+7. **ShopZero's own tests:** the tests that assert planted (buggy) behaviour move to `demo/shopzero/test/modes.test.ts`. Gate 5 runs only the configured app tests (`app.test.ts`). Otherwise any real fix would "fail existing tests".
+8. **The answer is visible in the prompt.** By the demo rules, ShopZero keeps its fixed variant inside the same function (`if (opts.fixed && billable.length === 0)`), so the context pack shows the model the answer. M3 therefore proves the pipeline, not the model's skill. The bug zoo in Phase 4 measures skill.
+9. **Not built this phase:**
+   - "variable values at the failure" in the context pack (no value capture exists);
+   - the "installed package's real API" section beyond API-guard findings;
+   - the Explorer's ReDoS attack-string checker;
+   - `writeReport`.
+   None of these is in the §4 table for Phase 3; they go to Phase 4/5.
+10. **The IDOR is not a crash,** so it is not a case. `crossUserCheck` returns `AccessViolation[]`, which the CLI and the e2e test print and assert.
+11. **The answer key stays out:** `BUGS.md`, `.env*` and anything outside the project root never enter a context pack, prompt or cassette. A test scans the cassettes for every line of `BUGS.md`.
+
+## Global Constraints
+
+- Node 22.12+ or 24 LTS (Vitest 5 requires `^22.12.0 || ^24.0.0 || >=26.0.0`); pnpm 10+ pinned through `packageManager`; Python 3.11+ only for parity generators and pinned CLI subprocesses.
+- TypeScript strict, ESM only, `moduleResolution: "Bundler"`. Package names are `@pinpoint/<name>`. Workspace packages export `./src/index.ts` directly; there is no build step in development, and code runs with `tsx`. Release bundling (tsup, VSIX) happens in Phase 5.
+- Dependencies pinned to exact versions. Versions verified on 2026-12-03 are listed under `tooling:` in `research/registry.yaml`.
+- Tests: Vitest; no network except `localhost`; no live LLM calls (LLM cassettes from Phase 3); no reliance on wall-clock time (inject `Clock`).
+- Case files are written only with `writeJson` (sorted keys, 2-space indent, LF, trailing newline). Paths inside them are POSIX and relative to the project root. `SCHEMA_VERSION = 1`.
+- Test-only HTTP routes live under `/__pinpoint/` and exist only when the app runs in test mode.
+- Only `packages/repair` and `packages/report` may depend on `@pinpoint/llm`, enforced by `packages/core/test/boundaries.test.ts`.
+- CI runs on `ubuntu-latest` and `windows-latest`. `package.json` scripts contain no env-var prefixes or bash-only syntax.
+- Every paper technique goes through `/reuse-first`. Every reuse decision is recorded in `research/registry.yaml`, and every vendored or ported source appears in `THIRD_PARTY_NOTICES.md`.
+- ReDoS timing runs in a `worker_threads` Worker with a hard timeout. Flagged packages are never installed; guards read registry metadata only.
+
+## Review Focus (the failure modes no task tests yet; each test goes in the task that owns the code)
+
+1. **Bad edits from the model:** a `search` text that is missing, appears twice, or names a file outside the root, or a reply that is not JSON or is wrapped in code fences. Each must become a gate-1 failure with a reason, never a crash. *Task 6:* `parseEdits: fenced JSON, missing search, duplicate search and ../ paths are rejected with reasons`.
+2. **Cheating patches:** a `try/catch` returning `{}` around checkout, or deleting the route. *Task 5:* `gate 7: a catch that swallows the error fails` and `gate 7: deleting 40 lines for 2 added fails`. *Task 4:* `gate 4: a changed response body fails`.
+3. **Worktree and app cleanup** when the app fails to start or hangs (Windows file locks). *Task 3:* `withWorkspace: the worktree and the app process are gone after a start failure`.
+4. **Secrets and the answer key leaking into prompts or cassettes.** *Task 2:* `buildContext: passwords are redacted and BUGS.md never appears`. *Task 11:* a scan of every cassette for each line of `BUGS.md`.
+5. **Cassette keys differing between record (Windows) and replay (Linux)** because of ports, temp paths, timings or CRLF in gate details or prompts. *Task 4:* `gate details hold no port, absolute path or duration`. *Task 1:* `cassette key is stable for equal requests and independent of key order`.
+
+## File map
+
+```
+packages/llm/        src/{index,types,spec,cassette,providers/{anthropic,openai,azure,ollama,claude-code}}.ts
+                     test/{cassette,spec,providers}.test.ts
+packages/core/       src/schema.ts (+Patch, GateResult, GateReport, ProjectConfig)
+packages/replay/     src/http-runner.ts (headers, keepResponses)
+packages/repair/     src/{index,context,prompts,edits,ladder,rsa,persist,config}.ts
+                     src/workspace/{worktree,launch}.ts
+                     src/gates/{index,run,apply-typecheck,replays,tests,guards,diff-rules,neighbours}.ts
+                     test/{context,workspace,gates,diff-rules,neighbours,edits,ladder,rsa}.test.ts
+packages/mcp/        src/{index,server,tools}.ts                       test/mcp.test.ts
+packages/explore/    src/{index,infer-spec,schemathesis,import-failures,cross-user}.ts
+                     test/{infer-spec,schemathesis,cross-user}.test.ts, test/fixtures/schemathesis/*
+packages/cli/        src/commands/{fix,explore,mcp}.ts, src/commands/serve.ts (+case.patches, patch.apply)
+packages/vscode/     src/model/fixes.ts, src/extension.ts (pinpoint.applyVerifiedFix), test/model.test.ts,
+                     test/vscode/suite/extension.test.ts, test/fixtures/workspace/.pinpoint/cases/…/patches/*
+demo/shopzero/       src/{auth,store,app}.ts (tokens, 2nd user, GET /api/orders/:orderId), test/modes.test.ts,
+                     BUGS.md (bug 5)
+e2e/                 repair.e2e.test.ts, cassettes/m3.json, helpers/app-process.ts (uses repair's launcher)
+pinpoint.config.json (app start, typecheck, tests, guardPaths)
+vitest.e2e.config.ts (+repair), .github/workflows/ci.yml (+repair, Python and Schemathesis)
+```
+
+---
+
+### Task 1: `@pinpoint/llm`: providers and cassettes [H one provider]
+
+**Produces:**
+- `ModelRequest`, `ModelProvider { id; complete(req) }`, `parseModelSpec('anthropic:claude-opus-5-5')`, `providerFromSpec(spec, deps)`.
+- Five providers: anthropic (SDK), openai and azure (`openai` SDK), ollama (`fetch`), and claude-code (spawns `claude -p --output-format json --model <m>` with the prompt on stdin, in an empty temp dir, without `CLAUDECODE` in the environment).
+- `withCassette(provider, file, mode: 'replay'|'record'|'auto')`. The key is the first 16 hex characters of sha256 over `stableStringify({provider, model, request})`. Entries are kept sorted and written with `writeJson`. A miss in replay mode throws `E_CASSETTE_MISS`, naming the file and how to re-record.
+
+**Steps:**
+1. `/reuse-first` for the new dependencies: pin exact versions and add tooling rows.
+2. Check the `claude -p` flags against `claude --help` and record the exact command in the registry `tooling` note.
+3. Tests, all with an injected fetch, SDK client and spawn; never a live call:
+   - each provider builds the right request and reads the text out of the reply;
+   - an Anthropic refusal throws `E_MODEL_REFUSAL`;
+   - a non-zero exit from claude-code throws with stderr.
+4. Cassette tests: replay hit, a miss throws, record writes sorted entries, a key does not depend on object key order, and a second write is byte-identical.
+5. Implement, run `pnpm check`, commit `feat(llm): …`. Extend the boundaries test with `openai` already listed.
+
+- [ ] Step 1: failing tests written and run (FAIL)
+- [ ] Step 2: implemented; tests PASS
+- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [ ] Step 4: committed `[P3.1]` and pushed; CI green
+
+### Task 2: Schemas and context pack [H]
+
+**Produces:**
+- `PatchSchema`, `GateResultSchema`, `GateReportSchema` and `ProjectConfigSchema` in core.
+- `buildContext(handle, root, { budgetChars = 24_000 }) → RepairContext { signature, recipe, suspects: ContextEntry[], isolation?, findings }`. It reuses `contextPack` (`packages/localize/src/context-pack.ts`) and `isSecretKey` (core).
+
+**Rules:**
+- Secret body fields become `"<redacted>"`.
+- Any path matching `BUGS.md`, `.env*` or `.pinpoint/`, or outside the root, is dropped.
+- To fit the budget, drop suspects from the bottom first, then trim snippets. The result is deterministic.
+
+**Tests:**
+- passwords are redacted and `BUGS.md` never appears, even when a suspect names it;
+- the budget is respected and the top suspect is kept;
+- the same case gives byte-identical JSON twice.
+
+- [ ] Step 1: failing tests written and run (FAIL)
+- [ ] Step 2: implemented; tests PASS
+- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [ ] Step 4: committed `[P3.2]` and pushed; CI green
+
+### Task 3: Workspace: worktree, project config, app launcher [H]
+
+**Produces:**
+- `loadProjectConfig(root)`, which reads `pinpoint.config.json`.
+- `withWorkspace(root, { patch?: Edit[] | diff }, fn)`:
+  - runs `git worktree add --detach <os tmp>/pinpoint-wt-<id> HEAD`;
+  - applies the main checkout's `git diff HEAD` (uncommitted tracked changes);
+  - links every `node_modules` from the main checkout (root, `packages/*`, `demo/*`; a junction on Windows);
+  - applies the patch;
+  - always runs `git worktree remove --force`.
+- `launchApp(config.app, cwd) → { target: Target; stop() }`. This is the generalised `e2e/helpers/app-process.ts`: `process.execPath` plus args, `{tmp}` substitution, and a ready-line regex. The e2e helper is refactored to use it.
+
+**Tests (a tiny temp git repo fixture):**
+- edits apply and the diff comes back;
+- a missing `search` gives `E_EDIT_NOT_FOUND`;
+- the worktree and the app process are gone after a start failure (Review Focus 3);
+- the config is validated and its errors are clear.
+
+**Also:** add the root `pinpoint.config.json` for ShopZero.
+
+- [ ] Step 1: failing tests written and run (FAIL)
+- [ ] Step 2: implemented; tests PASS
+- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [ ] Step 4: committed `[P3.3]` and pushed; CI green
+
+### Task 4: Gates 1–4 and replay options [H gates 2–4]
+
+**Changes in replay:** `runSteps` gains `headers` and `keepResponses`, with tests in replay.
+
+**Produces:** `runGates(input: { root, handle, patch, config, baseline?: BaselineCache }) → GateReport`. Each gate result has a stable `detail`.
+
+**The gates:**
+1. Applies and type-checks (the config's `typecheck` command in the worktree; errors trimmed to file:line:message).
+2. The minimal recipe passes and completes (`runSteps` plus `judge` against the case signature).
+3. The full trace passes.
+4. Every PASS run from `readRuns` passes again, with statuses and bodies equal to the baseline. The baseline comes from replaying the same runs on the unpatched HEAD app, computed once per case and cached in memory.
+
+If gate 1 fails, gates 2–8 are reported as not run.
+
+**Persistence:** `writePatch(handle, patch, report)` writes `patches/<id>.{json,diff,gates.json}`. The patch id is `p` plus the first 8 hex characters of sha256 over the diff.
+
+**Tests:**
+- report assembly with a fake launcher and runner;
+- gate 4: a changed response body fails;
+- gate details hold no port, absolute path or duration (Review Focus 5).
+
+**Real-app check:** the e2e test in Task 11 covers it. A unit test with the `--fixed`-equivalent patch on ShopZero runs only in e2e, to keep `pnpm check` fast.
+
+- [ ] Step 1: failing tests written and run (FAIL)
+- [ ] Step 2: implemented; tests PASS
+- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [ ] Step 4: committed `[P3.4]` and pushed; CI green
+
+### Task 5: Gates 5–8
+
+5. **Existing tests pass:** the config's `tests` command in the worktree; the detail is the failing test names. *First,* move the planted-behaviour assertions from `demo/shopzero/test/app.test.ts` into `modes.test.ts` (correction 7), in its own commit.
+6. **No new guard findings:** `checkRedos` and `checkApis` (plus `checkPackages` when a `RegistryClient` is injected) on the changed files, before and after, compared as multisets of `(guard, message)`.
+7. **No swallowed errors and no large deletions:**
+   - typescript-api AST: count catch clauses that neither rethrow, call `next(…)` nor set a status of 400 or more, in the changed files before and after;
+   - a large deletion means removed lines > max(20, 2 × added).
+8. **Neighbouring inputs don't crash:** each numeric leaf of the recipe's non-secret HTTP bodies is set to −1, 0, 1, 1,000,000 and "abc", and run on the patched app. Any failure or timeout fails the gate.
+
+**Tests:**
+- gate 7: a swallowing catch fails, a 40-line deletion fails, and an honest guard passes;
+- neighbour generation skips secrets and is deterministic;
+- gate 6 flags a new ReDoS regex introduced by a patch.
+
+- [ ] Step 1: failing tests written and run (FAIL)
+- [ ] Step 2: implemented; tests PASS
+- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [ ] Step 4: committed `[P3.5]` and pushed; CI green
+
+### Task 6: Repair ladder, Verified RSA and `pinpoint fix`
+
+**Steps:**
+1. `/reuse-first rsa-aggregation`. The official repo has no license, so we reimplement from the paper. A prompt from llm-rsa (Apache-2.0) is used only if needed, with a NOTICE. Parity vectors don't apply, because the loop is stochastic over model output. Record the decision.
+
+**Produces:**
+- `parseEdits(text) → Edit[]`, which tolerates code fences and has typed rejections.
+- `draftPrompt(ctx, attempt)` and `mergePrompt(ctx, parents: {patch, report}[])`. Both are deterministic; the reports go in as the stable gate details.
+- `verifiedRsa(ctx, provider, gates, { N, K, T, rng })`:
+  - the initial population has N members;
+  - each round, every new candidate merges K parents sampled with the seeded `Rng`;
+  - each candidate passes through the gates;
+  - the loop stops at the first all-green patch;
+  - `origin`, `round` and `parents` are recorded.
+- `repairLadder(handle, root, provider, { strategy, N, K, T })`.
+- CLI `pinpoint fix <caseId> [--model <provider:model>] [--strategy single|best-of-n|rsa] [--n] [--k] [--t] [--cassette <file> --record|--replay]`.
+
+**Tests (with a scripted fake provider):**
+- parseEdits rejects bad replies with reasons (Review Focus 1);
+- RSA makes exactly N + N·rounds calls, samples K parents with the seeded Rng, and stops early on green;
+- the ladder escalates single → best-of-N → RSA;
+- the merge prompt contains the parents' gate failures.
+
+- [ ] Step 1: failing tests written and run (FAIL)
+- [ ] Step 2: implemented; tests PASS
+- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [ ] Step 4: committed `[P3.6]` and pushed; CI green
+
+### Task 7: MCP server
+
+**Steps:**
+1. `/reuse-first mcp-server` (decision `use`, pin 1.32.2).
+
+**Produces:** `createPinpointMcpServer({ root, baseUrl? })` over stdio. Its tools:
+- `get_case`, `reproduce`, `shrink`, `localize`;
+- `check_imports` (via `checkPackages` with the npm client) and `check_regex`;
+- `verify_patch(caseId, diff)`, which uses `@pinpoint/repair/gates` and writes nothing except a `patches/` entry.
+
+Each tool's input is validated with zod. Errors come back as MCP tool errors carrying the `PinpointError` code. The CLI gets `pinpoint mcp`.
+
+**Tests:**
+- the SDK's in-memory client lists all 7 tools;
+- `get_case` returns a summary;
+- `verify_patch` with a malformed diff returns a gate-1 failure report;
+- unknown case gives `E_CASE_NOT_FOUND`.
+
+The real `verify_patch` run is in the M3 e2e test.
+
+- [ ] Step 1: failing tests written and run (FAIL)
+- [ ] Step 2: implemented; tests PASS
+- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [ ] Step 4: committed `[P3.7]` and pushed; CI green
+
+### Task 8: Explorer: spec inference, Schemathesis subprocess, failures imported as cases
+
+**Steps:**
+1. `/reuse-first restful-fuzzing`:
+   - install `schemathesis==4.34.4` into `.venv`;
+   - spike the CLI flags and the machine-readable report;
+   - record the exact command and status in the registry.
+
+**Produces:**
+- `inferSpec(traces) → OpenAPI 3.1`, with these parts:
+  - templated paths from `templatize`'s `{{var}}`;
+  - body schemas from the observed JSON;
+  - response codes;
+  - `links` from the trace deps, for stateful runs.
+- `runSchemathesis(spec, baseUrl, { command?, seed, maxExamples, timeoutMs })`. The command defaults to `.venv` first, then PATH.
+- `importFailures(store, failures, target)`, which templatizes each failing sequence, replays it for the signature, and creates a case.
+- CLI `pinpoint explore --base-url <url> [--spec file] [--schemathesis <cmd>]`.
+
+**Tests:**
+- inferSpec from the M1 HTTP trace fixture gives the expected paths and links;
+- the report parser works on a recorded Schemathesis report fixture;
+- import creates a case whose replay is FAIL.
+
+The live Schemathesis run against ShopZero is in the `repair` e2e project, and CI installs Schemathesis.
+
+- [ ] Step 1: failing tests written and run (FAIL)
+- [ ] Step 2: implemented; tests PASS
+- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [ ] Step 4: committed `[P3.8]` and pushed; CI green
+
+### Task 9: ShopZero bug 5 (orders IDOR) and the cross-user checker
+
+**Demo changes (follow `.claude/rules/demo-app.md`):**
+- a second user;
+- `login` returns `{ userId, token }`, with tokens from counters that reset clears;
+- checkout stores the user id from `Authorization: Bearer`;
+- `GET /api/orders/:orderId` answers 401 without a token. As planted it returns any order; with `--fixed` it answers 404 unless the caller owns the order.
+- Tests go in `modes.test.ts` and `app.test.ts`; bug 5 goes in `BUGS.md`. No hints in `src/`.
+
+**Produces:** `crossUserCheck(spec, baseUrl, users: {name, headers}[], { trace }) → AccessViolation[]`:
+- replay the producer trace as user A (with `headers` and `keepResponses`);
+- for each GET path parameter bound from A's responses, request it as user B;
+- a 2xx whose body equals A's is a violation.
+
+`pinpoint explore --users <file>` runs it too.
+
+**Tests:**
+- on buggy ShopZero it reports `GET /api/orders/{orderId}`;
+- on `--fixed` it reports none.
+
+- [ ] Step 1: failing tests written and run (FAIL)
+- [ ] Step 2: implemented; tests PASS
+- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [ ] Step 4: committed `[P3.9]` and pushed; CI green
+
+### Task 10: VS Code: Apply verified fix
+
+**Produces:**
+- RPC `case.patches` (each patch with its `GateReport`) and `patch.apply` (only `allGreen`; checks the diff hash, runs `git apply` in the root, sets the case status to `fixed`);
+- a pure model `src/model/fixes.ts` (all-green patches → QuickPick items with an 8-gate checklist);
+- command `pinpoint.applyVerifiedFix`;
+- a fixture patch and its gates file in the workspace case.
+
+**Tests:**
+- the model hides patches that are not all-green;
+- the serve test for `patch.apply` refuses a red patch;
+- the VS Code suite: the command applies the fixture patch and the file changes (5 of 5 tests).
+
+- [ ] Step 1: failing tests written and run (FAIL)
+- [ ] Step 2: implemented; tests PASS
+- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [ ] Step 4: committed `[P3.10]` and pushed; CI green
+
+### Task 11: Gate M3: record cassettes, e2e, CI
+
+**Steps:**
+1. Record the cassette once with `claude-code:claude-opus-5-5`, via `pnpm pinpoint fix <case> --strategy rsa --n 4 --k 2 --t 2 --cassette e2e/cassettes/m3.json --record`, on a case recorded by the e2e script. This uses the user's Claude plan, about 4–12 calls.
+2. Write `e2e/repair.e2e.test.ts` (project `repair`, timeout 30 min). It checks four things, in replay mode only:
+   - record and shrink the quantity-0 case, then `verifiedRsa` (N=4, K=2, T=2) gives an all-green `GateReport`;
+   - the MCP `verify_patch`, through the in-memory client with that diff, returns `allGreen: true`, and a cheating diff returns a red report;
+   - `crossUserCheck` finds the orders IDOR on ShopZero;
+   - no cassette contains a line of `BUGS.md`, and none of explore, mcp, cli or vscode depends on `@pinpoint/llm` directly.
+3. Change CI: the e2e job runs `--project repair` after installing Schemathesis with `actions/setup-python` and `pip install schemathesis==4.34.4`.
+4. Push, watch CI on both OSes, then tick the boxes and record the STATUS in the plan.
+
+- [ ] Step 1: failing tests written and run (FAIL)
+- [ ] Step 2: implemented; tests PASS
+- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [ ] Step 4: committed `[P3.11]` and pushed; CI green
+
+## Verification
+
+Locally:
+- `pnpm check` is green after every task.
+- `pnpm e2e --project spine`, `--project localize` and `--project repair` all pass.
+- `pnpm --filter @pinpoint/vscode test:vscode` passes 5 of 5.
+- Run by hand:
+  - `pnpm pinpoint fix <case> --cassette e2e/cassettes/m3.json --replay` prints an all-green checklist;
+  - `pnpm pinpoint explore --base-url … --users …` prints the IDOR;
+  - `pnpm pinpoint mcp`, connected from Claude Code (`claude mcp add`), lists the 7 tools.
+
+In CI, the check, e2e (spine, localize and repair) and vscode jobs pass on ubuntu-latest and windows-latest.
