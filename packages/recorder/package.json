@@ -6,7 +6,8 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@pinpoint/core": "workspace:*"
+    "@pinpoint/core": "workspace:*",
+    "source-map": "0.8.0"
   },
   "peerDependencies": {
     "express": "5.3.0"

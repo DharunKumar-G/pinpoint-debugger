@@ -9,7 +9,7 @@ import {
   systemClock,
   TraceSchema,
 } from '@pinpoint/core';
-import { makeTester, type Target, type Tester } from '@pinpoint/replay';
+import { type CoverageProbe, makeTester, type Target, type Tester } from '@pinpoint/replay';
 import { ddmin } from './ddmin';
 import { violatesDeps } from './dependency';
 
@@ -21,6 +21,8 @@ export type ShrinkOptions = {
   clock?: Clock;
   /** Which steps to shrink: 'ui' (default when the trace has UI steps, needs a UI target) or 'http'. */
   mode?: 'http' | 'ui';
+  /** Takes every replayed run's line coverage into runs/<runId>.coverage.json. */
+  coverage?: CoverageProbe;
 };
 
 export type ShrinkResult = {
@@ -56,6 +58,7 @@ export async function shrinkCase(
     timeoutMs: opts.timeoutMs,
     clock,
     mode,
+    ...(opts.coverage === undefined ? {} : { coverage: opts.coverage }),
     ...(mode === 'http' ? { skip: (ids: readonly string[]) => violatesDeps(ids, trace.deps) } : {}),
   });
 
@@ -98,14 +101,39 @@ export async function shrinkCase(
     };
     await handle.write('minimal.json', recipe);
     await handle.setStatus('shrunk');
-    return { recipe, runs: tester.runs, requested: tester.requested, replays: tester.replays };
+    return {
+      recipe,
+      runs: runRecords(tester),
+      requested: tester.requested,
+      replays: tester.replays,
+    };
   } finally {
     await saveRuns(handle, tester);
   }
 }
 
-/** Replaces runs/ with this shrink's run records, so no stale records from an earlier shrink remain. */
+/** The tester's runs, each pointing at its coverage file when it has one. */
+function runRecords(tester: Tester): RunRecord[] {
+  return tester.runs.map((run) =>
+    tester.coverage.has(run.id) ? { ...run, coverageFile: coverageFile(run.id) } : run,
+  );
+}
+
+function coverageFile(runId: string): string {
+  return `runs/${runId}.coverage.json`;
+}
+
+/**
+ * Replaces runs/ with this shrink's run records and their coverage, so no stale records from an
+ * earlier shrink remain.
+ */
 async function saveRuns(handle: CaseHandle, tester: Tester): Promise<void> {
   await rm(join(handle.dir, 'runs'), { recursive: true, force: true });
-  await Promise.all(tester.runs.map((run) => handle.write(`runs/${run.id}.json`, run)));
+  await Promise.all(
+    runRecords(tester).map(async (run) => {
+      const hits = tester.coverage.get(run.id);
+      if (hits !== undefined) await handle.write(coverageFile(run.id), hits);
+      await handle.write(`runs/${run.id}.json`, run);
+    }),
+  );
 }

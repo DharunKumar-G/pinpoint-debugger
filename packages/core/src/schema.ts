@@ -78,6 +78,15 @@ export const RunRecordSchema = z.object({
   coverageFile: z.string().optional(),
 });
 
+/**
+ * Line coverage of one run: project-relative POSIX file -> 1-based line (a decimal string, since
+ * JSON keys are strings) -> hit count. Only lines hit at least once appear.
+ */
+export const LineHitsSchema = z.record(
+  z.string(),
+  z.record(z.string().regex(/^[1-9][0-9]*$/), z.number().int().positive()),
+);
+
 export const MinimalRecipeSchema = z.object({
   stepIds: z.array(z.string()),
   steps: z.array(StepSchema),
@@ -108,6 +117,7 @@ export type FailureSignature = z.infer<typeof FailureSignatureSchema>;
 export type Trace = z.infer<typeof TraceSchema>;
 export type Verdict = z.infer<typeof VerdictSchema>;
 export type RunRecord = z.infer<typeof RunRecordSchema>;
+export type LineHits = z.infer<typeof LineHitsSchema>;
 export type MinimalRecipe = z.infer<typeof MinimalRecipeSchema>;
 export type CaseStatus = z.infer<typeof CaseStatusSchema>;
 export type CaseFile = z.infer<typeof CaseFileSchema>;

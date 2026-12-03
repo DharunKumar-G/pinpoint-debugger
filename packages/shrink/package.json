@@ -10,6 +10,7 @@
     "@pinpoint/replay": "workspace:*"
   },
   "devDependencies": {
+    "@pinpoint/localize": "workspace:*",
     "@pinpoint/recorder": "workspace:*"
   }
 }

@@ -12,6 +12,7 @@ import {
   UiStepSchema,
 } from '@pinpoint/core';
 import type { ErrorRequestHandler, Request, RequestHandler, Response } from 'express';
+import { coverageSession } from './coverage';
 import { isUiStep, SessionLog } from './session-log';
 import { type RecordedHttp, templatize } from './templatize';
 
@@ -51,6 +52,8 @@ export function pinpointRecorder(opts: RecorderOptions): Recorder {
   const sessions = new SessionLog();
   const failures = new WeakMap<Request, FailureSignature>();
   let lastFailure: FailureSignature | undefined;
+  // Test mode only: per-run line coverage for localization (starts now; see coverage.ts).
+  const coverage = opts.testMode ? coverageSession(opts.projectRoot) : undefined;
 
   async function saveCase(sessionId: string, req: Request, failure: FailureSignature) {
     const logged = sessions.finished(sessionId);
@@ -83,6 +86,22 @@ export function pinpointRecorder(opts: RecorderOptions): Recorder {
       lastFailure = undefined;
       sessions.clear();
       next(); // the app resets its own state too
+      return;
+    }
+    if (
+      coverage !== undefined &&
+      req.method === 'POST' &&
+      req.path === '/__pinpoint/coverage/start'
+    ) {
+      coverage.reset().then(() => res.status(204).end(), next);
+      return;
+    }
+    if (
+      coverage !== undefined &&
+      req.method === 'POST' &&
+      req.path === '/__pinpoint/coverage/take'
+    ) {
+      coverage.take().then((hits) => res.json(hits), next);
       return;
     }
     if (opts.testMode && req.method === 'GET' && req.path === '/__pinpoint/recorder.js') {

@@ -1,6 +1,6 @@
-import type { Trace } from '@pinpoint/core';
+import type { LineHits, Trace } from '@pinpoint/core';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { makeTester, runSteps, type Target, type Tester } from '../src/index';
+import { type CoverageProbe, makeTester, runSteps, type Target, type Tester } from '../src/index';
 import { fixtureTrace, startShopZeroTarget, stepsOf, withRealFailure } from './helpers';
 
 const flakyBase: Trace = {
@@ -69,5 +69,37 @@ describe('makeTester', () => {
     expect(t.replays).toBe(0);
     expect(t.requested).toBe(1);
     expect(t.runs.at(-1)).toMatchObject({ reason: 'deps:s0002<-s0001', durationMs: 0 });
+  });
+
+  it('a coverage probe starts after each reset and keeps the first attempt of each run', async () => {
+    const calls: string[] = [];
+    let takes = 0;
+    const probe: CoverageProbe = {
+      async start() {
+        calls.push('start');
+      },
+      async take(): Promise<LineHits> {
+        takes += 1;
+        calls.push('take');
+        return { 'a.ts': { '1': takes } };
+      },
+    };
+    const counted: Target = {
+      baseUrl: target.baseUrl,
+      async reset() {
+        calls.push('reset');
+        await target.reset();
+      },
+      lastFailure: () => target.lastFailure(),
+    };
+    const t = makeTester(trace, counted, {
+      repeats: 2,
+      coverage: probe,
+      skip: (ids) => (ids.includes('s0001') ? undefined : 'deps:s0002<-s0001'),
+    });
+    expect(await t.test(['s0001', 's0002', 's0003', 's0004'])).toBe('FAIL');
+    expect(await t.test(['s0002'])).toBe('UNRESOLVED');
+    expect(calls).toEqual(['reset', 'start', 'take', 'reset', 'start', 'take']);
+    expect([...t.coverage.entries()]).toEqual([['r0001', { 'a.ts': { '1': 1 } }]]);
   });
 });

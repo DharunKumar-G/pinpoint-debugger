@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { inAppFrames, makeSignature, normalizeMessage, sameFailure } from '../src/index';
+import {
+  inAppFrames,
+  makeSignature,
+  normalizeMessage,
+  projectPath,
+  sameFailure,
+} from '../src/index';
 
 const POSIX_ROOT = '/home/dev/pinpoint';
 const WIN_ROOT = 'C:\\dev\\pinpoint';
@@ -39,6 +45,18 @@ describe('signature', () => {
   it('reads windows file:// frames, encoded spaces included', () => {
     const stack = 'Error: x\n    at checkout (file:///c:/dev/my%20app/src/checkout.ts:21:31)';
     expect(inAppFrames(stack, 'C:\\dev\\my app')).toEqual(['src/checkout.ts:checkout']);
+  });
+  it('projectPath: windows and posix urls give the same key', () => {
+    expect(
+      projectPath('file:///C:/dev/pinpoint/demo/shopzero/src/checkout.ts', 'c:/dev/pinpoint'),
+    ).toBe('demo/shopzero/src/checkout.ts');
+    expect(
+      projectPath('/home/dev/pinpoint/demo/shopzero/src/checkout.ts', '/home/dev/pinpoint/'),
+    ).toBe('demo/shopzero/src/checkout.ts');
+    expect(projectPath('C:\\dev\\pinpoint\\src\\a.ts', 'C:\\dev\\pinpoint')).toBe('src/a.ts');
+    expect(projectPath('/home/dev/other/x.ts', '/home/dev/pinpoint')).toBeUndefined();
+    expect(projectPath('/home/dev/pinpoint', '/home/dev/pinpoint')).toBeUndefined();
+    expect(projectPath('/home/dev/pinpoint/packages/', '/home/dev/pinpoint')).toBe('packages');
   });
   it('windows and posix stacks give the same frames and hash', () => {
     const base = {

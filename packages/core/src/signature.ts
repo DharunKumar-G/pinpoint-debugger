@@ -1,7 +1,7 @@
 // Failure signatures: a stable identity for "the same bug", equal on Windows and POSIX.
 // Frames are file:function without line numbers, so a signature survives patches.
 import { createHash } from 'node:crypto';
-import { toPosix } from './paths';
+import { projectPath } from './paths';
 import type { FailureSignature } from './schema';
 
 export type SignatureInput = {
@@ -32,17 +32,15 @@ export function normalizeMessage(message: string): string {
 const FRAME_WITH_FN = /^\s*at (?:async )?(.+?) \((.+)\)$/;
 const FRAME_BARE = /^\s*at (?:async )?(.+)$/;
 const LOCATION = /^(.+):\d+:\d+$/;
-const DRIVE = /^[A-Za-z]:\//;
 
 /** In-app frames as "posix/relative/path.ts:function", innermost first, at most `max`. */
 export function inAppFrames(stack: string, projectRoot: string, max = 3): string[] {
-  const root = absolutePosix(projectRoot).replace(/\/+$/, '');
   const frames: string[] = [];
   for (const line of stack.split(/\r?\n/)) {
     if (frames.length >= max) break;
     const frame = parseFrame(line);
     if (frame === undefined || frame.file.startsWith('node:')) continue;
-    const relative = relativeToRoot(absolutePosix(frame.file), root);
+    const relative = projectPath(frame.file, projectRoot);
     if (relative === undefined || relative.split('/').includes('node_modules')) continue;
     frames.push(`${relative}:${frame.fn ?? '<anonymous>'}`);
   }
@@ -56,31 +54,6 @@ function parseFrame(line: string): { fn?: string; file: string } | undefined {
   const file = location === undefined ? undefined : LOCATION.exec(location)?.[1];
   if (file === undefined) return undefined; // "<anonymous>", "native", "index 0", ...
   return fn === undefined ? { file } : { fn, file };
-}
-
-/** Strips file://, drops the slash before a drive letter, and converts to POSIX separators. */
-function absolutePosix(path: string): string {
-  if (!path.startsWith('file://')) return toPosix(path);
-  const decoded = decodeFileUrlPath(path.slice('file://'.length));
-  return toPosix(
-    decoded.startsWith('/') && DRIVE.test(decoded.slice(1)) ? decoded.slice(1) : decoded,
-  );
-}
-
-function decodeFileUrlPath(path: string): string {
-  try {
-    return decodeURIComponent(path);
-  } catch {
-    return path; // not percent-encoded after all; use it as written
-  }
-}
-
-/** The path below `root`, or undefined outside it. Windows roots (C:/...) compare case-insensitively. */
-function relativeToRoot(path: string, root: string): string | undefined {
-  const head = path.slice(0, root.length);
-  const sameRoot = DRIVE.test(root) ? head.toLowerCase() === root.toLowerCase() : head === root;
-  if (!sameRoot || path[root.length] !== '/') return undefined;
-  return path.slice(root.length + 1);
 }
 
 export function makeSignature(input: SignatureInput, projectRoot: string): FailureSignature {

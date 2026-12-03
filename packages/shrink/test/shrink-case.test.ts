@@ -6,10 +6,12 @@ import {
   type CaseHandle,
   type CaseStore,
   fixedClock,
+  LineHitsSchema,
   MinimalRecipeSchema,
   openCaseStore,
   RunRecordSchema,
 } from '@pinpoint/core';
+import { coverageProbe } from '@pinpoint/localize';
 import { pinpointRecorder } from '@pinpoint/recorder';
 import { httpTarget } from '@pinpoint/replay';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -127,5 +129,21 @@ describe('shrinkCase', () => {
     await expect(shrinkCase(handle, httpTarget(fixedApp.url))).rejects.toMatchObject({
       code: 'E_NOT_REPRODUCED',
     });
+  });
+
+  it('writes per-run coverage when given a probe', async () => {
+    const handle = await recordPaddedSession(app, store);
+    const target = httpTarget(app.url);
+    const result = await shrinkCase(handle, target, { coverage: coverageProbe(target) });
+    const replayed = result.runs.filter((run) => !run.reason?.startsWith('deps:'));
+    const skipped = result.runs.filter((run) => run.reason?.startsWith('deps:'));
+    expect(replayed.length).toBeGreaterThan(0);
+    expect(skipped.length).toBeGreaterThan(0);
+    for (const run of replayed) {
+      expect(run.coverageFile).toBe(`runs/${run.id}.coverage.json`);
+      expect(await handle.read(run.coverageFile ?? '', LineHitsSchema)).toBeTypeOf('object');
+      expect(await handle.read(`runs/${run.id}.json`, RunRecordSchema)).toEqual(run);
+    }
+    expect(skipped.every((run) => run.coverageFile === undefined)).toBe(true);
   });
 });

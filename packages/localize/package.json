@@ -1,0 +1,15 @@
+{
+  "name": "@pinpoint/localize",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pinpoint/core": "workspace:*",
+    "@pinpoint/replay": "workspace:*"
+  },
+  "devDependencies": {
+    "@pinpoint/recorder": "workspace:*"
+  }
+}

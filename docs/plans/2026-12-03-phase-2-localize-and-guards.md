@@ -6,7 +6,7 @@
 
 **Architecture:** The recorder gains in-process V8 coverage (test mode), so every replay during shrinking yields per-run line hits. `localize` builds the spectrum, scores Ochiai and Tarantula and ranks lines with crash-stack and guard tie-breaks. `shrink` gains dd isolation and value shrinking. A new `guards` package finds ReDoS (recheck plus worker timing), hallucinated packages (registry metadata through an injected client) and hallucinated APIs (the typescript@6 compiler API). The CLI exposes it all, including a JSON-RPC engine server that the first VS Code extension talks to.
 
-**Tech Stack:** Phase 1's stack (Node 22.12+, pnpm 12, TypeScript 7, zod 4, Vitest 5, Biome 2, tsx, Express 5, Playwright 1.65) plus, pinned at task time per `research/registry.yaml`: `v8-to-istanbul@9.3.0`, `source-map@0.8.0` (if the spike needs it), `recheck@4.6.2`, `typescript-api` (`npm:typescript@6.0.3`), and VS Code test tooling (`@types/vscode`, `@vscode/test-electron`).
+**Tech Stack:** Phase 1's stack (Node 22.12+, pnpm 12, TypeScript 7, zod 4, Vitest 5, Biome 2, tsx, Express 5, Playwright 1.65) plus, pinned at task time per `research/registry.yaml`: `source-map@0.8.0` (v8-to-istanbul was rejected in the Task 1 spike), `recheck@4.6.2`, `typescript-api` (`npm:typescript@6.0.3`), and VS Code test tooling (`@types/vscode`, `@vscode/test-electron`).
 
 **Spec:** `docs/DESIGN.md` (modules 4 Localizer and 6 Guards) and `docs/TECHNICAL_PLAN.md` §2–§5 (constraints, contracts, Phase 2 rows, reuse map).
 
@@ -97,7 +97,7 @@ First steps: `/reuse-first v8-coverage` (decision `use`: built-in `node:inspecto
   - replay: `type CoverageProbe = { start(): Promise<void>; take(): Promise<LineHits> }`; `TesterOptions.coverage?: CoverageProbe` (start after each reset, take after each replay; repeats keep the first attempt's hits); `Tester.coverage: ReadonlyMap<string, LineHits>` (run id → hits).
   - shrink: `ShrinkOptions.coverage?: CoverageProbe`; writes `runs/<runId>.coverage.json` for every replayed run and sets `RunRecord.coverageFile` to `runs/<runId>.coverage.json`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `packages/core/test/signature.test.ts` (added):
 
@@ -150,24 +150,30 @@ it('writes per-run coverage when given a probe', async () => {
 });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm install` then `pnpm test packages/core packages/recorder packages/localize packages/shrink`
 Expected: FAIL, `projectPath`, the coverage routes and `coverageProbe` are missing.
 
-- [ ] **Step 3: Implement** `projectPath` (and switch `inAppFrames` to it), `LineHitsSchema`, the in-process coverage session and routes in the recorder, `coverageProbe` in a new `@pinpoint/localize` package, the tester probe and the shrink option.
+- [x] **Step 3: Implement** `projectPath` (and switch `inAppFrames` to it), `LineHitsSchema`, the in-process coverage session and routes in the recorder, `coverageProbe` in a new `@pinpoint/localize` package, the tester probe and the shrink option.
 
-- [ ] **Step 4: Run the tests and the check**
+- [x] **Step 4: Run the tests and the check**
 
 Run: `pnpm test packages/core packages/recorder packages/localize packages/shrink` then `pnpm check`
 Expected: PASS. Record the spike results in `research/registry.yaml` (`v8-coverage`, `source-maps`: status `adopted`, pinned versions) and add `v8-to-istanbul` (ISC) to `THIRD_PARTY_NOTICES.md` as `use`.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add packages demo research/registry.yaml THIRD_PARTY_NOTICES.md pnpm-lock.yaml
 git commit -m "feat(localize): per-run server coverage mapped to TypeScript lines [P2.1]"
 ```
+
+> DONE 2026-12-03 (spike results, in `research/registry.yaml` `v8-coverage` and `source-maps`). Changes to this task as written:
+> - **v8-to-istanbul is not used.** It counts a line as run unless a range spans the whole line, and tsx emits each module on one minified line, so its counts were wrong (an early throw still counted the lines after it). `packages/recorder/src/coverage.ts` maps each TS line's first token through the inline source map (`source-map@0.8.0`, the `source-maps` entry) and takes the innermost V8 range around it. `THIRD_PARTY_NOTICES.md` lists `source-map` instead of v8-to-istanbul.
+> - **Coverage starts when the recorder is created in test mode** and is never stopped (functions compiled before precise coverage starts get no block counters, and a restart loses them). `coverage/start` therefore resets the counters (a take that is thrown away). One inspector session per process.
+> - **Vitest's module runner can't be mapped** (no inline source map in the scripts V8 sees), so the recorder leaves such scripts out, and tests that need real line hits run ShopZero as a tsx child process: `startShopZeroProcess(opts: { casesDir: string; fixed?: boolean })` in `e2e/helpers/app-process.ts` (moved here from Task 11; the cwd is the repo root so paths stay relative to it). `demo/shopzero/src/main.ts` gained `--cases <dir>`.
+> - `projectPath` also drops a trailing slash from the path. Extra tests: lines after an early throw don't count, blank lines never appear, `start` drops earlier hits, unmappable scripts are skipped, and the tester keeps the first attempt's hits.
 
 ---
 
@@ -232,7 +238,7 @@ it('rankLines: an error handler that only runs on failure ranks below the crash 
 });
 it('rankLines: a guard finding breaks a tie', () => { /* two rows with equal Ochiai off the stack; the one with a finding ranks first */ });
 
-// localize-case.test.ts (ShopZero with the recorder; padded session from Task 7 of Phase 1; shrink with a probe)
+// localize-case.test.ts (ShopZero as a tsx child process, startShopZeroProcess from Task 1; padded session from Task 7 of Phase 1; shrink with a probe)
 it('the faulty function ranks first and its faulty line is in the top 5', async () => {
   const ranked = await localizeCase(handle, { root: REPO_ROOT });
   expect(ranked[0]).toMatchObject({ file: 'demo/shopzero/src/checkout.ts', fn: 'checkout' });
@@ -738,12 +744,12 @@ git commit -m "feat(vscode): heatmap, Top suspects, guard diagnostics and Jump t
 ### Task 11: Gate M2 end-to-end test
 
 **Files:**
-- Create: `e2e/localize.e2e.test.ts`, `e2e/helpers/app-process.ts`
+- Create: `e2e/localize.e2e.test.ts` (`e2e/helpers/app-process.ts` exists since Task 1)
 - Modify: `vitest.e2e.config.ts` (project `localize`: `include ['e2e/localize.e2e.test.ts']`, same timeouts as `spine`), `.github/workflows/ci.yml` (the `e2e` job runs `--project spine` and `--project localize`)
 
 **Interfaces:**
 - Consumes: everything above.
-- Produces: `startShopZeroProcess(opts: { cwd: string; fixed?: boolean }): Promise<{ url: string; stop(): Promise<void> }>` (spawns `tsx demo/shopzero/src/main.ts --test-mode --record --port 0` with `process.execPath` and reads the URL from its first line; the gate measures coverage in a real tsx process, as a user's app would run).
+- Uses: `startShopZeroProcess(opts: { casesDir: string; fixed?: boolean }): Promise<{ url: string; stop(): Promise<void> }>` from Task 1 (spawns `tsx demo/shopzero/src/main.ts --test-mode --record --port 0 --cases <dir>` with `process.execPath` and reads the URL from its first line; the gate measures coverage in a real tsx process, as a user's app would run).
 
 - [ ] **Step 1: Write the failing e2e tests**
 
@@ -773,7 +779,7 @@ AI stays off: nothing in these tests imports `@pinpoint/llm`.
 - [ ] **Step 2: Run and watch them fail**
 
 Run: `pnpm e2e --project localize`
-Expected: FAIL until `startShopZeroProcess` exists.
+Expected: FAIL until the glue the test needs exists.
 
 - [ ] **Step 3: Implement the helper and any glue the test exposes** (no changes to earlier contracts; if one is needed, note it under the task and update its tests first)
 

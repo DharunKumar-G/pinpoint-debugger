@@ -17,6 +17,7 @@
     "@biomejs/biome": "2.6.10",
     "@pinpoint/core": "workspace:*",
     "@pinpoint/demo-shopzero": "workspace:*",
+    "@pinpoint/localize": "workspace:*",
     "@pinpoint/recorder": "workspace:*",
     "@pinpoint/replay": "workspace:*",
     "@pinpoint/report": "workspace:*",

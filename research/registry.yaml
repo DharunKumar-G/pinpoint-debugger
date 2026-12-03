@@ -221,44 +221,89 @@ entries:
 
   - id: v8-coverage
     technique: Per-run line coverage for the Node server, mapped back to TypeScript sources
-    used_by: [packages/localize, "Phase 2"]
+    used_by: [packages/recorder, packages/localize, "Phase 2 Task 1"]
     candidates:
       - name: node:inspector Profiler (startPreciseCoverage / takePreciseCoverage)
         url: https://nodejs.org/api/inspector.html
         kind: built-in
         license: MIT (Node.js)
-        license_checked: false
-        notes: In-process, so no server restart per run. Confirm the counters reset per take in the spike.
+        license_checked: true
+        notes: In-process, so no server restart per run. takePreciseCoverage resets the counters (spike).
       - name: v8-to-istanbul
         url: https://www.npmjs.com/package/v8-to-istanbul
         package: "npm:v8-to-istanbul@9.3.0"
         license: ISC
         license_checked: true
-        notes: Converts V8 coverage to line hits through source maps.
+        notes: >-
+          Rejected after the spike: it counts a line as run unless some range spans the whole line, and
+          tsx emits each module on one minified line, so its counts are wrong for tsx apps (see spike_log).
       - name: c8
         url: https://www.npmjs.com/package/c8
         package: "npm:c8@12.0.0"
         license: ISC
         license_checked: true
-        notes: Fallback via NODE_V8_COVERAGE and one process per run.
+        notes: Fallback via NODE_V8_COVERAGE and one process per run. Builds on v8-to-istanbul, so same counting.
     decision: use
-    decision_reason: Built-in inspector plus v8-to-istanbul. No custom instrumentation.
+    decision_reason: >-
+      The built-in inspector, in-process, with precise block coverage started once when the recorder is
+      created in test mode and never stopped. Mapping V8 ranges to source lines is our own small step
+      (about 60 lines in packages/recorder/src/coverage.ts) on the source-map package: a line counts as
+      the innermost range around its first token. v8-to-istanbul failed the spike.
     fallback: NODE_V8_COVERAGE with a fresh server process per run (slower).
-    status: candidate
-    spike_log: []
+    status: adopted
+    spike_log:
+      - date: 2026-12-03
+        tried: node:inspector Session in-process (Profiler.startPreciseCoverage callCount+detailed, takePreciseCoverage, Debugger.getScriptSource) on a toy module and on ShopZero, under tsx 4.23.15, Node 26.14.0, Windows 11
+        command: node --import tsx third_party/_spikes/v8-coverage/spike-raw-shopzero.ts
+        result: >-
+          (a) takePreciseCoverage resets the counters: a second take reports only functions run since the
+          first, with their new counts. Functions not run since the last take are not reported at all.
+          Functions compiled before startPreciseCoverage get no block counters, and stop + start loses
+          them for already-compiled functions, so coverage starts with the recorder and is never stopped.
+          (b) tsx scripts carry an inline source map (one source, the .ts file) and map back to TS lines.
+          Linux is checked by CI (the coverage tests run on ubuntu-latest).
+      - date: 2026-12-03
+        tried: The same under Vitest 5.1.2 (ShopZero imported in a test file)
+        command: node node_modules/vitest/vitest.mjs run --root third_party/_spikes/v8-coverage/vt
+        result: >-
+          Not mappable in-process: Vitest's module runner runs Vite-transformed code in a wrapper through
+          vm.runInThisContext and keeps the source map to itself (no inline map in the script V8 sees).
+          Tests that need coverage run ShopZero as a tsx child process (e2e/helpers/app-process.ts); the
+          recorder leaves such unmappable scripts out instead of guessing.
+      - date: 2026-12-03
+        tried: v8-to-istanbul 9.3.0 on the tsx scripts (with and without a leading "(empty-report)" range)
+        command: node --import tsx third_party/_spikes/v8-coverage/spike-shopzero.ts
+        result: >-
+          Wrong counts. Lines outside the reported functions start at 1 (imports, types, and every line of a
+          function that did not run in this take). With the zeroing range, a line keeps its function's count
+          unless a zero range spans the whole line, indentation included: after an early throw on line 10 of
+          checkout.ts, lines 12 and 15 still counted as run. Rejected; replaced by first-token mapping.
+      - date: 2026-12-03
+        tried: First-token mapping on source-map 0.8.0 (packages/recorder/src/coverage.ts)
+        command: pnpm test packages/recorder packages/localize packages/shrink
+        result: >-
+          OK. Empty-cart checkout covers lines 8, 9, 10 and 24 only; a quantity-0 run covers the reduce line;
+          no Pinpoint or node_modules files. Shrinking the padded session with coverage: 206 ms vs 87 ms
+          without, 15 runs.
 
   - id: source-maps
     technique: Map bundled or transpiled positions back to TypeScript lines
-    used_by: [packages/localize, packages/core]
+    used_by: [packages/recorder, "Phase 2 Task 1"]
     candidates:
       - name: source-map
         package: "npm:source-map@0.8.0"
         url: https://www.npmjs.com/package/source-map
         license: BSD-3-Clause
         license_checked: true
+        notes: No dependencies. SourceMapConsumer.with + eachMapping. LICENSE read from the installed 0.8.0 package.
     decision: use
-    status: candidate
-    spike_log: []
+    decision_reason: Reads tsx's inline source maps to find each TS line's first generated token.
+    status: adopted
+    spike_log:
+      - date: 2026-12-03
+        tried: source-map@0.8.0 on tsx's inline map for demo/shopzero/src/checkout.ts
+        command: node --import tsx third_party/_spikes/v8-coverage/sm.ts third_party/_spikes/v8-coverage/checkout.gen.js
+        result: OK. Mapped lines are exactly the code lines (1-3, 8-10, 12-15, 17-20, 22-24); no blank or type-only lines.
 
   - id: ui-replay
     technique: Drive a browser to replay recorded UI steps; export Playwright tests

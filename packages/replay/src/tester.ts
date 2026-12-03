@@ -2,6 +2,7 @@ import {
   type Clock,
   type FailureSignature,
   type HttpStep,
+  type LineHits,
   PinpointError,
   type RunRecord,
   type Step,
@@ -15,6 +16,14 @@ import { judge, unresolvedReason } from './oracle';
 import type { Target } from './target';
 import { runUiSteps, type UiTarget } from './ui-runner';
 
+/** Per-run line coverage of the app (the recorder's test-mode coverage routes, over HTTP). */
+export type CoverageProbe = {
+  /** Called after each reset: drops the counts so far. */
+  start(): Promise<void>;
+  /** Called after each replay: the lines it ran. */
+  take(): Promise<LineHits>;
+};
+
 export type TesterOptions = {
   repeats?: number;
   timeoutMs?: number;
@@ -23,11 +32,15 @@ export type TesterOptions = {
   mode?: 'http' | 'ui';
   /** Returns a reason to skip a subset without replaying it (it is then UNRESOLVED). */
   skip?: (stepIds: readonly string[]) => string | undefined;
+  /** Takes each replayed run's line coverage; repeats keep the first attempt's. */
+  coverage?: CoverageProbe;
 };
 
 export interface Tester {
   test(stepIds: readonly string[]): Promise<Verdict>;
   readonly runs: RunRecord[];
+  /** Run id -> line hits, for replayed runs when a coverage probe is set. */
+  readonly coverage: ReadonlyMap<string, LineHits>;
   /** Calls to test(). */
   readonly requested: number;
   /** Runs actually replayed, repeats included. */
@@ -56,6 +69,7 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
   }
   const position = new Map(trace.steps.map((step, index) => [step.id, index]));
   const runs: RunRecord[] = [];
+  const coverage = new Map<string, LineHits>();
   let requested = 0;
   let replays = 0;
 
@@ -91,8 +105,10 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
       : runSteps(stepsOf('http', ids) as HttpStep[], target, runOptions);
   }
 
-  function record(run: Omit<RunRecord, 'id'>): Verdict {
-    runs.push({ id: `r${String(runs.length + 1).padStart(4, '0')}`, ...run });
+  function record(run: Omit<RunRecord, 'id'>, hits?: LineHits): Verdict {
+    const id = `r${String(runs.length + 1).padStart(4, '0')}`;
+    runs.push({ id, ...run });
+    if (hits !== undefined) coverage.set(id, hits);
     return run.verdict;
   }
 
@@ -109,10 +125,14 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
     let durationMs = 0;
     let signature: FailureSignature | undefined;
     let reason: string | undefined;
+    let hits: LineHits | undefined;
     for (let attempt = 0; attempt < repeats; attempt += 1) {
       await target.reset();
+      await opts.coverage?.start();
       const outcome = await replay(ids);
       replays += 1;
+      const taken = await opts.coverage?.take();
+      hits ??= taken;
       const verdict = judge(outcome, expected);
       verdicts.push(verdict);
       durationMs += outcome.durationMs;
@@ -122,19 +142,23 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
 
     const flaky = new Set(verdicts).size > 1;
     const verdict: Verdict = flaky ? 'UNRESOLVED' : (verdicts[0] ?? 'UNRESOLVED');
-    return record({
-      stepIds: ids,
-      verdict,
-      durationMs,
-      ...(signature === undefined ? {} : { signature }),
-      ...(flaky ? { flaky: true, reason: 'flaky' } : {}),
-      ...(!flaky && verdict === 'UNRESOLVED' && reason !== undefined ? { reason } : {}),
-    });
+    return record(
+      {
+        stepIds: ids,
+        verdict,
+        durationMs,
+        ...(signature === undefined ? {} : { signature }),
+        ...(flaky ? { flaky: true, reason: 'flaky' } : {}),
+        ...(!flaky && verdict === 'UNRESOLVED' && reason !== undefined ? { reason } : {}),
+      },
+      hits,
+    );
   }
 
   return {
     test,
     runs,
+    coverage,
     get requested() {
       return requested;
     },
