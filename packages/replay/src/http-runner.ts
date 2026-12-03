@@ -1,4 +1,10 @@
-import { type Clock, type FailureSignature, type HttpStep, systemClock } from '@pinpoint/core';
+import {
+  type Clock,
+  type FailureSignature,
+  type HttpStep,
+  makeSignature,
+  systemClock,
+} from '@pinpoint/core';
 import type { Target } from './target';
 
 export type RunOptions = {
@@ -83,7 +89,7 @@ export async function runSteps(
     }
   }
 
-  const failure = await target.lastFailure();
+  const failure = (await target.lastFailure()) ?? serverError(steps, statuses);
   return {
     completed: true,
     statuses,
@@ -91,6 +97,24 @@ export async function runSteps(
     durationMs: elapsed(),
     ...(failure === undefined ? {} : { failure }),
   };
+}
+
+/**
+ * A 5xx answer the app recorded no exception for (say, from middleware that runs before the
+ * recorder) is still a failure: kind http5xx on the first such step's templated route.
+ */
+function serverError(
+  steps: readonly HttpStep[],
+  statuses: Record<string, number>,
+): FailureSignature | undefined {
+  const step = steps.find((s) => (statuses[s.id] ?? 0) >= 500);
+  if (step === undefined) return undefined;
+  const status = statuses[step.id] ?? 500;
+  const path = step.path.split('?')[0]?.replace(PLACEHOLDER, '{$1}') ?? step.path;
+  return makeSignature(
+    { kind: 'http5xx', message: `HTTP ${status}`, route: `${step.method} ${path}`, status },
+    '',
+  );
 }
 
 /** Variables a step needs: its `uses`, plus any placeholder written into its path or body. */

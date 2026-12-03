@@ -158,9 +158,54 @@ describe('runSteps', () => {
       expect(seen[0]?.headers.authorization).toBe('Bearer t1');
       expect(seen[0]?.headers['x-pinpoint-replay']).toBe('1');
       expect(withExtras.responses).toEqual({ s0001: { status: 200, body: { orderId: 7 } } });
+      expect(withExtras.failure).toBeUndefined();
     } finally {
       echo.closeAllConnections();
       await new Promise((resolve) => echo.close(resolve));
+    }
+  });
+
+  it('a 5xx answer with no recorded exception is an http5xx failure on the templated route', async () => {
+    const app = createServer((req, res) => {
+      res.statusCode = req.url?.startsWith('/carts/') ? 503 : 201;
+      res.setHeader('content-type', 'application/json');
+      res.end(JSON.stringify({ cartId: 'c9' }));
+    });
+    await new Promise<void>((resolve) => app.listen(0, '127.0.0.1', resolve));
+    const baseUrl = `http://127.0.0.1:${(app.address() as AddressInfo).port}`;
+    const fake: Target = { baseUrl, reset: async () => {}, lastFailure: async () => undefined };
+    const steps: HttpStep[] = [
+      {
+        id: 's0001',
+        kind: 'http',
+        t: 0,
+        method: 'POST',
+        path: '/carts',
+        binds: { cartId: '/cartId' },
+      },
+      {
+        id: 's0002',
+        kind: 'http',
+        t: 1,
+        method: 'POST',
+        path: '/carts/{{cartId}}/pay',
+        uses: ['cartId'],
+      },
+    ];
+    try {
+      const first = await runSteps(steps, fake, { timeoutMs: 2000 });
+      expect(first.failure).toMatchObject({
+        kind: 'http5xx',
+        message: 'HTTP <n>', // signature messages normalise numbers; status keeps 503
+        frames: [],
+        route: 'POST /carts/{cartId}/pay',
+        status: 503,
+      });
+      const second = await runSteps(steps, fake, { timeoutMs: 2000 });
+      expect(judge(second, first.failure as NonNullable<typeof first.failure>)).toBe('FAIL');
+    } finally {
+      app.closeAllConnections();
+      await new Promise((resolve) => app.close(resolve));
     }
   });
 });

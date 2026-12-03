@@ -11,6 +11,7 @@ playwright-report/
 .env
 .env.*
 .venv/
+.schemathesis/
 __pycache__/
 .DS_Store
 Thumbs.db

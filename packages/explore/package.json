@@ -1,0 +1,14 @@
+{
+  "name": "@pinpoint/explore",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pinpoint/core": "workspace:*",
+    "@pinpoint/recorder": "workspace:*",
+    "@pinpoint/replay": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

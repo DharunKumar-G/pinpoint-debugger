@@ -2,6 +2,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { openCaseStore, PinpointError } from '@pinpoint/core';
 import { casesCommand } from './commands/cases';
+import { exploreCommand } from './commands/explore';
 import { exportCommand } from './commands/export';
 import { fixCommand } from './commands/fix';
 import { GUARDS, type GuardName, guardCommand } from './commands/guard';
@@ -22,7 +23,7 @@ export type CliIO = {
 };
 
 const USAGE = [
-  'usage: pinpoint <cases|show|shrink|export|localize|guard|serve|fix|mcp> ...',
+  'usage: pinpoint <cases|show|shrink|export|localize|guard|serve|fix|mcp|explore> ...',
   '  pinpoint cases',
   '  pinpoint show <caseId>',
   '  pinpoint shrink <caseId> --base-url <url> [--mode http|ui] [--repeats N] [--budget-ms N]',
@@ -30,6 +31,7 @@ const USAGE = [
   '  pinpoint localize <caseId> --base-url <url> [--mode http|ui] [--root <dir>]',
   '  pinpoint guard [paths...] [--only package,api,redos]',
   '  pinpoint serve --stdio',
+  '  pinpoint explore --base-url <url> [--spec openapi.json] [--schemathesis <cmd>] [--seed N] [--max-examples N]',
   '  pinpoint mcp [--base-url <url>]                MCP server over stdio for coding agents',
   '  pinpoint fix <caseId> [--model <provider:model>] [--strategy single|best-of-n|rsa] [--n N] [--k K] [--t T] [--seed N] [--cassette <file> [--record|--replay]]',
 ].join('\n');
@@ -157,6 +159,28 @@ export async function main(argv: readonly string[], io: CliIO): Promise<number> 
         if (values.stdio !== true) throw new UsageError('serve needs --stdio');
         await serve(io.stdin ?? process.stdin, io.stdout, io);
         return 0;
+      }
+      case 'explore': {
+        const { values } = parse(
+          args,
+          {
+            'base-url': { type: 'string' },
+            spec: { type: 'string' },
+            schemathesis: { type: 'string' },
+            seed: { type: 'string' },
+            'max-examples': { type: 'string' },
+          },
+          0,
+        );
+        const baseUrl = text(values['base-url']);
+        if (baseUrl === undefined) throw new UsageError('explore needs --base-url <url>');
+        return await exploreCommand(store, io, {
+          baseUrl,
+          spec: text(values.spec),
+          schemathesis: text(values.schemathesis),
+          seed: positiveInt('seed', values.seed),
+          maxExamples: positiveInt('max-examples', values['max-examples']),
+        });
       }
       case 'mcp': {
         const { values } = parse(args, { 'base-url': { type: 'string' } }, 0);

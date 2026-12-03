@@ -407,10 +407,27 @@ entries:
         license_checked: false
         notes: The paper's own tool; heavier to install on student machines.
     decision: subprocess
-    decision_reason: Run `uvx schemathesis==4.34.4 run ...` and import failures from a machine-readable report.
+    decision_reason: >-
+      Run Schemathesis 4.34.4 as a subprocess (the repo .venv's schemathesis, else PATH, or any command such as
+      uvx schemathesis==4.34.4) on a spec inferred from recorded traffic (OpenAPI links from the traces'
+      producer-consumer bindings), with --report ndjson. Failing scenarios are read from the NDJSON events
+      (recorder.cases with parent_id chains, recorder.checks, recorder.interactions with base64 bodies) and
+      imported as cases after two replays (as sent, then templatized). The JSON run report only summarises, and
+      VCR would need a YAML parser.
+    version: 4.34.4
     fallback: RESTler as a subprocess, or our own small sequence generator over the inferred spec.
-    status: candidate
-    spike_log: []
+    status: adopted
+    spike_log:
+      - date: 2026-12-04
+        tried: "pip install schemathesis==4.34.4 into the repo .venv (Python 3.12, Windows); a hand-written ShopZero spec, then inferSpec's"
+        command: "schemathesis run openapi.json --url <app> --checks not_a_server_error --seed 7 --max-examples 30 -H 'x-pinpoint-replay: 1' --report ndjson --report-ndjson-path <file> --no-color"
+        result: >-
+          About 6-15 s per run. On ShopZero it finds 500s for request bodies that are not JSON objects (express.json
+          runs before the app's error mapping and before the recorder, so a body-parser 400 becomes a 500 that no
+          recorder sees); the stateful phase chains POST /api/cart into its consumers through the inferred links.
+          The replay oracle now reports such answers as http5xx failures, so the JSON-string bodies import as
+          reproducible cases (3 of 10 failures); raw-byte bodies are skipped with a reason. It writes a
+          .schemathesis/ cache in its working folder, so it runs in a scratch folder.
 
   - id: producer-consumer
     technique: Infer which request produces a value another request consumes (ids in responses)

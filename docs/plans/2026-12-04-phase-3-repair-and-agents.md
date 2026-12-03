@@ -260,7 +260,7 @@ The real `verify_patch` run is in the M3 e2e test.
 - [x] Step 1: failing tests written and run (FAIL)
 - [x] Step 2: implemented; tests PASS
 - [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
-- [ ] Step 4: committed `[P3.7]` and pushed; CI green
+- [x] Step 4: committed `[P3.7]` and pushed; CI green
 
 > DONE 2026-12-04: `packages/mcp` with `@modelcontextprotocol/sdk@1.32.2` (registry `mcp-server` → `adopted`, NOTICES row). `createPinpointMcpServer({ root, casesRoot?, baseUrl?, registry?, clock? })` registers `get_case`, `reproduce`, `shrink`, `localize`, `check_imports`, `check_regex`, `verify_patch` (zod input shapes; results as JSON text; errors as MCP tool errors `<code>: <message>`; paths outside the root → `E_PATH`). Change from the plan: `verify_patch` returns the `GateReport` but does not write a `patches/` entry (`Patch.origin` has no value for an outside agent's patch, and adding one would change a case-file shape). `serveMcpStdio` resolves when the client closes or stdin ends. CLI `pinpoint mcp [--base-url <url>]`; usage line now lists `mcp`. Smoke: an SDK `StdioClientTransport` spawning `pinpoint mcp` lists the 7 tools, runs `check_regex`, and the server exits with empty stderr. Tests: `packages/mcp/test/mcp.test.ts` (5).
 
@@ -289,10 +289,12 @@ The real `verify_patch` run is in the M3 e2e test.
 
 The live Schemathesis run against ShopZero is in the `repair` e2e project, and CI installs Schemathesis.
 
-- [ ] Step 1: failing tests written and run (FAIL)
-- [ ] Step 2: implemented; tests PASS
-- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [x] Step 1: failing tests written and run (FAIL)
+- [x] Step 2: implemented; tests PASS
+- [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
 - [ ] Step 4: committed `[P3.8]` and pushed; CI green
+
+> DONE 2026-12-04: `/reuse-first restful-fuzzing` → `subprocess`, `adopted` (registry spike log; NOTICES row). Report format: NDJSON events (`--report ndjson`), parsed by `parseSchemathesisNdjson` into `ExploreFailure { phase, operation, check, requests[] }` chains (deduplicated; bodies decoded from base64, `rawBody` when not JSON; non-REST methods dropped). `runSchemathesis(spec, baseUrl, { root, command?, seed = 1, maxExamples = 30, timeoutMs })` sends `x-pinpoint-replay: 1` (the recorder ignores Explorer traffic) and runs in a scratch folder (its `.schemathesis/` cache; also gitignored). `inferSpec(traces)`: OpenAPI 3.1 with `operationIdOf` ids (`post_api_cart_cartId_items`), path parameters, merged body schemas, observed statuses, and links from each binding to every consumer (path parameter or top-level body field). `importFailures(store, failures, target)` replays a chain as sent (keeping responses), templatizes it, replays it again, and creates a case only when it fails; otherwise skipped with a reason. **Plan correction:** the spike showed ShopZero answers 500 for bodies `express.json` rejects, from middleware that runs before the recorder, so no exception is ever recorded; `runSteps` now reports a 5xx answer with no recorded exception as an `http5xx` failure on the step's templated route (`makeSignature`, message `HTTP <n>`; the schema already had this kind). M1 and M2 re-run green. Live smoke: inferred spec → Schemathesis (6 s) → 10 failures → 3 cases imported, 7 skipped (raw bytes). CLI `pinpoint explore --base-url <url> [--spec] [--schemathesis <cmd>] [--seed] [--max-examples]` (spec inferred from all cases when none is given; `E_NO_SPEC` otherwise). Tests: `packages/explore/test/explore.test.ts` (3, with a trimmed real NDJSON fixture), `packages/replay/test/http-runner.test.ts` (+1), `packages/cli/test/explore.test.ts` (1). The live Schemathesis run goes in the `repair` e2e project (Task 11).
 
 ### Task 9: ShopZero bug 5 (orders IDOR) and the cross-user checker
 
