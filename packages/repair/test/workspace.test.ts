@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -129,11 +129,16 @@ describe('workspace', { timeout: 60_000 }, () => {
 
   it('withWorkspace: node_modules are linked in, and cleanup leaves the main checkout intact', async () => {
     let dir = '';
+    let real = '';
     await withWorkspace(repo, undefined, async (ws) => {
       dir = ws.dir;
+      real = realpathSync.native(ws.dir);
       expect(existsSync(join(ws.dir, 'node_modules', 'fake-dep', 'index.js'))).toBe(true);
     });
     expect(existsSync(dir)).toBe(false);
+    // The worktree path is the long, real one: under an 8.3 temp folder (C:\Users\RUNNER~1 on
+    // GitHub's Windows runners) Vitest's file filter matched nothing and gate 5 failed.
+    expect(dir).toBe(real);
     expect(existsSync(join(repo, 'node_modules', 'fake-dep', 'index.js'))).toBe(true);
     expect(git(repo, 'worktree', 'list').trim().split('\n')).toHaveLength(1);
   });

@@ -7,6 +7,7 @@ import {
   mkdtemp,
   readdir,
   readFile,
+  realpath,
   rm,
   symlink,
   unlink,
@@ -41,7 +42,9 @@ export async function withWorkspace<T>(
   patch: PatchInput | undefined,
   fn: (ws: Workspace) => Promise<T>,
 ): Promise<T> {
-  const dir = await mkdtemp(join(tmpdir(), 'pinpoint-wt-'));
+  // The long, real path: Windows temp folders can be 8.3 short names (C:\Users\RUNNER~1\...),
+  // and tools that resolve real paths (Vitest's file filter) then match nothing under them.
+  const dir = await realpath(await mkdtemp(join(tmpdir(), 'pinpoint-wt-')));
   const excludes = `${dir}.exclude`;
   let links: string[] = [];
   try {
