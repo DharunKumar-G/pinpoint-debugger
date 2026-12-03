@@ -83,12 +83,19 @@ entries:
       including its `start += subset_length` loop, and lock its behaviour with parity vectors.
     parity: bench/parity/ddmin/ (generate.py and vectors.json, generated with debuggingbook 1.3.2)
     fallback: Reimplement from the TSE 2002 pseudocode and keep the same vectors.
-    status: candidate
+    status: ported
     spike_log:
       - date: 2026-12-03
         tried: Installed debuggingbook 1.3.2 in a venv, imported DeltaDebugger.ddmin, ran 10 parity cases.
         command: python bench/parity/ddmin/generate.py bench/parity/ddmin/vectors.json
         result: OK. For example, 1000 items with cause {137, 842} reduce to [137, 842] in 56 tests.
+      - date: 2026-12-03
+        tried: Ported DeltaDebugger.ddmin line by line to packages/shrink/src/ddmin.ts (Phase 1 Task 6).
+        command: pnpm test packages/shrink
+        result: >-
+          All 10 vectors match: result, and exact test count with the cache off (large-two-causes: 56).
+          License re-read from LICENSE.md: code MIT, "Copyright (c) 2018-2021 CISPA, authors, and contributors";
+          notice added to THIRD_PARTY_NOTICES.md.
 
   - id: dd-isolate
     technique: Isolate the smallest difference between a passing and a failing run (dd)

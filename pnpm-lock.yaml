@@ -246,6 +246,12 @@ importers:
         specifier: workspace:*
         version: link:../recorder
 
+  packages/shrink:
+    dependencies:
+      '@pinpoint/core':
+        specifier: workspace:*
+        version: link:../core
+
 packages:
 
   '@biomejs/biome@2.6.10':

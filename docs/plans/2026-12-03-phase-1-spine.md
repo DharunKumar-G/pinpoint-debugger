@@ -569,7 +569,7 @@ def ddmin(test, inp, *test_args):
 
 The file header of `ddmin.ts` cites Zeller and Hildebrandt (TSE 2002), the debuggingbook repository and version, and the MIT license.
 
-- [ ] **Step 1: Write the failing tests** (`packages/shrink/test/ddmin.test.ts`)
+- [x] **Step 1: Write the failing tests** (`packages/shrink/test/ddmin.test.ts`)
 
 ```ts
 import vectors from '../../../bench/parity/ddmin/vectors.json';
@@ -608,19 +608,19 @@ it('results are 1-minimal on 50 seeded random cases', async () => {
 });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm test packages/shrink`
 Expected: FAIL, `../src/ddmin` is missing.
 
-- [ ] **Step 3: Port `ddmin` into `packages/shrink/src/ddmin.ts`** (async test calls; the cache is a `Map<string, Verdict>` that is consulted only when `cache` is true)
+- [x] **Step 3: Port `ddmin` into `packages/shrink/src/ddmin.ts`** (async test calls; the cache is a `Map<string, Verdict>` that is consulted only when `cache` is true)
 
-- [ ] **Step 4: Run the tests and the check**
+- [x] **Step 4: Run the tests and the check**
 
 Run: `pnpm test packages/shrink` then `pnpm check`
 Expected: PASS. For example, `large-two-causes` makes exactly 56 calls with the cache off.
 
-- [ ] **Step 5: Commit (registry and notices in the same commit)**
+- [x] **Step 5: Commit (registry and notices in the same commit)**
 
 ```bash
 git add packages/shrink research/registry.yaml THIRD_PARTY_NOTICES.md
