@@ -31,14 +31,15 @@ const USAGE = [
   '  pinpoint localize <caseId> --base-url <url> [--mode http|ui] [--root <dir>]',
   '  pinpoint guard [paths...] [--only package,api,redos]',
   '  pinpoint serve --stdio',
-  '  pinpoint explore --base-url <url> [--spec openapi.json] [--schemathesis <cmd>] [--seed N] [--max-examples N]',
+  '  pinpoint explore --base-url <url> [--spec openapi.json] [--trace trace.json]... [--users users.json] [--skip-fuzz] [--schemathesis <cmd>] [--seed N] [--max-examples N]',
   '  pinpoint mcp [--base-url <url>]                MCP server over stdio for coding agents',
   '  pinpoint fix <caseId> [--model <provider:model>] [--strategy single|best-of-n|rsa] [--n N] [--k K] [--t T] [--seed N] [--cassette <file> [--record|--replay]]',
 ].join('\n');
 
 class UsageError extends Error {}
 
-type Option = { type: 'string' } | { type: 'boolean' };
+type Option = { type: 'string'; multiple?: boolean } | { type: 'boolean' };
+type OptionValue = string | boolean | string[] | undefined;
 
 /**
  * Parses one command's arguments: exactly `positionals` positionals (any number when 'any'), and
@@ -59,16 +60,16 @@ function parse(
     throw new UsageError(`expected ${positionals} argument(s), got ${parsed.positionals.length}`);
   }
   return {
-    values: parsed.values as Record<string, string | boolean | undefined>,
+    values: parsed.values as Record<string, OptionValue>,
     positionals: parsed.positionals,
   };
 }
 
-function text(value: string | boolean | undefined): string | undefined {
+function text(value: OptionValue): string | undefined {
   return typeof value === 'string' ? value : undefined;
 }
 
-function modeOf(value: string | boolean | undefined): 'http' | 'ui' | undefined {
+function modeOf(value: OptionValue): 'http' | 'ui' | undefined {
   const mode = text(value);
   if (mode !== undefined && mode !== 'http' && mode !== 'ui') {
     throw new UsageError(`--mode must be http or ui, not "${mode}"`);
@@ -76,7 +77,7 @@ function modeOf(value: string | boolean | undefined): 'http' | 'ui' | undefined 
   return mode;
 }
 
-function guardsOf(value: string | boolean | undefined): GuardName[] {
+function guardsOf(value: OptionValue): GuardName[] {
   const only = text(value);
   if (only === undefined) return [...GUARDS];
   const names = only.split(',').map((name) => name.trim());
@@ -87,7 +88,7 @@ function guardsOf(value: string | boolean | undefined): GuardName[] {
   return names as GuardName[];
 }
 
-function positiveInt(name: string, value: string | boolean | undefined): number | undefined {
+function positiveInt(name: string, value: OptionValue): number | undefined {
   if (typeof value !== 'string') return undefined;
   const n = Number(value);
   if (!Number.isSafeInteger(n) || n < 1) {
@@ -166,6 +167,9 @@ export async function main(argv: readonly string[], io: CliIO): Promise<number> 
           {
             'base-url': { type: 'string' },
             spec: { type: 'string' },
+            trace: { type: 'string', multiple: true },
+            users: { type: 'string' },
+            'skip-fuzz': { type: 'boolean' },
             schemathesis: { type: 'string' },
             seed: { type: 'string' },
             'max-examples': { type: 'string' },
@@ -177,6 +181,9 @@ export async function main(argv: readonly string[], io: CliIO): Promise<number> 
         return await exploreCommand(store, io, {
           baseUrl,
           spec: text(values.spec),
+          traces: values.trace as string[] | undefined,
+          users: text(values.users),
+          skipFuzz: values['skip-fuzz'] === true,
           schemathesis: text(values.schemathesis),
           seed: positiveInt('seed', values.seed),
           maxExamples: positiveInt('max-examples', values['max-examples']),

@@ -3,6 +3,7 @@
 // holds what both modes share, and is what Pinpoint's gate 5 runs against a patch.
 import { afterEach, describe, expect, it } from 'vitest';
 import { type AppOptions, type RunningApp, startShopZero } from '../src/app';
+import { BUYER_EMAIL, BUYER_PASSWORD, DEMO_EMAIL, DEMO_PASSWORD } from '../src/auth';
 
 const jsonInit = (method: string, body?: unknown): RequestInit => ({
   method,
@@ -45,5 +46,31 @@ describe('shopzero modes', () => {
     const res = await checkoutAfterZeroQuantity((await start({ fixed: true })).url);
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ error: 'EMPTY_CART' });
+  });
+
+  /** The buyer orders; then the demo user asks for that order. Returns that request's status. */
+  async function otherUsersOrder(url: string): Promise<number> {
+    const login = async (email: string, password: string) =>
+      `Bearer ${(await send(url, 'POST', '/api/login', { email, password })).token}`;
+    const buyer = await login(BUYER_EMAIL, BUYER_PASSWORD);
+    const demo = await login(DEMO_EMAIL, DEMO_PASSWORD);
+    const { cartId } = await send(url, 'POST', '/api/cart');
+    await send(url, 'POST', `/api/cart/${cartId}/items`, { productId: 'p1', qty: 1 });
+    const res = await fetch(`${url}/api/checkout`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: buyer },
+      body: JSON.stringify({ cartId }),
+    });
+    const { orderId } = (await res.json()) as { orderId: string };
+    return (await fetch(`${url}/api/orders/${orderId}`, { headers: { authorization: demo } }))
+      .status;
+  }
+
+  it("answers another user's order", async () => {
+    expect(await otherUsersOrder((await start()).url)).toBe(200);
+  });
+
+  it("hides another user's order when started with fixed: true", async () => {
+    expect(await otherUsersOrder((await start({ fixed: true })).url)).toBe(404);
   });
 });

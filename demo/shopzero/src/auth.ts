@@ -2,10 +2,15 @@ import { HttpError } from './errors';
 
 export const DEMO_EMAIL = 'demo@shopzero.test';
 export const DEMO_PASSWORD = 'shopzero-demo-42';
+export const BUYER_EMAIL = 'buyer@shopzero.test';
+export const BUYER_PASSWORD = 'shopzero-buyer-7';
 
 type User = { userId: string; email: string; password: string };
 
-const USERS: readonly User[] = [{ userId: 'u1', email: DEMO_EMAIL, password: DEMO_PASSWORD }];
+const USERS: readonly User[] = [
+  { userId: 'u1', email: DEMO_EMAIL, password: DEMO_PASSWORD },
+  { userId: 'u2', email: BUYER_EMAIL, password: BUYER_PASSWORD },
+];
 
 /** Checks an email and password; answers the user id, or 400 BAD_EMAIL / 401 BAD_CREDENTIALS. */
 export function login(

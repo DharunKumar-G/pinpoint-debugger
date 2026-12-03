@@ -292,7 +292,7 @@ The live Schemathesis run against ShopZero is in the `repair` e2e project, and C
 - [x] Step 1: failing tests written and run (FAIL)
 - [x] Step 2: implemented; tests PASS
 - [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
-- [ ] Step 4: committed `[P3.8]` and pushed; CI green
+- [x] Step 4: committed `[P3.8]` and pushed; CI green
 
 > DONE 2026-12-04: `/reuse-first restful-fuzzing` → `subprocess`, `adopted` (registry spike log; NOTICES row). Report format: NDJSON events (`--report ndjson`), parsed by `parseSchemathesisNdjson` into `ExploreFailure { phase, operation, check, requests[] }` chains (deduplicated; bodies decoded from base64, `rawBody` when not JSON; non-REST methods dropped). `runSchemathesis(spec, baseUrl, { root, command?, seed = 1, maxExamples = 30, timeoutMs })` sends `x-pinpoint-replay: 1` (the recorder ignores Explorer traffic) and runs in a scratch folder (its `.schemathesis/` cache; also gitignored). `inferSpec(traces)`: OpenAPI 3.1 with `operationIdOf` ids (`post_api_cart_cartId_items`), path parameters, merged body schemas, observed statuses, and links from each binding to every consumer (path parameter or top-level body field). `importFailures(store, failures, target)` replays a chain as sent (keeping responses), templatizes it, replays it again, and creates a case only when it fails; otherwise skipped with a reason. **Plan correction:** the spike showed ShopZero answers 500 for bodies `express.json` rejects, from middleware that runs before the recorder, so no exception is ever recorded; `runSteps` now reports a 5xx answer with no recorded exception as an `http5xx` failure on the step's templated route (`makeSignature`, message `HTTP <n>`; the schema already had this kind). M1 and M2 re-run green. Live smoke: inferred spec → Schemathesis (6 s) → 10 failures → 3 cases imported, 7 skipped (raw bytes). CLI `pinpoint explore --base-url <url> [--spec] [--schemathesis <cmd>] [--seed] [--max-examples]` (spec inferred from all cases when none is given; `E_NO_SPEC` otherwise). Tests: `packages/explore/test/explore.test.ts` (3, with a trimmed real NDJSON fixture), `packages/replay/test/http-runner.test.ts` (+1), `packages/cli/test/explore.test.ts` (1). The live Schemathesis run goes in the `repair` e2e project (Task 11).
 
@@ -316,10 +316,12 @@ The live Schemathesis run against ShopZero is in the `repair` e2e project, and C
 - on buggy ShopZero it reports `GET /api/orders/{orderId}`;
 - on `--fixed` it reports none.
 
-- [ ] Step 1: failing tests written and run (FAIL)
-- [ ] Step 2: implemented; tests PASS
-- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [x] Step 1: failing tests written and run (FAIL)
+- [x] Step 2: implemented; tests PASS
+- [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
 - [ ] Step 4: committed `[P3.9]` and pushed; CI green
+
+> DONE 2026-12-04: ShopZero: second user `buyer@shopzero.test` (`BUYER_EMAIL`, `BUYER_PASSWORD`, user `u2`); `POST /api/login` answers `{ userId, token }` with counter tokens `t1, t2, ...` (`Store.createSession`, cleared by reset); checkout records the signed-in caller as the order's `userId` (`Store.setOwner`; `checkout.ts` unchanged); `GET /api/orders/:orderId` answers 401 `SIGN_IN_REQUIRED` without a valid token, 404 `ORDER_NOT_FOUND` for an unknown id, and with `--fixed` 404 unless the caller owns the order. BUGS.md bug 5 documented (status planted). Tests: `app.test.ts` (login token, own order, 401, 404), `modes.test.ts` (another user's order: 200 default, 404 fixed). `packages/explore/src/cross-user.ts`: `crossUserCheck(spec, target, users: UserSpec[], { trace, timeoutMs? }) → AccessViolation[]` (resets, signs users in through `login: { path, body, token: <pointer>, header?, prefix? }` or fixed `headers`, replays the trace as the first user with `headers` + `keepResponses`, then reads every GET route whose path parameters the session bound as each other user; a 2xx with an equal body is a violation; `E_USERS`, `E_LOGIN`). CLI: `pinpoint explore ... [--trace trace.json]... [--users users.json] [--skip-fuzz]` (traces from cases plus `--trace` files; option values may be repeated). Live smoke: the CLI against a ShopZero process prints `access GET /api/orders/{orderId} demo read buyer's /api/orders/o1 (200)`. Tests: `packages/explore/test/cross-user.test.ts` (3).
 
 ### Task 10: VS Code: Apply verified fix
 

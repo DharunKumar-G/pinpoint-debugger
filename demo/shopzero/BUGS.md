@@ -10,7 +10,7 @@ The planted bugs, with where they live and how to fix them. Tests and people use
 | 2 | Login regex with catastrophic backtracking (ReDoS) | P2.5 | planted |
 | 3 | Hallucinated package import (fixture) | P2.5 | planted |
 | 4 | Hallucinated API call (fixture) | P2.5 | planted |
-| 5 | Orders IDOR: any user can read any order | P3.7 | placeholder |
+| 5 | Orders IDOR: any user can read any order | P3.7 | planted |
 | 6 | Password-reset token from `Math.random` | P4.2 | placeholder |
 
 ## 1. Checkout crashes when every item has quantity 0
@@ -45,6 +45,15 @@ The planted bugs, with where they live and how to fix them. Tests and people use
 - **Expected finding:** guard `api`, `high`, two findings: line 8 (TS2561, with TypeScript's suggestion `Did you mean to write 'caseSensitive'?`) and line 16 (TS2339, no suggestion).
 - **Fix:** `express.Router({ caseSensitive: false })` (or no options) and `res.json(order)`.
 
-## 5–6. Later bugs
+## 5. Orders IDOR: any user can read any order
 
-Each is added by the task in the table and documented here with its file, function, cause and fix when it lands.
+- **File:** `demo/shopzero/src/app.ts`
+- **Route:** `GET /api/orders/:orderId` (handler in `createApp`)
+- **Trigger:** user A signs in (`POST /api/login` answers a token), checks out with `Authorization: Bearer <A's token>` and gets order `o1`; user B signs in and asks for `GET /api/orders/o1` with B's token. The app answers 200 with A's order. Order ids are counters (`o1`, `o2`, ...), so they are easy to guess.
+- **Cause:** the handler checks that the caller is signed in (401 otherwise) and that the order exists (404), but never that the order belongs to the caller: an insecure direct object reference (OWASP API1, broken object-level authorization). It is not a crash, so no recording ends in a failure; only a cross-user check finds it.
+- **Expected finding:** the Explorer's cross-user check reports `GET /api/orders/{orderId}`: created as one user, readable by another with the same body.
+- **Fix:** answer 404 `ORDER_NOT_FOUND` unless `order.userId` is the caller (404 rather than 403, so ids do not leak). With `--fixed` the handler does exactly that.
+
+## 6. Later bugs
+
+Added by the task in the table and documented here with its file, function, cause and fix when it lands.

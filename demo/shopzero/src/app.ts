@@ -4,7 +4,12 @@ import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import express, { type ErrorRequestHandler, type Express, type RequestHandler } from 'express';
+import express, {
+  type ErrorRequestHandler,
+  type Express,
+  type Request,
+  type RequestHandler,
+} from 'express';
 import { login } from './auth';
 import { listProducts } from './catalog';
 import { checkout } from './checkout';
@@ -79,11 +84,22 @@ export function createApp(opts: AppOptions): Express {
   });
   app.post('/api/checkout', (req, res) => {
     const cartId = stringField(bodyOf(req.body).cartId);
-    res.json(checkout(store, cartId, { fixed }));
+    const receipt = checkout(store, cartId, { fixed });
+    const userId = signedInUser(store, req);
+    if (userId !== undefined) store.setOwner(receipt.orderId, userId);
+    res.json(receipt);
+  });
+  app.get('/api/orders/:orderId', (req, res) => {
+    const userId = signedInUser(store, req);
+    if (userId === undefined) throw new HttpError(401, 'SIGN_IN_REQUIRED');
+    const order = store.order(req.params.orderId);
+    if (fixed && order.userId !== userId) throw new HttpError(404, 'ORDER_NOT_FOUND');
+    res.json(order);
   });
   app.post('/api/login', (req, res) => {
     const body = bodyOf(req.body);
-    res.json(login(body.email, body.password, { fixed }));
+    const { userId } = login(body.email, body.password, { fixed });
+    res.json({ userId, token: store.createSession(userId) });
   });
 
   if (opts.testMode && opts.recorder) {
@@ -130,6 +146,12 @@ const handleErrors: ErrorRequestHandler = (err, _req, res, next) => {
   }
   res.status(500).json({ error: 'INTERNAL' });
 };
+
+/** The user behind an `Authorization: Bearer <token>` header, if the token is valid. */
+function signedInUser(store: Store, req: Request): string | undefined {
+  const match = /^Bearer (\S+)$/.exec(req.get('authorization') ?? '');
+  return match?.[1] === undefined ? undefined : store.userFor(match[1]);
+}
 
 function bodyOf(body: unknown): Record<string, unknown> {
   return typeof body === 'object' && body !== null && !Array.isArray(body)

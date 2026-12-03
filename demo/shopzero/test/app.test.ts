@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { type AppOptions, type RunningApp, startShopZero } from '../src/app';
-import { DEMO_EMAIL, DEMO_PASSWORD } from '../src/auth';
+import { BUYER_EMAIL, BUYER_PASSWORD, DEMO_EMAIL, DEMO_PASSWORD } from '../src/auth';
 
 type Json = Record<string, unknown>;
 
@@ -107,7 +107,7 @@ describe('shopzero', () => {
       jsonInit('POST', { email: DEMO_EMAIL, password: DEMO_PASSWORD }),
     );
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ userId: 'u1' });
+    expect(await res.json()).toEqual({ userId: 'u1', token: 't1' });
   });
 
   it('rejects a wrong password and a malformed email', async () => {
@@ -142,5 +142,25 @@ describe('shopzero', () => {
       );
       expect(ok.status).toBe(200);
     }
+  });
+
+  it('a signed-in user reads their own order; nobody reads one without signing in', async () => {
+    const token = (
+      await post(app.url, '/api/login', { email: BUYER_EMAIL, password: BUYER_PASSWORD })
+    ).token as string;
+    const auth = { authorization: `Bearer ${token}` };
+    const { cartId } = await post(app.url, '/api/cart');
+    await post(app.url, `/api/cart/${cartId}/items`, { productId: 'p2', qty: 1 });
+    const res = await fetch(`${app.url}/api/checkout`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...auth },
+      body: JSON.stringify({ cartId }),
+    });
+    const { orderId } = (await res.json()) as { orderId: string };
+    const mine = await fetch(`${app.url}/api/orders/${orderId}`, { headers: auth });
+    expect(mine.status).toBe(200);
+    expect(await mine.json()).toMatchObject({ orderId, total: 299, userId: 'u2' });
+    expect((await fetch(`${app.url}/api/orders/${orderId}`)).status).toBe(401);
+    expect((await fetch(`${app.url}/api/orders/o99`, { headers: auth })).status).toBe(404);
   });
 });

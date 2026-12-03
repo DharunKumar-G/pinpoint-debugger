@@ -3,14 +3,22 @@ import { HttpError } from './errors';
 
 export type CartItem = { productId: string; qty: number };
 export type Cart = { cartId: string; items: CartItem[] };
-export type Order = { orderId: string; cartId: string; total: number; shipping: number };
+export type Order = {
+  orderId: string;
+  cartId: string;
+  total: number;
+  shipping: number;
+  userId?: string;
+};
 
-/** In-memory carts and orders. Ids come from counters (c1, c2, … and o1, o2, …). */
+/** In-memory carts, orders and sessions. Ids come from counters (c1…, o1…, t1…). */
 export class Store {
   private readonly carts = new Map<string, Cart>();
   private readonly orders = new Map<string, Order>();
+  private readonly sessions = new Map<string, string>();
   private cartCount = 0;
   private orderCount = 0;
+  private sessionCount = 0;
 
   createCart(): Cart {
     this.cartCount += 1;
@@ -49,10 +57,35 @@ export class Store {
     return order;
   }
 
+  order(orderId: string): Order {
+    const order = this.orders.get(orderId);
+    if (!order) throw new HttpError(404, 'ORDER_NOT_FOUND');
+    return order;
+  }
+
+  /** Records who placed an order. */
+  setOwner(orderId: string, userId: string): void {
+    this.order(orderId).userId = userId;
+  }
+
+  /** A session token for a signed-in user. */
+  createSession(userId: string): string {
+    this.sessionCount += 1;
+    const token = `t${this.sessionCount}`;
+    this.sessions.set(token, userId);
+    return token;
+  }
+
+  userFor(token: string): string | undefined {
+    return this.sessions.get(token);
+  }
+
   reset(): void {
     this.carts.clear();
     this.orders.clear();
+    this.sessions.clear();
     this.cartCount = 0;
     this.orderCount = 0;
+    this.sessionCount = 0;
   }
 }

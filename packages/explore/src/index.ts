@@ -1,3 +1,4 @@
+export { type AccessViolation, crossUserCheck, type UserSpec } from './cross-user';
 export { type ImportResult, importFailures } from './import-failures';
 export {
   inferSpec,
