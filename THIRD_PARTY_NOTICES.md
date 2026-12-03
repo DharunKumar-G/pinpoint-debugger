@@ -7,6 +7,8 @@ Every source Pinpoint uses, vendors or ports, with its license. Decisions behind
 | [The Debugging Book](https://github.com/uds-se/debuggingbook), `DeltaDebugger.ddmin` and `DeltaDebugger.dd`, debuggingbook 1.3.2 | MIT | `packages/shrink` (`src/ddmin.ts`, `src/isolate.ts`) | port |
 | [Playwright](https://playwright.dev) 1.65.2 (`playwright`, `@playwright/test`) | Apache-2.0 | `packages/replay` (UI runner), `packages/report` (exported tests), `packages/cli` | use (npm, unmodified) |
 | [source-map](https://github.com/mozilla/source-map) 0.8.0 | BSD-3-Clause | `packages/recorder` (`src/coverage.ts`, reads inline source maps) | use (npm, unmodified) |
+| [recheck](https://github.com/makenowjust-labs/recheck) 4.6.2 (with its platform packages `recheck-<os>-<arch>` and `recheck-jar`) | MIT | `packages/guards` (`src/regex/analyze.ts`) | use (npm, unmodified) |
+| [TypeScript](https://github.com/microsoft/TypeScript) 6.0.3 as `typescript-api` | Apache-2.0 | `packages/localize` (`src/functions.ts`), `packages/guards` (`src/ts-api.ts`) | use (npm, unmodified) |
 
 ## Notices
 

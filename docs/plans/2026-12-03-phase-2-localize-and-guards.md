@@ -486,7 +486,7 @@ First step: `/reuse-first redos-detect` (decision `use`: `recheck@4.6.2`). The s
   - `suggestRewrites(source: string): string[]` (rule-based: `(X+)+` → `X+`; a group `(X+Y?)+` → `X+(YX+)*`); `verifyRewrite(original: string, candidate: string, flags: string, samples: readonly string[]): Promise<{ linear: boolean; sameMatches: boolean; mismatches: string[] }>` (`linear`: recheck says safe; `sameMatches`: both match exactly the same samples).
   - `checkRedos(files: readonly string[], root: string, opts?: { sizes?: readonly number[]; timeoutMs?: number }): Promise<Finding[]>`: one `high` finding per vulnerable regex whose curve is super-linear; `proof` holds `{ complexity, attack, curve, rewrites }` (only verified rewrites).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 it('finds the login regex in ShopZero', async () => {
@@ -520,24 +520,30 @@ it('checkRedos flags the login regex with a super-linear curve', async () => {
 });
 ```
 
-- [ ] **Step 2: Run and watch them fail**
+- [x] **Step 2: Run and watch them fail**
 
 Run: `pnpm install` then `pnpm test packages/guards`
 Expected: FAIL, the guards package does not exist.
 
-- [ ] **Step 3: Implement extraction, analysis, the timing worker, rewrites and `checkRedos`**
+- [x] **Step 3: Implement extraction, analysis, the timing worker, rewrites and `checkRedos`**
 
-- [ ] **Step 4: Run the tests and the check**
+- [x] **Step 4: Run the tests and the check**
 
 Run: `pnpm test packages/guards` then `pnpm check`
 Expected: PASS.
 
-- [ ] **Step 5: Commit (registry in the same commit)**
+- [x] **Step 5: Commit (registry in the same commit)**
 
 ```bash
 git add packages research/registry.yaml THIRD_PARTY_NOTICES.md pnpm-lock.yaml
 git commit -m "feat(guards): ReDoS guard with recheck, worker timing and verified rewrites [P2.6]"
 ```
+
+> DONE 2026-12-03. Changes to this task as written:
+> - `classifyCurve` uses the log-log slope between the last two points of at least 5 ms: super-linear when time grows faster than n^1.5. Read literally, "time grows at least 3 times faster than n" (ratio of ratios) would call a quadratic curve linear (doubling n gives 4x time, a ratio of 2), so polynomial ReDoS would never be confirmed. Both of the plan's examples classify as written.
+> - The second rewrite rule is `(X+Y?)+` -> `X+(YX+)*Y?`: the plan's `X+(YX+)*` rejects strings ending in Y that the original accepts, so verification would always reject it. Rules apply to atoms only (a character class, an escape or one literal character); patterns with backreferences get no rewrites.
+> - The timing worker's code is a string in `timing-worker.ts`, run with `new Worker(code, { eval: true })`, so it needs no loader under tsx, Vitest or a later bundle.
+> - Default timing sizes: 12, 16, 20, 24, 28 for exponential, 1000 to 64000 for polynomial; 2 s per size. Rewrites are verified against generic strings plus short attack-shaped ones. recheck runs with its default backend (`auto`: native binary, else Java, else pure JavaScript) and `randomSeed: 0`.
 
 ---
 

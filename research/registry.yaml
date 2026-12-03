@@ -455,8 +455,23 @@ entries:
     decision: use
     decision_reason: recheck as a dependency; confirm each finding by timing it in a worker thread.
     fallback: eslint-plugin-regexp heuristics plus timing only.
-    status: candidate
-    spike_log: []
+    status: adopted
+    spike_log:
+      - date: 2026-12-03
+        tried: recheck@4.6.2 (npm, --ignore-scripts; no package in it has install scripts) with each RECHECK_BACKEND on Windows 11, Node 26, no JVM installed
+        command: node third_party/_spikes/redos/spike.mjs (RECHECK_BACKEND=auto|native|pure|worker|java)
+        result: >-
+          auto, native (recheck-windows-x64's recheck.exe), pure and worker give the same answers; java fails (no
+          JVM). auto tries native, then Java, then falls back to pure, so no JVM is ever needed; the guard keeps
+          the default. ^(a+)+$ is exponential (attack 'a' pumped), ^a+$ is safe in 2-6 ms. The ShopZero login regex
+          is exponential with prefix '.', pump 'A', suffix 'AA' in 3-33 ms depending on the backend; the fixed one
+          is safe. Optional platform packages are about 12-32 MB each (the jar 23 MB).
+      - date: 2026-12-03
+        tried: checkRedos on demo/shopzero/src (recheck + worker timing + verified rewrites)
+        command: pnpm test packages/guards
+        result: >-
+          One finding on auth.ts: curve 0.4, 6.5, 95, 1538 ms at n = 12, 16, 20, 24, then a timeout at 28;
+          the rewrite (X+)+ -> X+ gives the fixed regex and is verified linear with the same matches. About 4 s.
 
   - id: package-hallucination
     technique: Detect hallucinated or suspicious packages in AI-written code
