@@ -9,6 +9,8 @@ Every source Pinpoint uses, vendors or ports, with its license. Decisions behind
 | [source-map](https://github.com/mozilla/source-map) 0.8.0 | BSD-3-Clause | `packages/recorder` (`src/coverage.ts`, reads inline source maps) | use (npm, unmodified) |
 | [recheck](https://github.com/makenowjust-labs/recheck) 4.6.2 (with its platform packages `recheck-<os>-<arch>` and `recheck-jar`) | MIT | `packages/guards` (`src/regex/analyze.ts`) | use (npm, unmodified) |
 | [TypeScript](https://github.com/microsoft/TypeScript) 6.0.3 as `typescript-api` | Apache-2.0 | `packages/localize` (`src/functions.ts`), `packages/guards` (`src/ts-api.ts`) | use (npm, unmodified) |
+| [Anthropic TypeScript SDK](https://github.com/anthropics/anthropic-sdk-typescript) 1.14.0 (`@anthropic-ai/sdk`) | Apache-2.0 | `packages/llm` (`src/providers/anthropic.ts`) | use (npm, unmodified) |
+| [OpenAI Node SDK](https://github.com/openai/openai-node) 7.65.0 (`openai`) | Apache-2.0 | `packages/llm` (`src/providers/openai.ts`) | use (npm, unmodified) |
 | [slopcheck](https://pypi.org/project/slopcheck/) 0.6.1, `slopcheck/detect.py` | MIT | `packages/guards` (`src/packages/heuristics.ts`) | port |
 | [npm-high-impact](https://github.com/wooorm/npm-high-impact) 1.13.0, `lib/top-download.js` (the first 1000 names) | MIT | `packages/guards` (`data/popular-npm.json`) | data |
 

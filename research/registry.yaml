@@ -39,6 +39,9 @@ tooling:
   - { package: "@types/vscode", version: 1.146.0, license: MIT, use: "VS Code API types; packages/vscode engines.vscode ^1.146.0" }
   - { package: "@vscode/test-electron", version: 3.1.0, license: MIT, use: "runs the extension suite in VS Code 1.146.0 (downloaded into .vscode-test/)" }
   - { package: esbuild, version: 0.28.2, license: MIT, use: "bundles the VS Code extension and its suite for tests (the version tsx uses)" }
+  - { package: "@anthropic-ai/sdk", version: 1.14.0, license: Apache-2.0, use: "packages/llm Anthropic provider (beta.messages.create with output_config.effort and fallbacks: default); released 2026-11-24" }
+  - { package: openai, version: 7.65.0, license: Apache-2.0, use: "packages/llm OpenAI and Azure providers (chat.completions.create; AzureOpenAI); released 2026-11-26" }
+  - { package: "claude (Claude Code CLI)", version: "2.1.335 (developer machine, not a dependency)", license: "Anthropic commercial terms", use: "packages/llm claude-code provider records cassettes with the developer's login: claude -p --output-format json --model <m> --tools \"\" --no-session-persistence --strict-mcp-config --system-prompt-file <f>, prompt on stdin, JSON field result; checked 2026-12-04. CI never runs it." }
 
 entries:
   - id: ddmin

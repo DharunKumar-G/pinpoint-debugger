@@ -1,0 +1,14 @@
+{
+  "name": "@pinpoint/llm",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "@pinpoint/core": "workspace:*",
+    "openai": "7.65.0",
+    "zod": "4.6.7"
+  }
+}

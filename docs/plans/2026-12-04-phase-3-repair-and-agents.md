@@ -99,10 +99,12 @@ vitest.e2e.config.ts (+repair), .github/workflows/ci.yml (+repair, Python and Sc
 4. Cassette tests: replay hit, a miss throws, record writes sorted entries, a key does not depend on object key order, and a second write is byte-identical.
 5. Implement, run `pnpm check`, commit `feat(llm): …`. Extend the boundaries test with `openai` already listed.
 
-- [ ] Step 1: failing tests written and run (FAIL)
-- [ ] Step 2: implemented; tests PASS
-- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [x] Step 1: failing tests written and run (FAIL)
+- [x] Step 2: implemented; tests PASS
+- [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
 - [ ] Step 4: committed `[P3.1]` and pushed; CI green
+
+> DONE 2026-12-04: `packages/llm` with `@anthropic-ai/sdk@1.14.0` and `openai@7.65.0` (registry tooling rows, NOTICES rows). `claude -p` flags checked against Claude Code 2.1.335: `-p --output-format json --model <m> --tools "" --no-session-persistence --strict-mcp-config --system-prompt-file <f>`, prompt on stdin, answer in the JSON field `result`; the provider drops `CLAUDECODE`, `CLAUDE_CODE_ENTRYPOINT` and `CLAUDE_CODE_CHILD_SESSION` so it runs nested in a Claude Code session, and runs in an empty temp folder. A live smoke call answered. Tests: `packages/llm/test/{providers,spec,cassette}.test.ts` (14). The cassette normalises CRLF to LF before keying. `providerFromSpec(spec)` takes no deps (each provider takes its own client/fetch/run for tests). The boundaries test already lists `openai` and `@anthropic-ai/sdk`.
 
 ### Task 2: Schemas and context pack [H]
 
