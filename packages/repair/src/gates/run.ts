@@ -1,8 +1,11 @@
 // The eight gates. A patch is applied in a throwaway worktree, the app is started from it, and
 // each gate is a deterministic check; no model is involved anywhere here.
 import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import {
   type CaseHandle,
+  type Clock,
   type FailureSignature,
   type GateReport,
   type GateResult,
@@ -10,10 +13,14 @@ import {
   type ProjectConfig,
   TraceSchema,
 } from '@pinpoint/core';
+import type { RegistryClient } from '@pinpoint/guards';
 import { launchApp } from '../workspace/launch';
 import { type PatchInput, type Workspace, withWorkspace } from '../workspace/worktree';
 import { firstLines, stableDetail } from './detail';
+import { changedFiles, diffRulesGate, isCodeFile } from './diff-rules';
 import { type ExecResult, execNode } from './exec';
+import { guardGate } from './guards';
+import { neighboursGate } from './neighbours';
 import {
   baselineResponses,
   httpSteps,
@@ -24,12 +31,17 @@ import {
   type Responses,
   unchangedGate,
 } from './replays';
+import { testsGate } from './tests-gate';
 
 export const GATE_NAMES = {
   1: 'applies and type-checks',
   2: 'minimal recipe passes',
   3: 'original recording passes',
   4: 'passing runs unchanged',
+  5: 'existing tests pass',
+  6: 'no new guard findings',
+  7: 'no swallowed errors or large deletions',
+  8: 'neighbouring inputs do not crash',
 } as const;
 
 export type GateContext = {
@@ -39,6 +51,9 @@ export type GateContext = {
   config: ProjectConfig;
   /** Per-request replay timeout (default 5 s). */
   timeoutMs?: number;
+  /** Gate 6 checks imports too when both are given (inject fakes in tests). */
+  registry?: RegistryClient;
+  clock?: Clock;
   /** Filled on first use and reused for every patch of the same case. */
   baseline?: { runs?: Promise<Map<string, Responses | undefined>> };
 };
@@ -101,10 +116,11 @@ export async function runGates(
       diff = await ws.diff();
       const stable = (text: string) => stableDetail(text, [ws.dir, ctx.root]);
       const gate1 = await typecheckGate(ctx.config, ws.dir, deps, stable);
-      if (!gate1.pass) return [gate1, ...notRun(2, 4)];
+      if (!gate1.pass) return [gate1, ...notRun(2, 8)];
+      const minimal = await minimalSteps(ctx.handle);
       const app = await deps.launch(ctx.config.app, ws.dir);
+      let running: GateResult[];
       try {
-        const minimal = await minimalSteps(ctx.handle);
         const after = [
           await passesGate(2, GATE_NAMES[2], minimal, app.target, expected, timeoutMs),
           await passesGate(
@@ -117,10 +133,34 @@ export async function runGates(
           ),
           await unchangedGate(runs, await baseline(), app.target, expected, timeoutMs),
         ];
-        return [gate1, ...after.map((r) => withStableDetail(r, stable))];
+        running = [...after, await neighboursGate(minimal, app.target, timeoutMs)];
       } finally {
         await app.stop();
       }
+      const files = changedFiles(diff);
+      const sources = new Map<string, readonly [string, string]>();
+      for (const file of files.filter(isCodeFile)) {
+        sources.set(file, [await textOf(join(ctx.root, file)), await textOf(join(ws.dir, file))]);
+      }
+      const [gate2, gate3, gate4, gate8] = running as [
+        GateResult,
+        GateResult,
+        GateResult,
+        GateResult,
+      ];
+      const rest = [
+        gate2,
+        gate3,
+        gate4,
+        await testsGate(ctx.config.tests, ws.dir, deps.exec, stable),
+        await guardGate(files, ctx.root, ws.dir, {
+          ...(ctx.registry === undefined ? {} : { registry: ctx.registry }),
+          ...(ctx.clock === undefined ? {} : { clock: ctx.clock }),
+        }),
+        await diffRulesGate(diff, sources),
+        gate8,
+      ];
+      return [gate1, ...rest.map((r) => withStableDetail(r, stable))];
     });
   } catch (error) {
     if (!isPatchError(error)) throw error;
@@ -132,7 +172,7 @@ export async function runGates(
         pass: false,
         detail: stableDetail(`${error.code}: ${error.message}`, [ctx.root]),
       },
-      ...notRun(2, 4),
+      ...notRun(2, 8),
     ];
   }
   const patchId = patchIdOf(diff || JSON.stringify(patch));
@@ -166,6 +206,11 @@ async function typecheckGate(
     pass: false,
     detail: errors.length > 0 ? firstLines(errors, 10) : stable(result.output).trim().slice(-1_000),
   };
+}
+
+/** A file's text, or "" when it does not exist (new or deleted in the patch). */
+async function textOf(file: string): Promise<string> {
+  return readFile(file, 'utf8').catch(() => '');
 }
 
 function notRun(from: number, to: number): GateResult[] {

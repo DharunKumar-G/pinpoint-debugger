@@ -89,7 +89,8 @@ afterAll(async () => {
   await rm(dir, { recursive: true, force: true, maxRetries: 3 });
 });
 
-describe('gates 1-4', () => {
+// Each runGates call replays the case's runs several times against ShopZero.
+describe('gates 1-4', { timeout: 60_000 }, () => {
   it('runGates: the planted fix passes gates 1 to 4', async () => {
     const { report, diff } = await runGates(
       { edits: [] },

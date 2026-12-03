@@ -40,7 +40,8 @@ function alive(pid: number): boolean {
   }
 }
 
-describe('workspace', () => {
+// Each test creates and removes git worktrees and may start a process: slow under a parallel suite.
+describe('workspace', { timeout: 60_000 }, () => {
   let repo: string;
   let scratch: string;
 

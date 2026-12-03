@@ -182,7 +182,7 @@ If gate 1 fails, gates 2–8 are reported as not run.
 - [x] Step 1: failing tests written and run (FAIL)
 - [x] Step 2: implemented; tests PASS
 - [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
-- [ ] Step 4: committed `[P3.4]` and pushed; CI green
+- [x] Step 4: committed `[P3.4]` and pushed; CI green
 
 > DONE 2026-12-04: replay `RunOptions.headers` (sent alongside `x-pinpoint-replay`) and `keepResponses` (`RunOutcome.responses`: step id → status and JSON body); test in `packages/replay/test/http-runner.test.ts`. `packages/repair/src/gates/{run,replays,detail,exec,persist,index}.ts`, exported from `@pinpoint/repair/gates`. `runGates(patch: PatchInput, ctx: GateContext, deps?: GateDeps) → { diff, report }`; `GateDeps` (`workspace`, `launch`, `exec`) are injectable, the real ones are `withWorkspace`, `launchApp` and `execNode` (`node <args>` with `NO_COLOR`). Gate 1 fails with the `E_EDIT_*`/`E_PATCH_APPLY` reason when the patch does not apply; the rest are then "not run: gate 1 failed". Gate 4's baseline is computed lazily (only after gate 1 passes), once per `GateContext`, from an unpatched worktree; runs that do not pass on the baseline are skipped. `stableDetail` strips the worktree and root folders, `127.0.0.1:<port>` → `<host>`, timings → `<n> ms`. `patchIdOf(diff)`; a patch that did not apply gets an id from its edits. `writePatch(handle, patch, report)`. Smoke: `tsc` in a worktree of this repo with linked `node_modules` exits 0 in 1.6 s. Note: the worktree base is HEAD plus uncommitted *tracked* changes; untracked files are not copied. Tests: `packages/repair/test/gates.test.ts` (6).
 
@@ -200,10 +200,12 @@ If gate 1 fails, gates 2–8 are reported as not run.
 - neighbour generation skips secrets and is deterministic;
 - gate 6 flags a new ReDoS regex introduced by a patch.
 
-- [ ] Step 1: failing tests written and run (FAIL)
-- [ ] Step 2: implemented; tests PASS
-- [ ] Step 3: `pnpm check` green; registry/NOTICES updated if reused
+- [x] Step 1: failing tests written and run (FAIL)
+- [x] Step 2: implemented; tests PASS
+- [x] Step 3: `pnpm check` green; registry/NOTICES updated if reused
 - [ ] Step 4: committed `[P3.5]` and pushed; CI green
+
+> DONE 2026-12-04: first commit 97acd51 moved the two mode-specific assertions (the default mode's 500 and `--fixed`'s 400 on the quantity-0 path) unchanged into `demo/shopzero/test/modes.test.ts`; `pinpoint.config.json` `tests` runs `demo/shopzero/test/app.test.ts` only. (That commit was made while two API-guard tests were timing out under the larger parallel suite; c78c4a7 gives that suite a 60 s timeout, assertions unchanged. The repair workspace and gates suites get 60 s too, for the same reason.) New: `src/gates/{tests-gate,guards,diff-rules,neighbours}.ts`, wired into `runGates` in gate order 1-8 (gate 8 runs while the patched app is up; 5-7 after it stops). Gate 5: failing Vitest lines (`FAIL`/`×`) as the detail. Gate 6: `checkRedos` and `checkApis` (tsconfig: `tsconfig.base.json`, else `tsconfig.json`, else no API check) plus `checkPackages` when `GateContext.registry` and `clock` are given; findings compared by guard, file and message with timings removed (`stableMessage`: ReDoS messages embed the timing curve). Gate 7: `swallowingCatches` (typescript-api; a catch with no `throw`, `next()`, `reject()` or `status(>=400)`) before vs after per changed code file, and removed > max(20, 2 × added). Gate 8: `neighbourVariants` (numeric body leaves, secrets skipped, at most 40), any failure or timeout fails. Smoke on the real repo: the honest quantity-0 fix in a worktree passes gate 5 (11 tests, about 6 s) and gate 7. Tests: `packages/repair/test/gates-5-8.test.ts` (7).
 
 ### Task 6: Repair ladder, Verified RSA and `pinpoint fix`
 
