@@ -900,7 +900,7 @@ git commit -m "feat(replay): UI mode with browser recorder and Playwright export
 - Consumes: everything above.
 - Produces: `scriptedHttpSession(baseUrl: string, sessionId: string, rng: Rng, length: number): Promise<number>` (sends at least `length` random but valid requests: product listings, new carts, adds of quantity 1–3 to existing carts, quantity changes to 1–3 for items that exist; then, in one cart, adds `p1`, sets every item of that cart to 0 and checks it out; returns the number of requests); `scriptedUiSession(page: Page, rng: Rng, length: number): Promise<number>` (the same idea through the page: one `goto`, product clicks and quantity changes, then every item to 0 and a checkout click); `runNode(args: string[], opts: { cwd: string; env: Record<string, string> }): Promise<number>` (spawns `process.execPath`, returns the exit code).
 
-- [ ] **Step 1: Write the failing e2e tests**
+- [x] **Step 1: Write the failing e2e tests**
 
 ```ts
 it('M1 (HTTP): a 60-request session shrinks to a short, working regression test', async () => {
@@ -934,19 +934,19 @@ it('M1 (UI): a 60-action session shrinks to a short Playwright test', async () =
 
 Each test uses a fresh store and a fresh ShopZero (test mode, with the recorder); `buggy` and `fixed` are two more ShopZero instances without the recorder, the second started with `fixed: true`.
 
-- [ ] **Step 2: Run and watch it fail**
+- [x] **Step 2: Run and watch it fail**
 
 Run: `pnpm e2e --project spine`
 Expected: FAIL until the helpers exist.
 
-- [ ] **Step 3: Implement the helpers and any glue the test exposes** (no changes to the earlier tasks' contracts; if one is needed, note it under the task and update its tests first)
+- [x] **Step 3: Implement the helpers and any glue the test exposes** (no changes to the earlier tasks' contracts; if one is needed, note it under the task and update its tests first)
 
-- [ ] **Step 4: Run the gate**
+- [x] **Step 4: Run the gate**
 
 Run: `pnpm check` and `pnpm e2e --project spine`, locally and in CI on both OSes
 Expected: PASS. Both log lines show at least 60 requests or actions shrinking to 5 steps or fewer.
 
-- [ ] **Step 5: Commit, then plan Phase 2**
+- [x] **Step 5: Commit, then plan Phase 2**
 
 ```bash
 git add -A

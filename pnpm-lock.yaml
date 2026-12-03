@@ -188,6 +188,24 @@ importers:
       '@biomejs/biome':
         specifier: 2.6.10
         version: 2.6.10
+      '@pinpoint/core':
+        specifier: workspace:*
+        version: link:packages/core
+      '@pinpoint/demo-shopzero':
+        specifier: workspace:*
+        version: link:demo/shopzero
+      '@pinpoint/recorder':
+        specifier: workspace:*
+        version: link:packages/recorder
+      '@pinpoint/replay':
+        specifier: workspace:*
+        version: link:packages/replay
+      '@pinpoint/report':
+        specifier: workspace:*
+        version: link:packages/report
+      '@pinpoint/shrink':
+        specifier: workspace:*
+        version: link:packages/shrink
       '@playwright/test':
         specifier: 1.65.2
         version: 1.65.2
