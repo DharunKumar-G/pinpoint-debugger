@@ -1,0 +1,165 @@
+{
+  "debuggingbook": "1.3.2",
+  "source": "debuggingbook.DeltaDebugger.ddmin",
+  "values": {
+    "FAIL": "FAIL",
+    "PASS": "PASS",
+    "UNRESOLVED": "UNRESOLVED"
+  },
+  "vectors": [
+    {
+      "all": [
+        5
+      ],
+      "n": 8,
+      "name": "single-cause",
+      "requires": [],
+      "result": [
+        5
+      ],
+      "tests": 6
+    },
+    {
+      "all": [
+        1,
+        8
+      ],
+      "n": 8,
+      "name": "two-causes-split",
+      "requires": [],
+      "result": [
+        1,
+        8
+      ],
+      "tests": 15
+    },
+    {
+      "all": [
+        2,
+        9,
+        15
+      ],
+      "n": 16,
+      "name": "three-causes",
+      "requires": [],
+      "result": [
+        2,
+        9,
+        15
+      ],
+      "tests": 30
+    },
+    {
+      "all": [
+        4,
+        5
+      ],
+      "n": 10,
+      "name": "adjacent-pair",
+      "requires": [],
+      "result": [
+        4,
+        5
+      ],
+      "tests": 7
+    },
+    {
+      "all": [
+        7,
+        11
+      ],
+      "n": 12,
+      "name": "with-dependency",
+      "requires": [
+        3
+      ],
+      "result": [
+        3,
+        7,
+        11
+      ],
+      "tests": 24
+    },
+    {
+      "all": [
+        3,
+        7
+      ],
+      "n": 12,
+      "name": "dependency-is-cause",
+      "requires": [
+        3
+      ],
+      "result": [
+        3,
+        7
+      ],
+      "tests": 16
+    },
+    {
+      "all": [
+        2,
+        3,
+        17,
+        24
+      ],
+      "n": 24,
+      "name": "spine-like",
+      "requires": [
+        1
+      ],
+      "result": [
+        1,
+        2,
+        3,
+        17,
+        24
+      ],
+      "tests": 45
+    },
+    {
+      "all": [
+        137,
+        842
+      ],
+      "n": 1000,
+      "name": "large-two-causes",
+      "requires": [],
+      "result": [
+        137,
+        842
+      ],
+      "tests": 56
+    },
+    {
+      "all": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "n": 4,
+      "name": "whole-input",
+      "requires": [],
+      "result": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "tests": 7
+    },
+    {
+      "all": [
+        2
+      ],
+      "n": 2,
+      "name": "two-items",
+      "requires": [],
+      "result": [
+        2
+      ],
+      "tests": 2
+    }
+  ]
+}

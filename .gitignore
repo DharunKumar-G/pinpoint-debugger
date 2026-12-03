@@ -1,0 +1,16 @@
+node_modules/
+.pinpoint/
+third_party/_spikes/
+CLAUDE.local.md
+.claude/settings.local.json
+coverage/
+dist/
+test-results/
+playwright-report/
+*.log
+.env
+.env.*
+.venv/
+__pycache__/
+.DS_Store
+Thumbs.db

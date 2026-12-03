@@ -1,0 +1,570 @@
+# Reuse registry: one entry per technique or tool Pinpoint needs.
+# Read by the `reuse-first` skill. An entry whose status is adopted | ported | reimplemented | rejected
+# is final until a human reopens it.
+#
+# Fields
+#   id               stable key used in plans: /reuse-first <id>
+#   technique        what we need, in one line
+#   paper            citation, if it comes from a paper; paper_url links it
+#   used_by          packages and plan tasks that depend on the entry
+#   candidates       best first. `license` is what the LICENSE file says; `license_checked: true` only if
+#                    someone actually read it (or a registry API reported it) on the date in spike_log
+#   decision         use | subprocess | vendor | port | reimplement | reference
+#   decision_reason  one or two lines
+#   parity           where parity vectors live (ports only)
+#   fallback         what to do if the decision fails in the spike
+#   status           candidate -> spiking -> adopted | ported | reimplemented | rejected
+#   spike_log        append-only list of {date, tried, command, result}
+#
+# Research snapshot: 2026-12-03. Versions were current on that date. Pin exactly what you install.
+
+license_policy:
+  copy_vendor_or_port: [MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, ISC, 0BSD]
+  dependency_only_unmodified: [MPL-2.0]
+  reference_only: [GPL-*, AGPL-*, LGPL-*, "CC-BY-NC-*", custom, "no license"]
+
+# Pre-approved tooling: add with an exact pin, no full reuse-first run needed.
+tooling:
+  - { package: typescript, version: 7.0.2, license: Apache-2.0, use: "type checker (native tsc); its JS API is under ./unstable/*" }
+  - { package: "typescript-api (npm:typescript@6.0.3)", version: 6.0.3, license: Apache-2.0, use: "stable compiler JS API for the API guard (Phase 2)" }
+  - { package: vitest, version: 5.1.2, license: MIT, use: "tests; engines node ^22.12.0 || ^24.0.0 || >=26.0.0" }
+  - { package: zod, version: 4.6.7, license: MIT, use: "schemas at every boundary" }
+  - { package: "@biomejs/biome", version: 2.6.10, license: "MIT OR Apache-2.0", use: "lint and format" }
+  - { package: tsx, version: 4.23.15, license: MIT, use: "run TypeScript sources" }
+  - { package: express, version: 5.3.0, license: MIT, use: "ShopZero and the recorder middleware" }
+  - { package: playwright, version: 1.65.2, license: Apache-2.0, use: "UI replay and session scripting (node >= 20)" }
+  - { package: "@playwright/test", version: "same as playwright", license: Apache-2.0, use: "exported UI regression tests" }
+  - { package: "@types/node", version: "matches your Node major", license: MIT, use: types }
+  - { package: "@types/express", version: "latest at install", license: MIT, use: types }
+
+entries:
+  - id: ddmin
+    technique: Minimizing delta debugging (ddmin) over a list of recorded steps
+    paper: "Zeller and Hildebrandt, Simplifying and Isolating Failure-Inducing Input, IEEE TSE 28(2), 2002"
+    paper_url: https://doi.org/10.1109/32.988498
+    used_by: [packages/shrink, "Phase 1 Task 6"]
+    candidates:
+      - name: The Debugging Book, DeltaDebugger.ddmin
+        url: https://github.com/uds-se/debuggingbook
+        kind: author
+        package: "pypi:debuggingbook==1.3.2"
+        language: "Python >=3.10"
+        license: MIT
+        license_checked: true
+        notes: >-
+          Standalone ddmin(test, inp, *test_args) -> Sequence with PASS/FAIL/UNRESOLVED string constants.
+          Complement-only variant that first asserts the full input is not PASS. Verified by import.
+      - name: picire
+        url: https://github.com/renatahodovan/picire
+        kind: third-party (research group)
+        package: "pypi:picire==26.11"
+        language: "Python >=3.10"
+        license: BSD-3-Clause
+        license_checked: true
+        notes: Parallel ddmin with published improvements; a good cross-check, too large to port.
+      - name: Zeller's reference DD.py
+        url: https://www.st.cs.uni-saarland.de/dd/DD.py
+        kind: author
+        language: Python 2
+        license: VERIFY
+        license_checked: false
+        notes: Historical reference implementation.
+      - name: jsdelta
+        url: https://github.com/wala/jsdelta
+        kind: third-party
+        package: "npm:jsdelta"
+        language: JavaScript
+        license: VERIFY
+        license_checked: false
+        notes: Shrinks JavaScript source files for JS-processing tools. Wrong abstraction for step lists.
+    decision: port
+    decision_reason: >-
+      The engine is TypeScript and the algorithm is about 40 lines. Port debuggingbook's ddmin faithfully,
+      including its `start += subset_length` loop, and lock its behaviour with parity vectors.
+    parity: bench/parity/ddmin/ (generate.py and vectors.json, generated with debuggingbook 1.3.2)
+    fallback: Reimplement from the TSE 2002 pseudocode and keep the same vectors.
+    status: candidate
+    spike_log:
+      - date: 2026-12-03
+        tried: Installed debuggingbook 1.3.2 in a venv, imported DeltaDebugger.ddmin, ran 10 parity cases.
+        command: python bench/parity/ddmin/generate.py bench/parity/ddmin/vectors.json
+        result: OK. For example, 1000 items with cause {137, 842} reduce to [137, 842] in 56 tests.
+
+  - id: dd-isolate
+    technique: Isolate the smallest difference between a passing and a failing run (dd)
+    paper: "Zeller and Hildebrandt, TSE 2002 (the dd algorithm)"
+    paper_url: https://doi.org/10.1109/32.988498
+    used_by: [packages/shrink, "Phase 2 (nearest passing run for localization)"]
+    candidates:
+      - name: The Debugging Book, DeltaDebugger chapter
+        url: https://www.debuggingbook.org/html/DeltaDebugger.html
+        kind: author
+        package: "pypi:debuggingbook==1.3.2"
+        language: "Python >=3.10"
+        license: MIT
+        license_checked: true
+        notes: The chapter also isolates failure-inducing differences. Confirm the exact function names in the spike.
+    decision: port
+    decision_reason: Same source and parity approach as ddmin.
+    parity: bench/parity/dd-isolate/
+    fallback: Reimplement dd from the paper.
+    status: candidate
+    spike_log: []
+
+  - id: hdd
+    technique: Hierarchical delta debugging (shrink grouped steps, e.g. one page visit at a time)
+    paper: "Misherghi and Su, HDD: Hierarchical Delta Debugging, ICSE 2006"
+    used_by: [packages/shrink, "Phase 4 (UI page grouping)"]
+    candidates:
+      - name: picireny
+        url: https://github.com/renatahodovan/picireny
+        kind: third-party (research group)
+        package: "pypi:picireny"
+        language: Python (ANTLR grammars)
+        license: VERIFY
+        license_checked: false
+        notes: Works on grammar-parsed text inputs; our trees are traces, not grammars.
+    decision: reference
+    decision_reason: Read for ideas. Implement page grouping ourselves on top of our ddmin port.
+    fallback: Plain ddmin without grouping.
+    status: candidate
+    spike_log: []
+
+  - id: change-dd
+    technique: Find the failure-inducing subset of code changes (AI-edit bisect)
+    paper: "Zeller, Yesterday, my program worked. Today, it does not. Why? ESEC/FSE 1999"
+    used_by: [packages/shrink, "Phase 4 Task: AI-edit bisect"]
+    candidates:
+      - name: The Debugging Book, ChangeDebugger chapter
+        url: https://www.debuggingbook.org/html/ChangeDebugger.html
+        kind: author
+        package: "pypi:debuggingbook==1.3.2"
+        language: "Python >=3.10"
+        license: MIT
+        license_checked: true
+        notes: Isolates failure-inducing changes. Confirm API names in the spike.
+      - name: git bisect
+        url: https://git-scm.com/docs/git-bisect
+        kind: tool
+        language: git (built in)
+        license: GPL-2.0 (we only invoke the CLI)
+        license_checked: false
+        notes: Use it first, over commits; ddmin over diff hunks only inside the last bad commit.
+    decision: port
+    decision_reason: Port the hunk-level logic; drive commit-level search with the git CLI.
+    parity: bench/parity/change-dd/
+    fallback: Reimplement on our ddmin with hunks as items.
+    status: candidate
+    spike_log: []
+
+  - id: sbfl-ochiai
+    technique: Spectrum-based fault localization scores (Ochiai, Tarantula) over per-run coverage
+    paper: "Jones and Harrold, ASE 2005 (Tarantula); Abreu, Zoeteweij and van Gemund, 2007 (Ochiai)"
+    used_by: [packages/localize, "Phase 2"]
+    candidates:
+      - name: The Debugging Book, StatisticalDebugger (TarantulaDebugger, OchiaiDebugger)
+        url: https://www.debuggingbook.org/html/StatisticalDebugger.html
+        kind: author
+        package: "pypi:debuggingbook==1.3.2"
+        language: "Python >=3.10"
+        license: MIT
+        license_checked: true
+        notes: Includes the classic middle() example with passing and failing test cases, ideal for vectors.
+      - name: GZoltar
+        url: https://github.com/GZoltar/gzoltar
+        kind: third-party (research group)
+        language: Java
+        license: VERIFY
+        license_checked: false
+        notes: Mature SBFL for Java plus a VS Code extension (thesis work); reference for UI ideas only.
+    decision: reimplement
+    decision_reason: The formulas are a few lines; the value is in our spectra. Lock them with vectors from debuggingbook.
+    parity: bench/parity/sbfl-ochiai/ (middle() example scores from debuggingbook)
+    fallback: Check values against the formulas in the papers by hand.
+    status: candidate
+    spike_log: []
+
+  - id: stat-predicates
+    technique: Value predicates for statistical debugging (e.g. qty == 0 is true only in failing runs)
+    paper: "Liblit et al., Scalable Statistical Bug Isolation, PLDI 2005"
+    used_by: [packages/localize, "Phase 4 (stretch)"]
+    candidates:
+      - name: The Debugging Book, StatisticalDebugger collectors
+        url: https://www.debuggingbook.org/html/StatisticalDebugger.html
+        kind: author
+        language: Python
+        license: MIT
+        license_checked: true
+        notes: Shows how to collect events beyond line coverage.
+    decision: reimplement
+    decision_reason: Needs JavaScript instrumentation; no reusable JS implementation found.
+    fallback: Stay with line and branch spectra.
+    status: candidate
+    spike_log: []
+
+  - id: nearest-neighbor
+    technique: Diff the coverage of the failing run against the most similar passing run
+    paper: "Renieris and Reiss, Fault Localization with Nearest Neighbor Queries, ASE 2003"
+    used_by: [packages/localize, "Phase 2"]
+    candidates: []
+    decision: reimplement
+    decision_reason: A set difference over two coverage maps; nothing to reuse.
+    status: candidate
+    spike_log: []
+
+  - id: v8-coverage
+    technique: Per-run line coverage for the Node server, mapped back to TypeScript sources
+    used_by: [packages/localize, "Phase 2"]
+    candidates:
+      - name: node:inspector Profiler (startPreciseCoverage / takePreciseCoverage)
+        url: https://nodejs.org/api/inspector.html
+        kind: built-in
+        license: MIT (Node.js)
+        license_checked: false
+        notes: In-process, so no server restart per run. Confirm the counters reset per take in the spike.
+      - name: v8-to-istanbul
+        url: https://www.npmjs.com/package/v8-to-istanbul
+        package: "npm:v8-to-istanbul@9.3.0"
+        license: ISC
+        license_checked: true
+        notes: Converts V8 coverage to line hits through source maps.
+      - name: c8
+        url: https://www.npmjs.com/package/c8
+        package: "npm:c8@12.0.0"
+        license: ISC
+        license_checked: true
+        notes: Fallback via NODE_V8_COVERAGE and one process per run.
+    decision: use
+    decision_reason: Built-in inspector plus v8-to-istanbul. No custom instrumentation.
+    fallback: NODE_V8_COVERAGE with a fresh server process per run (slower).
+    status: candidate
+    spike_log: []
+
+  - id: source-maps
+    technique: Map bundled or transpiled positions back to TypeScript lines
+    used_by: [packages/localize, packages/core]
+    candidates:
+      - name: source-map
+        package: "npm:source-map@0.8.0"
+        url: https://www.npmjs.com/package/source-map
+        license: BSD-3-Clause
+        license_checked: true
+    decision: use
+    status: candidate
+    spike_log: []
+
+  - id: ui-replay
+    technique: Drive a browser to replay recorded UI steps; export Playwright tests
+    used_by: [packages/replay, packages/report, "Phase 1 Task 10"]
+    candidates:
+      - name: Playwright
+        package: "npm:playwright@1.65.2"
+        url: https://playwright.dev
+        license: Apache-2.0
+        license_checked: true
+        notes: Locators by test id and role, page.clock, network routing, JS coverage.
+      - name: Playwright codegen as the recorder
+        url: https://playwright.dev/docs/codegen
+        kind: tool
+        license: Apache-2.0
+        license_checked: true
+        notes: Records locator-based scripts, but users must browse inside the codegen window. Reference only.
+    decision: use
+    decision_reason: Standard, cross-platform, already needed for replay.
+    status: candidate
+    spike_log: []
+
+  - id: session-recording
+    technique: Visual session recording and playback for the dashboard
+    used_by: [packages/recorder, packages/dashboard, "Phase 4"]
+    candidates:
+      - name: rrweb
+        package: "npm:rrweb@2.3.1"
+        url: https://github.com/rrweb-io/rrweb
+        license: MIT
+        license_checked: true
+        notes: Records DOM mutations for visual replay. Phase 1 uses our own small semantic recorder for steps.
+    decision: use
+    status: candidate
+    spike_log: []
+
+  - id: restful-fuzzing
+    technique: Stateful OpenAPI fuzzing that chains requests and shrinks failures
+    paper: "Atlidakis, Godefroid and Polishchuk, RESTler: Stateful REST API Fuzzing, ICSE 2019"
+    used_by: [packages/explore, "Phase 3"]
+    candidates:
+      - name: Schemathesis
+        url: https://schemathesis.readthedocs.io
+        kind: third-party
+        package: "pypi:schemathesis==4.34.4"
+        language: "Python >=3.11 (CLI)"
+        license: MIT
+        license_checked: true
+        notes: Infers links between operations, runs stateful phases, shrinks failures, reports cURL reproductions.
+      - name: RESTler
+        url: https://github.com/microsoft/restler-fuzzer
+        kind: official
+        language: F# / .NET and Python
+        license: VERIFY
+        license_checked: false
+        notes: The paper's own tool; heavier to install on student machines.
+    decision: subprocess
+    decision_reason: Run `uvx schemathesis==4.34.4 run ...` and import failures from a machine-readable report.
+    fallback: RESTler as a subprocess, or our own small sequence generator over the inferred spec.
+    status: candidate
+    spike_log: []
+
+  - id: producer-consumer
+    technique: Infer which request produces a value another request consumes (ids in responses)
+    paper: "RESTler, ICSE 2019 (producer-consumer dependencies)"
+    used_by: [packages/recorder (templatize), packages/shrink (dependency pre-check), "Phase 1 Tasks 4 and 7"]
+    candidates: []
+    decision: reimplement
+    decision_reason: >-
+      We infer dependencies from recorded traffic rather than from a spec, so the logic is our own (about 100 lines).
+      Cite RESTler.
+    status: candidate
+    spike_log: []
+
+  - id: redos-detect
+    technique: Find super-linear regexes, produce attack strings, verify rewrites
+    paper: "Davis, Coghlan, Servant and Lee, The Impact of ReDoS in Practice, ESEC/FSE 2018"
+    used_by: [packages/guards, "Phase 2"]
+    candidates:
+      - name: recheck
+        url: https://github.com/makenowjust-labs/recheck
+        package: "npm:recheck@4.6.2"
+        language: Scala.js / JavaScript
+        license: MIT
+        license_checked: true
+        notes: Automaton and fuzz checkers; returns the attack string and complexity class.
+      - name: eslint-plugin-regexp (no-super-linear-backtracking)
+        package: "npm:eslint-plugin-regexp@3.3.3"
+        license: MIT
+        license_checked: true
+        notes: Fast static pre-filter; optional.
+      - name: vuln-regex-detector
+        url: https://github.com/davisjam/vuln-regex-detector
+        kind: author
+        license: VERIFY
+        license_checked: false
+        notes: The paper authors' toolchain; reference.
+      - name: re2 (node bindings)
+        package: "npm:re2@1.27.2"
+        license: BSD-3-Clause
+        license_checked: true
+        notes: Linear-time engine to suggest as a fix. Native addon, so it may need build tools on Windows.
+    decision: use
+    decision_reason: recheck as a dependency; confirm each finding by timing it in a worker thread.
+    fallback: eslint-plugin-regexp heuristics plus timing only.
+    status: candidate
+    spike_log: []
+
+  - id: package-hallucination
+    technique: Detect hallucinated or suspicious packages in AI-written code
+    paper: "Spracklen et al., We Have a Package for You!, USENIX Security 2025"
+    paper_url: https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen
+    used_by: [packages/guards, bench, "Phase 2"]
+    candidates:
+      - name: PackageHallucination (paper code and data)
+        url: https://github.com/Spracks/PackageHallucination
+        kind: official
+        language: Python and JSON data
+        license: MIT (README statement; read the LICENSE file before copying)
+        license_checked: false
+        notes: >-
+          Public: prompt datasets per language (Data/Python, Data/JavaScript) and the master lists of valid package
+          names. Not public: the list of hallucinated names; the README says verified researchers can request it.
+          Full record: https://zenodo.org/records/14676377
+      - name: slopcheck
+        url: https://pypi.org/project/slopcheck/
+        package: "pypi:slopcheck==0.6.1"
+        license: MIT
+        license_checked: true
+        notes: Package existence, age, naming heuristics, PR action. Port heuristics with attribution.
+      - name: SlopGuard
+        url: https://pypi.org/project/slopguard-cli/
+        package: "pypi:slopguard-cli==0.4.0"
+        license: MIT
+        license_checked: true
+        notes: Similar checks; compare results in the evaluation.
+    decision: reimplement
+    decision_reason: >-
+      Checks run in TypeScript inside our guard and must also cover hallucinated APIs. Port slopcheck's heuristics with
+      attribution, evaluate on the paper's prompts, and email the authors for the names list.
+      Socket reports that nearly half of hallucinated names are six or more edits from any real package,
+      so registry existence and package age matter more than typo distance.
+    fallback: Registry existence and age checks only.
+    status: candidate
+    spike_log: []
+
+  - id: api-hallucination
+    technique: Flag imported symbols, methods and options that do not exist in the installed package version
+    used_by: [packages/guards, "Phase 2"]
+    candidates:
+      - name: TypeScript compiler API via typescript@6.0.3 (npm alias typescript-api)
+        package: "npm:typescript@6.0.3"
+        license: Apache-2.0
+        license_checked: true
+        notes: typescript@7.0.2 exports its API only under ./unstable/*, so use the stable 6.x JS API for analysis.
+    decision: use
+    decision_reason: The type checker already knows what exists; we turn its errors into findings with suggestions.
+    fallback: Parse the package's .d.ts files directly.
+    status: candidate
+    spike_log: []
+
+  - id: rsa-aggregation
+    technique: Recursive Self-Aggregation for patch candidates (population N, subset K, rounds T)
+    paper: "Venkatraman et al., Recursive Self-Aggregation Unlocks Deep Thinking in Large Language Models, 2025"
+    paper_url: https://arxiv.org/abs/2509.26626
+    used_by: [packages/repair, "Phase 3"]
+    candidates:
+      - name: rsa-llm/RSA (official, linked from arXiv v2)
+        url: https://github.com/rsa-llm/RSA
+        kind: official
+        language: Python (vLLM, verl)
+        license: none found in the visible file list (VERIFY before reading code closely)
+        license_checked: false
+        notes: Evaluation scripts eval_loop.py and eval_code.py. Treat as reference only unless a license appears.
+      - name: HyperPotatoNeo/RSA (official link in arXiv v1)
+        url: https://github.com/HyperPotatoNeo/RSA
+        kind: official
+        language: Python
+        license: VERIFY
+        license_checked: false
+      - name: llm-rsa
+        url: https://pypi.org/project/llm-rsa/
+        package: "pypi:llm-rsa==0.0.4"
+        kind: third-party
+        language: Python (litellm)
+        license: Apache-2.0
+        license_checked: true
+        notes: General-purpose port with parameters K and loops; prompt can be reused with an Apache NOTICE.
+    decision: port
+    decision_reason: >-
+      The loop is about 80 lines and must call our gates between rounds (Verified RSA), so port the algorithm from the
+      paper. Write the aggregation prompt from the paper's description, or reuse llm-rsa's with attribution.
+      Paper defaults: N=16, K=4, T=10.
+    fallback: Best-of-N with gate filtering.
+    status: candidate
+    spike_log: []
+
+  - id: batch-gcd
+    technique: Find RSA public keys that share a prime factor across many keys
+    paper: "Heninger, Durumeric, Wustrow and Halderman, Mining Your Ps and Qs, USENIX Security 2012"
+    used_by: [packages/guards (optional organisation-wide plugin), "after Phase 4"]
+    candidates:
+      - name: fastgcd (factorable.net)
+        url: https://factorable.net
+        kind: author
+        language: C (GMP)
+        license: VERIFY
+        license_checked: false
+    decision: reimplement
+    decision_reason: A small BigInt product and remainder tree is enough for a demo; real scans would call fastgcd.
+    status: candidate
+    spike_log: []
+
+  - id: crypto-rules
+    technique: Rules for insecure crypto defaults in AI-written code (key sizes, MD5/SHA-1 passwords, ECB, Math.random tokens)
+    paper: "Pearce et al., Asleep at the Keyboard?, IEEE S&P 2022 (motivation)"
+    used_by: [packages/guards, "Phase 4"]
+    candidates:
+      - name: Semgrep registry rules
+        url: https://semgrep.dev/r
+        kind: third-party
+        license: VERIFY (registry rules carry their own license terms)
+        license_checked: false
+        notes: Read for ideas; do not copy rule text unless the license allows.
+    decision: reimplement
+    decision_reason: About 10 AST rules over the TypeScript AST; easy to test on ShopZero fixtures.
+    status: candidate
+    spike_log: []
+
+  - id: secrets-scan
+    technique: Find hard-coded API keys and secrets
+    used_by: [packages/guards, "Phase 4"]
+    candidates:
+      - name: secretlint
+        package: "npm:secretlint@14.1.0"
+        url: https://github.com/secretlint/secretlint
+        license: MIT
+        license_checked: true
+    decision: use
+    status: candidate
+    spike_log: []
+
+  - id: patch-validation
+    technique: Validate LLM patches with reproduction and regression tests; choose among candidates
+    paper: "Xia et al., Agentless, 2024; Zhang et al., AutoCodeRover, ISSTA 2024"
+    used_by: [packages/repair, "Phase 3"]
+    candidates:
+      - name: Agentless
+        url: https://github.com/OpenAutoCoder/Agentless
+        kind: official
+        language: Python
+        license: VERIFY
+        license_checked: false
+        notes: Reproduction tests, regression tests, multiple candidates and voting.
+      - name: AutoCodeRover
+        url: https://github.com/nus-apr/auto-code-rover
+        kind: official
+        language: Python
+        license: custom ("other")
+        license_checked: false
+        notes: Reference only; do not copy code.
+      - name: debug-gym
+        url: https://github.com/microsoft/debug-gym
+        kind: official
+        language: Python
+        license: VERIFY
+        license_checked: false
+        notes: Tool design for debugging agents.
+    decision: reference
+    decision_reason: Our gates are specific to recordings and shrink runs; borrow ideas, not code.
+    status: candidate
+    spike_log: []
+
+  - id: dynamic-invariants
+    technique: Mine invariants from passing runs (e.g. total >= 0) to catch wrong-output bugs
+    paper: "Ernst et al., The Daikon system, 2007"
+    used_by: [packages/localize, "Phase 4 (stretch)"]
+    candidates:
+      - name: The Debugging Book, DynamicInvariants
+        url: https://www.debuggingbook.org/html/DynamicInvariants.html
+        kind: author
+        language: Python
+        license: MIT
+        license_checked: true
+    decision: port
+    decision_reason: Port a few invariant templates; full Daikon is out of scope.
+    status: candidate
+    spike_log: []
+
+  - id: why-slicing
+    technique: Answer why-questions by walking recorded values back to their origin
+    paper: "Ko and Myers, Debugging Reinvented (Whyline), ICSE 2008"
+    used_by: [packages/report, "stretch"]
+    candidates:
+      - name: The Debugging Book, Slicer
+        url: https://www.debuggingbook.org/html/Slicer.html
+        kind: author
+        language: Python
+        license: MIT
+        license_checked: true
+    decision: reference
+    status: candidate
+    spike_log: []
+
+  - id: mcp-server
+    technique: Expose Pinpoint tools to coding agents over the Model Context Protocol
+    used_by: [packages/mcp, "Phase 3"]
+    candidates:
+      - name: MCP TypeScript SDK
+        package: "npm:@modelcontextprotocol/sdk@1.32.2"
+        url: https://github.com/modelcontextprotocol/typescript-sdk
+        license: MIT
+        license_checked: true
+    decision: use
+    status: candidate
+    spike_log: []
