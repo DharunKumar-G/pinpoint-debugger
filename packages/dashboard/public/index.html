@@ -10,9 +10,13 @@
   <body>
     <div class="shell">
       <nav class="cases" aria-label="Cases">
-        <a class="brand" href="#/">Pinpoint</a>
-        <p class="brand-note">Cases recorded in this project, newest first.</p>
-        <ol id="case-list" class="case-list"></ol>
+        <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"></span>Pinpoint</a>
+        <button id="library-toggle" type="button" aria-expanded="false" aria-controls="library-panel">Browse cases</button>
+        <div id="library-panel">
+          <div class="case-heading"><h2>Case library</h2><span id="case-count"></span></div>
+          <input id="case-search" type="search" aria-label="Search cases" placeholder="Search cases…" />
+          <ol id="case-list" class="case-list"></ol>
+        </div>
       </nav>
       <main id="view" class="view" tabindex="-1">
         <p class="empty">Loading cases…</p>

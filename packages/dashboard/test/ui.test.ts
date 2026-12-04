@@ -31,6 +31,18 @@ beforeEach(async () => {
 });
 
 describe('dashboard UI', () => {
+  it('opens the newest case and filters the case list by ID', async () => {
+    await page.goto('/');
+    await expect.poll(() => page.locator('[data-case][aria-current="page"]').count()).toBe(1);
+    const search = page.getByRole('searchbox', { name: 'Search cases' });
+    await search.fill(full.id);
+    await expect.poll(() => page.getByTestId('case-link').count()).toBe(1);
+    await search.fill('nothing-matches-this');
+    expect(await page.getByText('No matching cases').isVisible()).toBe(true);
+    await search.fill('');
+    await expect.poll(() => page.getByTestId('case-link').count()).toBe(2);
+  });
+
   it('the list shows the fixture cases and opens one', async () => {
     await page.goto('/');
     await expect.poll(() => page.getByTestId('case-link').count()).toBe(2);
@@ -39,6 +51,24 @@ describe('dashboard UI', () => {
       .poll(() => page.getByTestId('failure-message').textContent())
       .toContain('Reduce of empty array');
     expect(errors).toEqual([]);
+  });
+
+  it('browses cases on mobile and jumps to the requested evidence', async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Browse cases' }).click();
+    await page.locator(`[data-case="${full.id}"]`).click();
+    await page
+      .getByRole('navigation', { name: 'Case evidence' })
+      .getByRole('button', { name: 'Suspect lines' })
+      .click();
+    expect(
+      await page.locator('#suspects-title').evaluate((el) => el === document.activeElement),
+    ).toBe(true);
+    expect(await page.getByRole('searchbox').isVisible()).toBe(false);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
   });
 
   it('shows one strip per run; play advances the strip', async () => {

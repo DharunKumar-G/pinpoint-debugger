@@ -42,11 +42,46 @@ function failureLine(signature) {
 // Case list ------------------------------------------------------------------------------------
 
 let cases = [];
+let selectedId;
+const search = document.getElementById('case-search');
+const libraryToggle = document.getElementById('library-toggle');
+function toggleLibrary(open) {
+  libraryToggle.setAttribute('aria-expanded', String(open));
+  libraryToggle.textContent = open ? 'Close library' : 'Browse cases';
+}
+libraryToggle.addEventListener('click', () => {
+  const open = libraryToggle.getAttribute('aria-expanded') !== 'true';
+  toggleLibrary(open);
+  if (open) search.focus();
+});
+listEl.addEventListener('click', (event) => {
+  if (event.target.closest('a')) toggleLibrary(false);
+});
+const dateFormat = new Intl.DateTimeFormat(undefined, {
+  month: 'short',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+});
 
 async function loadList() {
   cases = await getJson('/api/cases');
+  renderList();
+}
+
+function renderList() {
+  const query = search.value.trim().toLowerCase();
+  const matches = cases.filter((c) =>
+    [c.id, c.sessionId, c.status, c.signature?.route, c.signature?.type, c.signature?.message]
+      .join(' ')
+      .toLowerCase()
+      .includes(query),
+  );
+  document.getElementById('case-count').textContent = query
+    ? `${matches.length} / ${cases.length}`
+    : String(cases.length);
   listEl.replaceChildren(
-    ...cases.map((c) =>
+    ...matches.map((c) =>
       h(
         'li',
         {},
@@ -59,17 +94,27 @@ async function loadList() {
           },
           h(
             'span',
+            { class: 'case-meta' },
+            h('span', { class: 'case-status' }, c.status),
+            dateFormat.format(new Date(c.createdAt)),
+          ),
+          h(
+            'span',
             { class: 'what' },
             `${c.signature?.type ?? 'Failure'}: ${failureLine(c.signature)}`,
           ),
-          h('span', { class: 'where' }, `${c.signature?.route ?? c.sessionId} · ${c.status}`),
+          h('span', { class: 'where' }, c.signature?.route ?? c.sessionId),
         ),
       ),
     ),
   );
+  if (query && !matches.length) listEl.append(h('li', { class: 'no-match' }, 'No matching cases'));
+  markCurrent(selectedId);
 }
+search.addEventListener('input', renderList);
 
 function markCurrent(id) {
+  selectedId = id;
   for (const link of listEl.querySelectorAll('a')) {
     if (link.dataset.case === id) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -88,22 +133,26 @@ function header(detail) {
     h(
       'p',
       { class: 'failure-type' },
-      `${sig?.type ?? sig?.kind ?? 'Failure'} in ${sig?.route ?? detail.trace.app.name}`,
+      h('span', { class: 'type-pill' }, sig?.type ?? sig?.kind ?? 'Failure'),
+      h('code', {}, sig?.route ?? detail.trace.app.name),
     ),
     h('h1', { 'data-testid': 'failure-message' }, failureLine(sig)),
     h(
       'dl',
       { class: 'facts' },
-      h('div', {}, h('dt', {}, 'Case'), h('dd', {}, detail.case.id)),
-      h('div', {}, h('dt', {}, 'Status'), h('dd', {}, detail.case.status)),
-      h('div', {}, h('dt', {}, 'Recorded steps'), h('dd', {}, String(from))),
-      to === undefined
-        ? null
-        : h('div', {}, h('dt', {}, 'Minimal recipe'), h('dd', {}, `${to} steps`)),
-      sig?.frames?.[0]
-        ? h('div', {}, h('dt', {}, 'Crashed in'), h('dd', {}, h('code', {}, sig.frames[0])))
-        : null,
+      h('div', {}, h('dt', {}, 'Recorded steps'), h('dd', {}, from)),
+      h('div', {}, h('dt', {}, 'Minimal steps'), h('dd', {}, to ?? '—')),
+      h('div', {}, h('dt', {}, 'Replays'), h('dd', {}, detail.runs.length)),
     ),
+    h(
+      'p',
+      { class: 'case-identity' },
+      h('strong', {}, detail.case.status),
+      h('code', {}, detail.case.id),
+    ),
+    sig?.frames?.[0]
+      ? h('p', { class: 'crash-site' }, 'Crash frame ', h('code', {}, sig.frames[0]))
+      : null,
   );
 }
 
@@ -218,15 +267,37 @@ function gel(detail) {
 
 function recipe(detail) {
   if (!detail.minimal) return null;
+  const retained = new Set(detail.minimal.stepIds);
   return h(
     'section',
     { 'aria-labelledby': 'recipe-title' },
     h('h2', { id: 'recipe-title' }, 'Minimal recipe'),
-    h('p', { class: 'lead' }, 'The fewest steps that still fail the same way.'),
+    h(
+      'p',
+      { class: 'lead' },
+      `${retained.size} of ${detail.trace.steps.length} recorded steps reproduce this failure.`,
+    ),
+    h(
+      'div',
+      { class: 'trace-strip', 'aria-hidden': 'true' },
+      ...detail.trace.steps.map((step) =>
+        h('span', {
+          class: retained.has(step.id) ? 'retained' : 'removed',
+          title: stepLabel(step),
+        }),
+      ),
+    ),
     h(
       'ol',
       { class: 'recipe' },
-      ...detail.minimal.steps.map((step) => h('li', {}, h('code', {}, stepLabel(step)))),
+      ...detail.minimal.steps.map((step) =>
+        h(
+          'li',
+          {},
+          step.kind === 'http' ? h('span', { class: 'method' }, step.method) : null,
+          h('code', {}, step.kind === 'http' ? step.path : stepLabel(step)),
+        ),
+      ),
     ),
   );
 }
@@ -457,21 +528,42 @@ async function showCase(id) {
   try {
     detail = await getJson(`/api/cases/${encodeURIComponent(id)}`);
   } catch {
+    if (selectedId !== id) return;
     viewEl.replaceChildren(
       h('p', { class: 'empty' }, `There is no case ${id} in this project. Pick one from the list.`),
     );
     return;
   }
-  viewEl.replaceChildren(
-    header(detail),
-    gel(detail),
+  if (selectedId !== id) return;
+  const sections = [
     recipe(detail) ?? '',
     suspects(detail) ?? '',
+    gel(detail),
     values(detail) ?? '',
     fixes(detail) ?? '',
     replay(detail),
+  ].filter(Boolean);
+  const jumps = h(
+    'nav',
+    { class: 'evidence-nav', 'aria-label': 'Case evidence' },
+    ...sections.map((section) => {
+      const title = section.querySelector('h2');
+      return h(
+        'button',
+        {
+          type: 'button',
+          onclick: () => {
+            title.tabIndex = -1;
+            title.focus({ preventScroll: true });
+            section.scrollIntoView({ block: 'start' });
+          },
+        },
+        title.textContent,
+      );
+    }),
   );
-  viewEl.focus();
+  viewEl.replaceChildren(header(detail), jumps, ...sections);
+  viewEl.focus({ preventScroll: true });
 }
 
 function showHome() {
@@ -495,6 +587,7 @@ function showHome() {
 async function route() {
   const match = /^#\/cases\/(.+)$/.exec(location.hash);
   if (match) await showCase(decodeURIComponent(match[1]));
+  else if (cases.length) await showCase(cases[0].id);
   else showHome();
 }
 
