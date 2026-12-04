@@ -230,9 +230,11 @@ package.json          "bench": "tsx bench/src/main.ts"; .github/workflows/ci.yml
 
 - [x] Step 1: `bench/e5/PROTOCOL.md`: research questions, 6-10 participants, within-subject design with two ShopZero/zoo bugs per condition, counterbalancing, tasks and time limit, measures (time to fix, share fixed correctly by the hidden tests), consent text, pilot plan, analysis (Wilcoxon signed-rank), threats to validity.
 - [x] Step 2: `pnpm bench` from a clean `bench/results/` writes `e1..e4.json`, their SVGs and README; a CI job `bench` (ubuntu-latest, after `e2e`) runs it in replay mode and uploads `bench/results/` as an artifact.
-- [ ] Step 3: push, watch CI on both OSes, tick the boxes and record the STATUS here; update `docs/TECHNICAL_PLAN.md` §4 only if a gate wording changed (it should not).
+- [x] Step 3: push, watch CI on both OSes, tick the boxes and record the STATUS here; update `docs/TECHNICAL_PLAN.md` §4 only if a gate wording changed (it should not).
 
 > 2026-12-04: Full offline replay into an empty directory generated four JSON files, six SVG charts and the README. E2, E3 and E4 reproduced the committed data exactly. E1 differed only in measured durations. The Ubuntu benchmark runs after the Windows and Ubuntu end-to-end jobs under the agreed handoff trim.
+
+> Gate M4 passed on commit `d32e114`. [GitHub Actions run 47296504802](https://github.com/DharunKumar-G/pinpoint-debugger/actions/runs/47296504802) passed the check, editor and end-to-end jobs on Ubuntu and Windows. Its Ubuntu benchmark job uploaded the replay outputs as `benchmark-results`.
 
 ## Verification
 
