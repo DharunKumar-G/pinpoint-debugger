@@ -2,7 +2,7 @@
   "name": "@pinpoint/vscode",
   "displayName": "Pinpoint",
   "description": "Ranked suspect lines, a heatmap and guard diagnostics from Pinpoint cases.",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -54,7 +54,7 @@
             "type": "string"
           },
           "default": [],
-          "description": "Command and arguments that start the engine server (JSON-RPC on stdio). Empty: Node with tsx running this repository's CLI, `serve --stdio`."
+          "description": "Command and arguments for the Pinpoint engine. Empty uses the installed Pinpoint CLI on PATH."
         },
         "pinpoint.guardPaths": {
           "type": "array",
@@ -94,9 +94,10 @@
     "@pinpoint/core": "workspace:*"
   },
   "devDependencies": {
+    "@pinpoint/cli": "workspace:pinpoint-debugger@*",
     "@types/vscode": "1.146.0",
     "@vscode/test-electron": "3.1.0",
-    "esbuild": "0.28.2",
-    "@pinpoint/cli": "workspace:pinpoint-debugger@*"
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2"
   }
 }

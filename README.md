@@ -31,6 +31,8 @@ After the owner publishes version 0.1.0, the registry installation command is `n
 
 ## MCP setup
 
+The CLI includes the MCP server and the dashboard. The VS Code extension uses the CLI to inspect the project open in the editor.
+
 From the project being debugged, register the locally installed executable with Claude Code.
 
 ```sh
@@ -52,6 +54,23 @@ For VS Code, use `.vscode/mcp.json`. [VS Code MCP configuration](https://code.vi
 ```
 
 ## Verification and release
+
+### VS Code extension
+
+Install the companion CLI as described above, then build and install the extension from the checkout.
+
+```sh
+pnpm build:vsix
+code --install-extension ./dist/pinpoint.vsix
+```
+
+Restart VS Code, open the ShopZero checkout after running the quickstart, then choose **Pinpoint: Open Case**. Use **Pinpoint: Jump to Bug** to open the first suspect. CI also supplies the tested CLI tarball and VSIX in the `pinpoint-0.1.0` artifact. [Extension guide](packages/vscode/README.md)
+
+### Dashboard demo
+
+The captioned recording follows the real ShopZero case through its 65-request trace, four-request reproduction, ranked checkout line and verified repair. [Watch the dashboard demo](docs/media/pinpoint-shopzero.webm)
+
+### Project checks
 
 Run `pnpm check` for lint, type checking and unit tests. Run `pnpm bench` to regenerate the benchmark tables and charts using committed cassettes. After building, run `npm run test:release` to install and test the tarball in a temporary project. The release test uses the npm cache in offline mode, so prime it once by installing the tarball with npm before running the test.
 

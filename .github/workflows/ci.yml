@@ -97,7 +97,46 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm build:release
+      - run: pnpm build:vsix
+      - name: Install companion CLI and extract the tested VSIX
+        shell: bash
+        run: |
+          npm pack ./packages/cli/dist --pack-destination dist
+          npm install --global --prefix "$RUNNER_TEMP/pinpoint-cli" --omit=optional --ignore-scripts --no-audit --no-fund ./dist/pinpoint-debugger-0.1.0.tgz
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            echo "$RUNNER_TEMP/pinpoint-cli" >> "$GITHUB_PATH"
+          else
+            echo "$RUNNER_TEMP/pinpoint-cli/bin" >> "$GITHUB_PATH"
+          fi
+          python packages/vscode/test/verify-vsix.py dist/pinpoint.vsix "$RUNNER_TEMP/pinpoint-vsix"
+          echo "PINPOINT_TEST_EXTENSION=$RUNNER_TEMP/pinpoint-vsix/extension" >> "$GITHUB_ENV"
       - if: runner.os == 'Linux'
         run: xvfb-run -a pnpm --filter @pinpoint/vscode test:vscode
       - if: runner.os != 'Linux'
         run: pnpm --filter @pinpoint/vscode test:vscode
+      - if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pinpoint-0.1.0
+          path: |
+            dist/pinpoint.vsix
+            dist/pinpoint-debugger-0.1.0.tgz
+          if-no-files-found: error
+
+  quickstart:
+    name: README quickstart (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm quickstart

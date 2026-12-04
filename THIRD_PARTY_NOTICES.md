@@ -91,3 +91,7 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
+
+## VS Code release tooling
+
+The editor build uses Microsoft's MIT-licensed @vscode/vsce 4.1.1 as a development dependency. The VSIX includes Zod via the case schema. Packaging appends Zod's installed MIT license to the notices inside the archive.

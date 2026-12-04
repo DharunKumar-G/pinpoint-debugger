@@ -879,3 +879,18 @@ entries:
       - date: 2026-12-04
         tried: Read the installed LICENSE, packed the bundle and installed it in a temporary project.
         result: HTTP shrink and MCP tool discovery worked with optional dependencies omitted.
+
+  - id: vscode-package
+    technique: Package the editor extension as an installable VSIX
+    used_by: [packages/vscode, "Phase 5"]
+    decision: use
+    candidates:
+      - name: Visual Studio Code Extensions packaging tool
+        package: "npm:@vscode/vsce@4.1.1"
+        url: https://github.com/microsoft/vscode-vsce
+        license: MIT
+        license_checked: true
+    decision_reason: >-
+      The official packager builds the unsigned VSIX from the same esbuild entry used by the editor tests.
+      The companion CLI serves the engine over stdio. Packaging includes the license of the bundled Zod dependency.
+    status: adopted

@@ -15,7 +15,8 @@
     "bench": "tsx bench/src/cli.ts",
     "e2e": "vitest run --config vitest.e2e.config.ts",
     "pinpoint": "tsx packages/cli/src/bin.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:vsix": "tsx packages/vscode/scripts/package-vsix.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

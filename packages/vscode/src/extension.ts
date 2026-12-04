@@ -1,7 +1,7 @@
 // Pinpoint for VS Code: Top suspects, a heatmap of suspicious lines, Jump to bug, and guard
 // findings as diagnostics. Everything comes from the engine server (`pinpoint serve --stdio`).
 import { existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { delimiter, dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
   type Finding,
@@ -12,6 +12,7 @@ import {
 } from '@pinpoint/core';
 import * as vscode from 'vscode';
 import { connect, type RpcClient } from './client';
+import { installedEngine } from './engine-command';
 import { findingDiagnostics } from './model/diagnostics';
 import { fixItems } from './model/fixes';
 import { heatColor } from './model/heat';
@@ -238,13 +239,16 @@ export function deactivate(): void {}
 
 /**
  * Node with tsx running this repository's CLI (`serve --stdio`): the folder above the extension
- * that has packages/cli/src/bin.ts. Release builds (Phase 5) ship the CLI instead.
+ * that has packages/cli/src/bin.ts. Installed extensions use the companion CLI on PATH.
  */
 function defaultServer(context: vscode.ExtensionContext): string[] {
+  const installed = () =>
+    installedEngine(process.platform, (process.env.PATH ?? '').split(delimiter));
+  if (context.extensionMode === vscode.ExtensionMode.Production) return installed();
   let dir = context.extensionPath;
   while (!existsSync(join(dir, 'packages', 'cli', 'src', 'bin.ts'))) {
     const parent = dirname(dir);
-    if (parent === dir) throw new Error('set pinpoint.serverCommand to start the engine server');
+    if (parent === dir) return installed();
     dir = parent;
   }
   const loader = pathToFileURL(join(dir, 'node_modules', 'tsx', 'dist', 'loader.mjs')).href;
