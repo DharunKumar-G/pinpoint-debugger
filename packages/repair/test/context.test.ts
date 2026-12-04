@@ -106,6 +106,38 @@ describe('buildContext', () => {
     expect(small.suspects[0]?.snippet).toContain('billable.reduce((a, b)');
   });
 
+  it('buildContext: the top 3 value predicates are the values at the failure', async () => {
+    const predicate = (pointer: string, op: string, importance: number) => ({
+      stepRoute: 'PATCH /api/cart/{cartId}/items/{id}',
+      pointer,
+      op,
+      failTrue: 4,
+      passTrue: 1,
+      failObserved: 4,
+      passObserved: 6,
+      increase: 0.4,
+      importance,
+    });
+    await handle.write('predicates.json', [
+      predicate('/qty', '==0', 0.6),
+      predicate('/password', 'nonempty', 0.5), // a secret field: never named
+      predicate('/note', 'empty', 0.4),
+      predicate('/sku', 'nonempty', 0.3),
+      predicate('/size', '>0', 0.2),
+    ]);
+    const ctx = await buildContext(handle, ROOT);
+    expect(ctx.values).toEqual([
+      'PATCH /api/cart/{cartId}/items/{id} body /qty == 0: true in 4 of 4 failing runs, 1 of 6 passing runs',
+      'PATCH /api/cart/{cartId}/items/{id} body /note is empty: true in 4 of 4 failing runs, 1 of 6 passing runs',
+      'PATCH /api/cart/{cartId}/items/{id} body /sku is not empty: true in 4 of 4 failing runs, 1 of 6 passing runs',
+    ]);
+    expect(ctx.values?.join(' ')).not.toContain('password');
+  });
+
+  it('buildContext: no predicates.json, no values field', async () => {
+    expect(await buildContext(handle, ROOT)).not.toHaveProperty('values');
+  });
+
   it('buildContext: nothing time-dependent (case id, step times) reaches the prompt', async () => {
     const text = stableStringify(await buildContext(handle, ROOT));
     expect(text).not.toContain(handle.id);

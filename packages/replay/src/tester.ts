@@ -46,6 +46,8 @@ export interface Tester {
   readonly runs: RunRecord[];
   /** Run id -> line hits, for replayed runs when a coverage probe is set. */
   readonly coverage: ReadonlyMap<string, LineHits>;
+  /** Run id -> the steps a testSteps() run replayed (their values may differ from the trace's). */
+  readonly replayed: ReadonlyMap<string, readonly Step[]>;
   /** Calls to test() and testSteps(). */
   readonly requested: number;
   /** Runs actually replayed, repeats included. */
@@ -75,6 +77,7 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
   const position = new Map(trace.steps.map((step, index) => [step.id, index]));
   const runs: RunRecord[] = [];
   const coverage = new Map<string, LineHits>();
+  const replayed = new Map<string, readonly Step[]>();
   let requested = 0;
   let replays = 0;
 
@@ -143,7 +146,14 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
 
   async function testSteps(steps: readonly Step[]): Promise<Verdict> {
     requested += 1;
-    return replayAndRecord(ofMode(steps));
+    const verdict = await replayAndRecord(ofMode(steps));
+    const run = runs.at(-1);
+    if (run !== undefined)
+      replayed.set(
+        run.id,
+        steps.map((step) => structuredClone(step)),
+      );
+    return verdict;
   }
 
   /** Replays the steps `repeats` times and records one run. */
@@ -188,6 +198,7 @@ export function makeTester(trace: Trace, target: Target, opts: TesterOptions = {
     testSteps,
     runs,
     coverage,
+    replayed,
     get requested() {
       return requested;
     },

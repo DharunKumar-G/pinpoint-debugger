@@ -161,7 +161,7 @@ export function createPinpointMcpServer(opts: PinpointMcpOptions): McpServer {
         const handle = await store.get(id);
         const app = target(url);
         await shrinkCase(handle, app, { mode: 'http', coverage: coverageProbe(app) });
-        return (await localizeCase(handle, { root })).slice(0, 10);
+        return (await localizeCase(handle, { root, target: app })).slice(0, 10);
       }),
   );
 

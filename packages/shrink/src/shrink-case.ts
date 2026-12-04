@@ -176,7 +176,8 @@ function coverageFile(runId: string): string {
 }
 
 /**
- * Replaces runs/ with this shrink's run records and their coverage, so no stale records from an
+ * Replaces runs/ with this shrink's run records, their coverage and (for value-shrinking runs) the
+ * steps they replayed, so no stale records from an
  * earlier shrink remain.
  */
 async function saveRuns(handle: CaseHandle, tester: Tester): Promise<void> {
@@ -185,6 +186,8 @@ async function saveRuns(handle: CaseHandle, tester: Tester): Promise<void> {
     runRecords(tester).map(async (run) => {
       const hits = tester.coverage.get(run.id);
       if (hits !== undefined) await handle.write(coverageFile(run.id), hits);
+      const steps = tester.replayed.get(run.id);
+      if (steps !== undefined) await handle.write(`runs/${run.id}.steps.json`, steps);
       await handle.write(`runs/${run.id}.json`, run);
     }),
   );

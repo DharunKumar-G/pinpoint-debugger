@@ -8,6 +8,7 @@ import {
   MinimalRecipeSchema,
   openCaseStore,
   RunRecordSchema,
+  readRunSteps,
 } from '@pinpoint/core';
 import { type CoverageProbe, httpTarget } from '@pinpoint/replay';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -49,6 +50,14 @@ describe('shrinkCase', () => {
     expect(await handle.read('minimal.json', MinimalRecipeSchema)).toEqual(result.recipe);
     const firstRun = result.runs[0];
     expect(await handle.read(`runs/${firstRun?.id}.json`, RunRecordSchema)).toEqual(firstRun);
+    // Value-shrinking runs keep the steps they sent; their records list the same ids.
+    const replayed = await readRunSteps(handle);
+    expect(replayed.size).toBeGreaterThan(0);
+    for (const [id, steps] of replayed) {
+      expect(steps.map((step) => step.id)).toEqual(
+        result.runs.find((run) => run.id === id)?.stepIds,
+      );
+    }
   });
 
   it('is deterministic', async () => {

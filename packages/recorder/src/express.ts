@@ -2,6 +2,8 @@ import { fileURLToPath } from 'node:url';
 import {
   type CaseStore,
   type Clock,
+  type CrashSite,
+  crashSites,
   type FailureSignature,
   type HttpStep,
   makeSignature,
@@ -52,6 +54,9 @@ export function pinpointRecorder(opts: RecorderOptions): Recorder {
   const sessions = new SessionLog();
   const failures = new WeakMap<Request, FailureSignature>();
   let lastFailure: FailureSignature | undefined;
+  // Signature hash -> crash sites of the latest failure with it. Kept across resets: a replay
+  // resets the app first, and the sites are asked for after shrinking, not during a run.
+  const crashes = new Map<string, CrashSite[]>();
   // Test mode only: per-run line coverage for localization (starts now; see coverage.ts).
   const coverage = opts.testMode ? coverageSession(opts.projectRoot) : undefined;
 
@@ -80,6 +85,11 @@ export function pinpointRecorder(opts: RecorderOptions): Recorder {
     if (opts.testMode && req.method === 'GET' && req.path === '/__pinpoint/last-failure') {
       if (lastFailure === undefined) res.status(204).end();
       else res.json(lastFailure);
+      return;
+    }
+    if (opts.testMode && req.method === 'GET' && req.path === '/__pinpoint/last-crash-site') {
+      const hash = typeof req.query.hash === 'string' ? req.query.hash : lastFailure?.hash;
+      res.json((hash === undefined ? undefined : crashes.get(hash)) ?? []);
       return;
     }
     if (opts.testMode && req.method === 'POST' && req.path === '/__pinpoint/reset') {
@@ -180,6 +190,9 @@ export function pinpointRecorder(opts: RecorderOptions): Recorder {
       );
       failures.set(req, failure);
       lastFailure = failure;
+      if (err instanceof Error && err.stack !== undefined) {
+        crashes.set(failure.hash, crashSites(err.stack, opts.projectRoot));
+      }
     }
     next(err);
   };

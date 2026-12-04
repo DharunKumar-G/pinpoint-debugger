@@ -26,7 +26,8 @@ export async function localizeStored(
   const handle = await store.get(id);
   const trace = await handle.read('trace.json', TraceSchema);
   const mode = run.mode ?? (trace.steps.some((step) => step.kind === 'ui') ? 'ui' : 'http');
-  const coverage = coverageProbe(httpTarget(run.baseUrl));
+  const http = httpTarget(run.baseUrl);
+  const coverage = coverageProbe(http);
   if (mode === 'ui') {
     const { chromium } = await import('playwright');
     const browser = await chromium.launch();
@@ -36,9 +37,9 @@ export async function localizeStored(
       await browser.close();
     }
   } else {
-    await shrinkCase(handle, httpTarget(run.baseUrl), { mode, coverage });
+    await shrinkCase(handle, http, { mode, coverage });
   }
-  return localizeCase(handle, { root: run.root ?? cwd });
+  return localizeCase(handle, { root: run.root ?? cwd, target: http });
 }
 
 /** `pinpoint localize`: the top 5 suspects as RANK, SCORE, LINE, FUNCTION and the first reason. */

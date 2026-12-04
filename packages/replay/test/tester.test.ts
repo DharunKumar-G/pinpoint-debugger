@@ -84,6 +84,8 @@ describe('makeTester', () => {
       ['r0002', 'PASS', ['s0001', 's0002', 's0003', 's0004']],
     ]);
     expect(t.requested).toBe(2);
+    // The steps each testSteps run sent, since its record has ids only.
+    expect(t.replayed.get('r0002')).toEqual(qtyOne);
   });
 
   it('testSteps rejects steps of the wrong kind', async () => {

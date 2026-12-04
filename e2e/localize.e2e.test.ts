@@ -1,5 +1,5 @@
 // Gate M2 (AI off): for the quantity-0 bug, recorded in a real tsx process, the faulty function
-// ranks first and the faulty line is in the top 5; the login regex is flagged with a super-linear
+// ranks first and its crash line is rank 1 (Phase 4: it was 5th of 10 tied lines); the login regex is flagged with a super-linear
 // timing curve; the hallucinated import and API calls are flagged. Nothing here uses @pinpoint/llm.
 import { readFileSync } from 'node:fs';
 import { mkdir, mkdtemp, readdir, rm } from 'node:fs/promises';
@@ -78,13 +78,13 @@ describe('gate M2: localize and guards', () => {
     return store.get(list[0]?.id ?? '');
   }
 
-  it('M2 (localize): the faulty function ranks first and the faulty line is in the top 5', async () => {
+  it('M2 (localize): the faulty function ranks first and the faulty line is rank 1 in it', async () => {
     const requests = await scriptedHttpSession(app.url, 'e2e-localize', seededRng(7), 60);
     const handle = await onlyCase();
     const target = httpTarget(app.url);
     await shrinkCase(handle, target, { coverage: coverageProbe(target) });
-    const ranked = await localizeCase(handle, { root: REPO_ROOT });
-    expect(ranked[0]).toMatchObject({ file: CHECKOUT, fn: 'checkout' });
+    const ranked = await localizeCase(handle, { root: REPO_ROOT, target });
+    expect(ranked[0]).toMatchObject({ file: CHECKOUT, fn: 'checkout', line: REDUCE_LINE });
     const top5 = ranked.slice(0, 5);
     expect(top5.some((r) => r.file === CHECKOUT && r.line === REDUCE_LINE)).toBe(true);
     const reduceRank = ranked.findIndex((r) => r.file === CHECKOUT && r.line === REDUCE_LINE) + 1;

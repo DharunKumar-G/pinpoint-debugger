@@ -205,6 +205,36 @@ export const BisectResultSchema = z.object({
   tests: z.number().int().nonnegative(),
 });
 
+/** An in-app stack frame of the failure with its line (crash.json: innermost first). */
+export const CrashSiteSchema = z.object({
+  /** Project-relative POSIX path. */
+  file: z.string(),
+  line: z.number().int().positive(),
+  fn: z.string().optional(),
+});
+
+/**
+ * An input value predicate at the API boundary (predicates.json), scored as in Liblit et al.,
+ * "Scalable Statistical Bug Isolation" (PLDI 2005): Failure = failTrue / (failTrue + passTrue),
+ * Context = failObserved / (failObserved + passObserved), Increase = Failure - Context.
+ */
+export const PredicateSchema = z.object({
+  /** "PATCH /api/cart/{cartId}/items/{id}": bound vars by name, other id-like segments as {id}. */
+  stepRoute: z.string(),
+  /** JSON Pointer into the request body: "/qty". */
+  pointer: z.string(),
+  op: z.enum(['==0', '<0', '>0', 'empty', 'nonempty']),
+  /** Failing and passing runs where the predicate was true. */
+  failTrue: z.number().int().nonnegative(),
+  passTrue: z.number().int().nonnegative(),
+  /** Failing and passing runs that sent a value at `pointer` on this route at all. */
+  failObserved: z.number().int().nonnegative(),
+  passObserved: z.number().int().nonnegative(),
+  increase: z.number(),
+  /** Harmonic mean of Increase and log(failTrue) / log(failing runs). */
+  importance: z.number(),
+});
+
 /**
  * pinpoint.config.json at the project root: how to start the app under test and check a patch.
  * Commands are arguments to `node` (process.execPath) and run in the project (or worktree) root.
@@ -244,6 +274,8 @@ export type GateResult = z.infer<typeof GateResultSchema>;
 export type GateReport = z.infer<typeof GateReportSchema>;
 export type ProjectConfig = z.infer<typeof ProjectConfigSchema>;
 export type BisectResult = z.infer<typeof BisectResultSchema>;
+export type CrashSite = z.infer<typeof CrashSiteSchema>;
+export type Predicate = z.infer<typeof PredicateSchema>;
 
 /** Validates untrusted input as a Trace; throws on anything that does not match schema v1. */
 export function parseTrace(input: unknown): Trace {

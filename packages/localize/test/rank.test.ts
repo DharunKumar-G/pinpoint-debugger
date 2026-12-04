@@ -41,6 +41,25 @@ describe('rankLines', () => {
     expect(ranked[1]).toMatchObject({ file: 'demo/shopzero/src/app.ts', score: 1 });
   });
 
+  it('crash line ranks first within its function', () => {
+    // Ten lines of checkout share one score (function-level coverage); line 17 threw.
+    const rows = Array.from({ length: 10 }, (_, i) =>
+      row('demo/shopzero/src/checkout.ts', 9 + i, { ef: 5, ep: 4 }),
+    );
+    const ranked = rankLines(rows, {
+      frames: ['demo/shopzero/src/checkout.ts:checkout'],
+      functionOf: () => 'checkout',
+      crash: [{ file: 'demo/shopzero/src/checkout.ts', line: 17, fn: 'checkout' }],
+    });
+    expect(ranked[0]).toMatchObject({ line: 17 });
+    expect(ranked[0]?.reasons).toEqual([
+      'on the crash stack (frame 1: checkout)',
+      'crash line (frame 1)',
+      'ochiai 0.745 (failing 5/5, passing 4/4)',
+    ]);
+    expect(ranked.slice(1).map((r) => r.line)).toEqual([9, 10, 11, 12, 13, 14, 15, 16, 18]);
+  });
+
   it('rankLines: a guard finding breaks a tie', () => {
     const rows = [row('a.ts', 1, { ef: 3, ep: 1 }), row('b.ts', 7, { ef: 3, ep: 1 })];
     const ranked = rankLines(rows, { findings: [finding('b.ts', 7)] });

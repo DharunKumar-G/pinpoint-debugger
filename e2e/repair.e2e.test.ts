@@ -90,7 +90,7 @@ describe('gate M3: repair and agents', () => {
     handle = await store.get(only.id);
     const target = httpTarget(app.url);
     await shrinkCase(handle, target, { coverage: coverageProbe(target) });
-    await localizeCase(handle, { root: REPO_ROOT });
+    await localizeCase(handle, { root: REPO_ROOT, target });
     gateCtx = { root: REPO_ROOT, handle, config: await loadProjectConfig(REPO_ROOT) };
   });
   afterAll(async () => {

@@ -2,7 +2,7 @@
 // Frames are file:function without line numbers, so a signature survives patches.
 import { createHash } from 'node:crypto';
 import { projectPath } from './paths';
-import type { FailureSignature } from './schema';
+import type { CrashSite, FailureSignature } from './schema';
 
 export type SignatureInput = {
   kind: FailureSignature['kind'];
@@ -31,7 +31,7 @@ export function normalizeMessage(message: string): string {
 // V8 frames: "at fn (location)" or "at location", where location is "path:line:col".
 const FRAME_WITH_FN = /^\s*at (?:async )?(.+?) \((.+)\)$/;
 const FRAME_BARE = /^\s*at (?:async )?(.+)$/;
-const LOCATION = /^(.+):\d+:\d+$/;
+const LOCATION = /^(.+):(\d+):\d+$/;
 
 /** In-app frames as "posix/relative/path.ts:function", innermost first, at most `max`. */
 export function inAppFrames(stack: string, projectRoot: string, max = 3): string[] {
@@ -47,13 +47,36 @@ export function inAppFrames(stack: string, projectRoot: string, max = 3): string
   return frames;
 }
 
-function parseFrame(line: string): { fn?: string; file: string } | undefined {
+/**
+ * In-app frames with their line numbers, innermost first, at most `max`: where the failure
+ * happened, for ranking. Line numbers stay out of signatures (see `inAppFrames`).
+ */
+export function crashSites(stack: string, projectRoot: string, max = 3): CrashSite[] {
+  const sites: CrashSite[] = [];
+  for (const line of stack.split(/\r?\n/)) {
+    if (sites.length >= max) break;
+    const frame = parseFrame(line);
+    if (frame === undefined || frame.file.startsWith('node:')) continue;
+    const relative = projectPath(frame.file, projectRoot);
+    if (relative === undefined || relative.split('/').includes('node_modules')) continue;
+    sites.push({
+      file: relative,
+      line: frame.line,
+      ...(frame.fn === undefined || frame.fn === '<anonymous>' ? {} : { fn: frame.fn }),
+    });
+  }
+  return sites;
+}
+
+function parseFrame(line: string): { fn?: string; file: string; line: number } | undefined {
   const withFn = FRAME_WITH_FN.exec(line);
   const fn = withFn?.[1];
   const location = withFn ? withFn[2] : FRAME_BARE.exec(line)?.[1];
-  const file = location === undefined ? undefined : LOCATION.exec(location)?.[1];
+  const parsed = location === undefined ? undefined : LOCATION.exec(location);
+  const file = parsed?.[1];
   if (file === undefined) return undefined; // "<anonymous>", "native", "index 0", ...
-  return fn === undefined ? { file } : { fn, file };
+  const at = Number(parsed?.[2]);
+  return fn === undefined ? { file, line: at } : { fn, file, line: at };
 }
 
 export function makeSignature(input: SignatureInput, projectRoot: string): FailureSignature {

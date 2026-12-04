@@ -108,6 +108,20 @@ describe('pinpointRecorder', () => {
     expect((await call('GET', '/__pinpoint/last-failure')).status).toBe(204);
   });
 
+  it('serves the crash sites of a failure by signature hash, kept across resets', async () => {
+    await quantityZeroSession(REPLAY);
+    const failure = JSON.parse((await call('GET', '/__pinpoint/last-failure')).text);
+    await call('POST', '/__pinpoint/reset');
+    const res = await call('GET', `/__pinpoint/last-crash-site?hash=${failure.hash}`);
+    expect(res.status).toBe(200);
+    const sites = JSON.parse(res.text);
+    expect(sites[0]).toEqual({ file: 'demo/shopzero/src/checkout.ts', line: 17, fn: 'checkout' });
+    expect(sites.every((site: { file: string }) => site.file.startsWith('demo/'))).toBe(true);
+    expect(JSON.parse((await call('GET', '/__pinpoint/last-crash-site?hash=nope')).text)).toEqual(
+      [],
+    );
+  });
+
   it('reset clears the session logs', async () => {
     await call('POST', '/api/cart', { headers: SESSION });
     await call('POST', '/__pinpoint/reset');

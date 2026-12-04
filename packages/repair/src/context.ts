@@ -14,6 +14,8 @@ import {
   isSecretKey,
   MinimalRecipeSchema,
   PinpointError,
+  type Predicate,
+  PredicateSchema,
   RankedLineSchema,
   type Step,
   stableStringify,
@@ -38,11 +40,21 @@ export type RepairContext = {
   suspects: ContextEntry[];
   isolation?: Isolation;
   findings: Finding[];
+  /** Values at the failure: the top input predicates (predicates.json), as sentences. */
+  values?: string[];
 };
 
 export const REDACTED = '<redacted>';
 const DEFAULT_BUDGET = 24_000;
 const SUSPECTS = 5;
+const VALUES = 3;
+const OP_TEXT: Record<Predicate['op'], string> = {
+  '==0': '== 0',
+  '<0': '< 0',
+  '>0': '> 0',
+  empty: 'is empty',
+  nonempty: 'is not empty',
+};
 /** Lines kept around a suspect line when its whole function does not fit the budget. */
 const TRIM_RADII = [10, 5, 2];
 
@@ -81,6 +93,10 @@ export async function buildContext(
   const findings = ((await optional(handle, 'findings.json', FindingSchema.array())) ?? []).filter(
     (finding) => !isPrivatePath(finding.file),
   );
+  const values = ((await optional(handle, 'predicates.json', PredicateSchema.array())) ?? [])
+    .filter((predicate) => !isSecretKey(predicate.pointer.split('/').at(-1) ?? ''))
+    .slice(0, VALUES)
+    .map(describePredicate);
   const suspects = await contextPack(
     ranked.filter((line) => !isPrivatePath(line.file)),
     root,
@@ -93,6 +109,7 @@ export async function buildContext(
     suspects,
     ...(isolation === undefined ? {} : { isolation }),
     findings,
+    ...(values.length === 0 ? {} : { values }),
   };
   return fitBudget(ctx, root, budget);
 }
@@ -112,6 +129,11 @@ async function fitBudget(ctx: RepairContext, root: string, budget: number): Prom
     if (size(fitted) <= budget) break;
   }
   return fitted;
+}
+
+/** "PATCH /api/cart/{cartId}/items/{id} body /qty == 0: true in 4 of 4 failing runs, ...". */
+function describePredicate(p: Predicate): string {
+  return `${p.stepRoute} body ${p.pointer} ${OP_TEXT[p.op]}: true in ${p.failTrue} of ${p.failObserved} failing runs, ${p.passTrue} of ${p.passObserved} passing runs`;
 }
 
 function redactStep(step: Step): ContextStep {

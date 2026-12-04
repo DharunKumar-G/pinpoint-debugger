@@ -5,7 +5,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   type CaseHandle,
+  CrashSiteSchema,
   openCaseStore,
+  PredicateSchema,
   type RankedLine,
   RankedLineSchema,
   TraceSchema,
@@ -63,7 +65,7 @@ beforeAll(async () => {
   handle = await recordPaddedSession();
   const target = httpTarget(app.url);
   await shrinkCase(handle, target, { coverage: coverageProbe(target) });
-  ranked = await localizeCase(handle, { root: REPO_ROOT });
+  ranked = await localizeCase(handle, { root: REPO_ROOT, target });
 }, 120_000);
 afterAll(async () => {
   await app?.stop();
@@ -80,6 +82,28 @@ describe('localizeCase', () => {
     expect(ranked.some((r) => r.reasons.includes(DIFF_REASON))).toBe(true);
     expect((await handle.meta()).status).toBe('localized');
     expect(await handle.read('ranked.json', RankedLineSchema.array())).toEqual(ranked);
+  });
+
+  it('the crash line ranks first: the reduce line, from crash.json', async () => {
+    expect(ranked[0]).toMatchObject({ file: CHECKOUT, line: REDUCE_LINE, fn: 'checkout' });
+    expect(ranked[0]?.reasons).toContain('crash line (frame 1)');
+    const crash = await handle.read('crash.json', CrashSiteSchema.array());
+    expect(crash[0]).toEqual({ file: CHECKOUT, line: REDUCE_LINE, fn: 'checkout' });
+  });
+
+  it('predicates.json puts body.qty == 0 on the cart item route first', async () => {
+    const predicates = await handle.read('predicates.json', PredicateSchema.array());
+    expect(predicates[0]).toMatchObject({
+      stepRoute: 'PATCH /api/cart/{cartId}/items/{id}',
+      pointer: '/qty',
+      op: '==0',
+    });
+    expect(predicates[0]?.increase).toBeGreaterThan(0);
+  });
+
+  it('without a target, a second localize keeps the crash line from crash.json', async () => {
+    const again = await localizeCase(handle, { root: REPO_ROOT });
+    expect(again).toEqual(ranked);
   });
 
   it('spectrum.json is byte-identical for the same runs', async () => {
