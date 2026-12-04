@@ -1,6 +1,6 @@
 {
   "name": "pinpoint-debugger",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Record, shrink and localize failing sessions, verify repairs and expose debugging tools over MCP.",
   "license": "MIT",
   "repository": {

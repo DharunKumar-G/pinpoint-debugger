@@ -29,7 +29,7 @@ jobs:
         name: Populate npm cache for the offline install test
         run: |
           npm pack ./packages/cli/dist --pack-destination "$RUNNER_TEMP"
-          npm install --prefix "$RUNNER_TEMP/release-deps" --omit=optional --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/pinpoint-debugger-0.1.0.tgz"
+          npm install --prefix "$RUNNER_TEMP/release-deps" --omit=optional --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/pinpoint-debugger-0.1.1.tgz"
       - if: runner.os == 'Linux'
         run: npm run test:release
 
@@ -103,7 +103,7 @@ jobs:
         shell: bash
         run: |
           npm pack ./packages/cli/dist --pack-destination dist
-          npm install --global --prefix "$RUNNER_TEMP/pinpoint-cli" --omit=optional --ignore-scripts --no-audit --no-fund ./dist/pinpoint-debugger-0.1.0.tgz
+          npm install --global --prefix "$RUNNER_TEMP/pinpoint-cli" --omit=optional --ignore-scripts --no-audit --no-fund ./dist/pinpoint-debugger-0.1.1.tgz
           if [[ "$RUNNER_OS" == "Windows" ]]; then
             echo "$RUNNER_TEMP/pinpoint-cli" >> "$GITHUB_PATH"
           else
@@ -118,10 +118,10 @@ jobs:
       - if: runner.os == 'Linux'
         uses: actions/upload-artifact@v4
         with:
-          name: pinpoint-0.1.0
+          name: pinpoint-0.1.1
           path: |
             dist/pinpoint.vsix
-            dist/pinpoint-debugger-0.1.0.tgz
+            dist/pinpoint-debugger-0.1.1.tgz
           if-no-files-found: error
 
   quickstart:

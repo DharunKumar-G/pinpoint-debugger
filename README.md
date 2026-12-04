@@ -23,11 +23,11 @@ Before publication, build and install the local distribution from the checkout.
 ```sh
 pnpm build:release
 npm pack ./packages/cli/dist
-npm install -g ./pinpoint-debugger-0.1.0.tgz
+npm install -g ./pinpoint-debugger-0.1.1.tgz
 pinpoint --help
 ```
 
-After the owner publishes version 0.1.0, the registry installation command is `npm i -g pinpoint-debugger@0.1.0`. HTTP workflows work with optional dependencies omitted. For browser replay, include Playwright and install its matching Chromium with `npx playwright@1.65.2 install chromium`.
+The registry installation command is `npm i -g pinpoint-debugger` (0.1.0 is published; 0.1.1 adds project checks to the dashboard). HTTP workflows work with optional dependencies omitted. For browser replay, include Playwright and install its matching Chromium with `npx playwright@1.65.2 install chromium`.
 
 ## MCP setup
 
@@ -39,7 +39,7 @@ From the project being debugged, register the locally installed executable with 
 claude mcp add pinpoint -- pinpoint mcp
 ```
 
-After publication, the equivalent registry-backed command is `claude mcp add pinpoint -- npx -y pinpoint-debugger@0.1.0 mcp`.
+After publication, the equivalent registry-backed command is `claude mcp add pinpoint -- npx -y pinpoint-debugger mcp`.
 
 For Cursor, save this in `.cursor/mcp.json`. [Cursor MCP documentation](https://cursor.com/docs/mcp)
 
@@ -64,7 +64,7 @@ pnpm build:vsix
 code --install-extension ./dist/pinpoint.vsix
 ```
 
-Restart VS Code, open the ShopZero checkout after running the quickstart, then choose **Pinpoint: Open Case**. Use **Pinpoint: Jump to Bug** to open the first suspect. CI also supplies the tested CLI tarball and VSIX in the `pinpoint-0.1.0` artifact. [Extension guide](packages/vscode/README.md)
+Restart VS Code, open the ShopZero checkout after running the quickstart, then choose **Pinpoint: Open Case**. Use **Pinpoint: Jump to Bug** to open the first suspect. CI also supplies the tested CLI tarball and VSIX in the `pinpoint-0.1.1` artifact. [Extension guide](packages/vscode/README.md)
 
 ### Dashboard demo
 
