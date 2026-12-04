@@ -66,7 +66,7 @@ describe('splitHunks / joinHunks', () => {
         execFileSync('git', ['apply', '--check', '-'], { cwd: repo, input: patch }),
       ).not.toThrow();
     }
-  });
+  }, 30_000); // one git process per subset: slow on Windows when the machine is busy
 
   it('renumbers the new-side start of a hunk when an earlier hunk of its file is left out', () => {
     const [first, second] = splitHunks(diff);

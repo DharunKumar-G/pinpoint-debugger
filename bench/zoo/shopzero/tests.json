@@ -1,0 +1,216 @@
+[
+  {
+    "name": "lists the products",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": 200,
+        "expect": [
+          {
+            "id": "p1"
+          },
+          {
+            "id": "p2"
+          },
+          {
+            "id": "p3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "checks out a normal cart",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "status": 201,
+        "binds": {
+          "cart": "cartId"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/cart/{{cart}}/items",
+        "body": {
+          "productId": "p1",
+          "qty": 2
+        },
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "body": {
+          "cartId": "{{cart}}"
+        },
+        "status": 200,
+        "expect": {
+          "orderId": "o1",
+          "total": 998
+        }
+      }
+    ]
+  },
+  {
+    "name": "changes a quantity and checks out",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "status": 201,
+        "binds": {
+          "cart": "cartId"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/cart/{{cart}}/items",
+        "body": {
+          "productId": "p2",
+          "qty": 1
+        },
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/cart/{{cart}}/items",
+        "body": {
+          "productId": "p3",
+          "qty": 1
+        },
+        "status": 200
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/cart/{{cart}}/items/p2",
+        "body": {
+          "qty": 3
+        },
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "body": {
+          "cartId": "{{cart}}"
+        },
+        "status": 200,
+        "expect": {
+          "total": 2896
+        }
+      }
+    ]
+  },
+  {
+    "name": "rejects a cart with no items",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "status": 201,
+        "binds": {
+          "cart": "cartId"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "body": {
+          "cartId": "{{cart}}"
+        },
+        "status": 400,
+        "expect": {
+          "error": "EMPTY_CART"
+        }
+      }
+    ]
+  },
+  {
+    "name": "rejects a quantity change for an item not in the cart",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "status": 201,
+        "binds": {
+          "cart": "cartId"
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/cart/{{cart}}/items/p1",
+        "body": {
+          "qty": 0
+        },
+        "status": 404
+      }
+    ]
+  },
+  {
+    "name": "signs in and reads an own order",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "buyer@shopzero.test",
+          "password": "shopzero-buyer-7"
+        },
+        "status": 200,
+        "binds": {
+          "token": "token"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "status": 201,
+        "binds": {
+          "cart": "cartId"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/cart/{{cart}}/items",
+        "body": {
+          "productId": "p2",
+          "qty": 1
+        },
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "body": {
+          "cartId": "{{cart}}"
+        },
+        "headers": {
+          "authorization": "Bearer {{token}}"
+        },
+        "status": 200,
+        "binds": {
+          "order": "orderId"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/orders/{{order}}",
+        "headers": {
+          "authorization": "Bearer {{token}}"
+        },
+        "status": 200,
+        "expect": {
+          "orderId": "o1"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/orders/{{order}}",
+        "status": 401
+      }
+    ]
+  }
+]

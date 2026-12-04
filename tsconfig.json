@@ -10,6 +10,7 @@
     "demo/*/test",
     "e2e",
     "bench/src",
+    "bench/vitest.config.ts",
     "bench/test",
     "bench/zoo/*/src",
     "bench/zoo/*/sessions"

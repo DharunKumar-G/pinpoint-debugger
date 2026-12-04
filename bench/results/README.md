@@ -23,3 +23,28 @@ Each crash bug’s recorded session is replayed against its app and shrunk (delt
 ![E1: shrinking: e1-steps](e1-steps.svg)
 
 ![E1: shrinking: e1-replays](e1-replays.svg)
+
+## E2: localization
+
+Where each variant ranks the faulty line of every crash (the rank counts tied lines against the ranking; EXAM is that rank over the app’s executable statement lines). a: the app’s own passing HTTP tests plus the recorded failing session, plain Ochiai. b: the shrink runs, plain Ochiai. c: Pinpoint’s ranking (crash stack, crash line, Ochiai, guards as a tie-break). d: claude-opus-5-5 given every source file and the failure signature, asked for five file:line suspects (cassette `bench/cassettes/e2.json`). The model sees the code as it runs without `--fixed`: the fixed-mode branches, flags and the lines they leave empty are cut, and its line numbers are mapped back to the files; a bare file name counts when one app file ends with it.
+
+| Bug | Executable lines | a: app tests + session, Ochiai | b: shrink runs, Ochiai | c: Pinpoint | d: model, source only |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| booking/double-cancel | 146 | 28 | 23 | 1 | 1 |
+| booking/empty-room-overlap | 146 | 47 | 4 | 1 | 1 |
+| booking/move-to-new-room | 146 | 27 | 18 | 5 | 1 |
+| notes/export-no-tags | 160 | 50 | 14 | 1 | 2 |
+| notes/search-no-query | 160 | 51 | 19 | 11 | 1 |
+| polls/results-no-votes | 115 | 45 | 30 | 1 | 1 |
+| polls/vote-closed-poll | 115 | 41 | 56 | 1 | 2 |
+| shopzero/qty-zero-checkout | 198 | 45 | 10 | 1 | 1 |
+| tasks/bad-due-date | 143 | 14 | 9 | 1 | 1 |
+| tasks/page-size-zero | 143 | 52 | 31 | 1 | 2 |
+| tasks/title-not-string | 143 | 15 | 20 | 1 | 1 |
+| **Top 1** | | 0 | 0 | 9 | 8 |
+| **Top 5** | | 0 | 1 | 10 | 11 |
+| **Mean EXAM** | | 26.1 % | 15.7 % | 1.5 % | 0.9 % |
+
+![E2: localization: e2-hits](e2-hits.svg)
+
+![E2: localization: e2-exam](e2-exam.svg)

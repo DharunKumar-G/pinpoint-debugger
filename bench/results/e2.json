@@ -1,0 +1,299 @@
+{
+  "booking/double-cancel": {
+    "a": {
+      "exam": 0.1917808219178082,
+      "rank": 28,
+      "top1": false,
+      "top5": false
+    },
+    "b": {
+      "exam": 0.15753424657534246,
+      "rank": 23,
+      "top1": false,
+      "top5": false
+    },
+    "c": {
+      "exam": 0.00684931506849315,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "d": {
+      "exam": 0.00684931506849315,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "executable": 146
+  },
+  "booking/empty-room-overlap": {
+    "a": {
+      "exam": 0.3219178082191781,
+      "rank": 47,
+      "top1": false,
+      "top5": false
+    },
+    "b": {
+      "exam": 0.0273972602739726,
+      "rank": 4,
+      "top1": false,
+      "top5": true
+    },
+    "c": {
+      "exam": 0.00684931506849315,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "d": {
+      "exam": 0.00684931506849315,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "executable": 146
+  },
+  "booking/move-to-new-room": {
+    "a": {
+      "exam": 0.18493150684931506,
+      "rank": 27,
+      "top1": false,
+      "top5": false
+    },
+    "b": {
+      "exam": 0.1232876712328767,
+      "rank": 18,
+      "top1": false,
+      "top5": false
+    },
+    "c": {
+      "exam": 0.03424657534246575,
+      "rank": 5,
+      "top1": false,
+      "top5": true
+    },
+    "d": {
+      "exam": 0.00684931506849315,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "executable": 146
+  },
+  "notes/export-no-tags": {
+    "a": {
+      "exam": 0.3125,
+      "rank": 50,
+      "top1": false,
+      "top5": false
+    },
+    "b": {
+      "exam": 0.0875,
+      "rank": 14,
+      "top1": false,
+      "top5": false
+    },
+    "c": {
+      "exam": 0.00625,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "d": {
+      "exam": 0.0125,
+      "rank": 2,
+      "top1": false,
+      "top5": true
+    },
+    "executable": 160
+  },
+  "notes/search-no-query": {
+    "a": {
+      "exam": 0.31875,
+      "rank": 51,
+      "top1": false,
+      "top5": false
+    },
+    "b": {
+      "exam": 0.11875,
+      "rank": 19,
+      "top1": false,
+      "top5": false
+    },
+    "c": {
+      "exam": 0.06875,
+      "rank": 11,
+      "top1": false,
+      "top5": false
+    },
+    "d": {
+      "exam": 0.00625,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "executable": 160
+  },
+  "polls/results-no-votes": {
+    "a": {
+      "exam": 0.391304347826087,
+      "rank": 45,
+      "top1": false,
+      "top5": false
+    },
+    "b": {
+      "exam": 0.2608695652173913,
+      "rank": 30,
+      "top1": false,
+      "top5": false
+    },
+    "c": {
+      "exam": 0.008695652173913044,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "d": {
+      "exam": 0.008695652173913044,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "executable": 115
+  },
+  "polls/vote-closed-poll": {
+    "a": {
+      "exam": 0.3565217391304348,
+      "rank": 41,
+      "top1": false,
+      "top5": false
+    },
+    "b": {
+      "exam": 0.48695652173913045,
+      "rank": 56,
+      "top1": false,
+      "top5": false
+    },
+    "c": {
+      "exam": 0.008695652173913044,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "d": {
+      "exam": 0.017391304347826087,
+      "rank": 2,
+      "top1": false,
+      "top5": true
+    },
+    "executable": 115
+  },
+  "shopzero/qty-zero-checkout": {
+    "a": {
+      "exam": 0.22727272727272727,
+      "rank": 45,
+      "top1": false,
+      "top5": false
+    },
+    "b": {
+      "exam": 0.050505050505050504,
+      "rank": 10,
+      "top1": false,
+      "top5": false
+    },
+    "c": {
+      "exam": 0.005050505050505051,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "d": {
+      "exam": 0.005050505050505051,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "executable": 198
+  },
+  "tasks/bad-due-date": {
+    "a": {
+      "exam": 0.0979020979020979,
+      "rank": 14,
+      "top1": false,
+      "top5": false
+    },
+    "b": {
+      "exam": 0.06293706293706294,
+      "rank": 9,
+      "top1": false,
+      "top5": false
+    },
+    "c": {
+      "exam": 0.006993006993006993,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "d": {
+      "exam": 0.006993006993006993,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "executable": 143
+  },
+  "tasks/page-size-zero": {
+    "a": {
+      "exam": 0.36363636363636365,
+      "rank": 52,
+      "top1": false,
+      "top5": false
+    },
+    "b": {
+      "exam": 0.21678321678321677,
+      "rank": 31,
+      "top1": false,
+      "top5": false
+    },
+    "c": {
+      "exam": 0.006993006993006993,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "d": {
+      "exam": 0.013986013986013986,
+      "rank": 2,
+      "top1": false,
+      "top5": true
+    },
+    "executable": 143
+  },
+  "tasks/title-not-string": {
+    "a": {
+      "exam": 0.1048951048951049,
+      "rank": 15,
+      "top1": false,
+      "top5": false
+    },
+    "b": {
+      "exam": 0.13986013986013987,
+      "rank": 20,
+      "top1": false,
+      "top5": false
+    },
+    "c": {
+      "exam": 0.006993006993006993,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "d": {
+      "exam": 0.006993006993006993,
+      "rank": 1,
+      "top1": true,
+      "top5": true
+    },
+    "executable": 143
+  }
+}

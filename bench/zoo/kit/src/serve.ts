@@ -1,5 +1,5 @@
 // What the zoo apps share: the error type, the error handler, listening on 127.0.0.1 and the
-// command line (`--test-mode`, `--record`, `--fixed`, `--port`, `--cases`), as in ShopZero.
+// command line (test mode, recording, port, cases folder), as in ShopZero.
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { join, resolve } from 'node:path';
