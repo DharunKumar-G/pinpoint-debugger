@@ -60,10 +60,18 @@ The regex guard disagreed with four safe labels and missed one vulnerable label.
 
 ![Guard precision, recall and false-positive rate](../bench/results/e4-guards.svg)
 
+## A trial on an outside project
+
+After release, the published package (`pinpoint-debugger@0.1.0`) ran on [pass_gen](https://github.com/harishb2006/pass_gen), a small React and Vite password generator that Pinpoint's authors did not write. The app has no server, so only the guards applied. Through the MCP server, `check_imports` and `check_regex` reported nothing, which was correct: its packages exist and it has no regexes.
+
+The crypto guard also reported nothing, which was wrong. The generator builds each password with `Math.random()`, which is predictable. The rule flagged `Math.random()` only when its value went straight into a variable with a secret-like name. Here it passed through `randomIndex` and `generated` before reaching `setPassword(generated)`. Version 0.1.1 follows the value through assignments and collections within the function, and flags it when it reaches a secret-named variable, call or function return. Test fixtures keep ordinary uses, such as picking a colour or an animation step, unflagged. On the same project, 0.1.1 reports `client/src/components/Passgenerator.jsx:31`.
+
+This is one small project, checked by guards only, and the rule changed after its miss was seen. It shows that the rule had a gap, not how often such gaps occur. Version 0.1.1 also lets the dashboard show guard findings for projects without recorded failures, so it opens on this project's checks.
+
 ## Validity and next steps
 
 Early localization prompts exposed fixed-mode branches and then their locations through blank lines. The scored model view removes those clues and maps returned lines back to the source. Repair prompts use separate release copies without fixed-mode branches. The E2 and E3 results describe these corrected inputs. The small planted zoo, partial Opus coverage, four positive package labels and timing-sensitive regex checks limit generalisation. Gate success establishes the properties exercised by the checks. Broader specifications could reject a patch that passed here.
 
 E5 proposes a counterbalanced within-subject study with 6–10 developers. Its primary outcome is time to a verified fix, capped at 15 minutes per task. No participant results are available. [Study protocol](../bench/e5/PROTOCOL.md)
 
-Future work includes evaluating production incidents, learning dynamic invariants from passing runs, investigating why-slicing for explanations, and evaluating batch-GCD as an additional cryptographic check.
+Future work includes running the full pipeline on outside Express applications, evaluating production incidents, learning dynamic invariants from passing runs, investigating why-slicing for explanations, and evaluating batch-GCD as an additional cryptographic check.
