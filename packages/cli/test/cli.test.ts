@@ -107,6 +107,12 @@ describe('pinpoint CLI', () => {
     expect(out().trim()).toMatch(/repro\.test\.ts$/);
   });
 
+  it('prints --help to stdout successfully', async () => {
+    expect(await main(['--help'], io)).toBe(0);
+    expect(out()).toMatch(/^usage: pinpoint/);
+    expect(err()).toBe('');
+  });
+
   it('rejects unknown commands with usage', async () => {
     expect(await main(['nope'], io)).toBe(2);
     expect(err()).toMatch(

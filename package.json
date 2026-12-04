@@ -7,6 +7,9 @@
   },
   "packageManager": "pnpm@12.25.1",
   "scripts": {
+    "build:release": "node scripts/build-release.mjs",
+    "test:release": "node --import tsx scripts/test-release.mjs",
+    "quickstart": "tsx scripts/quickstart.ts",
     "check": "biome check . && tsc -p tsconfig.json --noEmit && vitest run",
     "demo": "tsx demo/shopzero/src/main.ts --test-mode",
     "bench": "tsx bench/src/cli.ts",
@@ -17,7 +20,6 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@modelcontextprotocol/sdk": "1.32.2",
-    "@pinpoint/cli": "workspace:*",
     "@pinpoint/core": "workspace:*",
     "@pinpoint/demo-shopzero": "workspace:*",
     "@pinpoint/explore": "workspace:*",
@@ -34,6 +36,7 @@
     "@playwright/test": "1.65.2",
     "@types/node": "26.6.11",
     "playwright": "1.65.2",
+    "tsup": "9.0.0",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
     "vitest": "5.1.2"

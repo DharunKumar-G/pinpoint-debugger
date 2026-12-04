@@ -859,3 +859,23 @@ entries:
           Sources include trim, glob-parent, trim-newlines, color-string, normalize-url,
           hosted-git-info, ws, ansi-regex, path-parse and ms. The handoff records the independent
           timing check. Baseline has 30 vulnerable and 32 safe labels. See bench/e4-review.md.
+
+  - id: cli-distribution
+    technique: Bundle workspace TypeScript modules into the npm CLI and MCP entry point
+    used_by: [packages/cli, "Phase 5"]
+    decision: use
+    candidates:
+      - name: tsup
+        package: "npm:tsup@9.0.0"
+        url: https://github.com/egoist/tsup
+        license: MIT
+        license_checked: true
+    decision_reason: >-
+      tsup inlines Pinpoint workspace modules while registry packages retain their installed
+      layout. Runtime lookup paths for the dashboard, recorder and popular-package list are
+      preserved. Playwright is optional. The CLI subcommand mcp serves the same distribution.
+    status: adopted
+    spike_log:
+      - date: 2026-12-04
+        tried: Read the installed LICENSE, packed the bundle and installed it in a temporary project.
+        result: HTTP shrink and MCP tool discovery worked with optional dependencies omitted.

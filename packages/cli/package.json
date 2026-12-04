@@ -1,11 +1,33 @@
 {
-  "name": "@pinpoint/cli",
-  "private": true,
+  "name": "pinpoint-debugger",
+  "version": "0.1.0",
+  "description": "Record, shrink and localize failing sessions, verify repairs and expose debugging tools over MCP.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DharunKumar-G/pinpoint-debugger.git",
+    "directory": "packages/cli"
+  },
   "type": "module",
-  "exports": {
-    ".": "./src/main.ts"
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "pinpoint": "dist/dist/lib/bin/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepublishOnly": "node -e \"throw Error('Publish the built distribution with npm publish ./dist --access public')\""
   },
   "dependencies": {
+    "zod": "4.6.7"
+  },
+  "optionalDependencies": {
+    "playwright": "1.65.2"
+  },
+  "devDependencies": {
     "@pinpoint/core": "workspace:*",
     "@pinpoint/dashboard": "workspace:*",
     "@pinpoint/explore": "workspace:*",
@@ -16,9 +38,12 @@
     "@pinpoint/replay": "workspace:*",
     "@pinpoint/report": "workspace:*",
     "@pinpoint/shrink": "workspace:*",
-    "zod": "4.6.7"
-  },
-  "devDependencies": {
     "@pinpoint/recorder": "workspace:*"
+  },
+  "exports": {
+    ".": "./src/main.ts"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -22,6 +22,16 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm check
+      - if: runner.os == 'Linux'
+        name: Build the npm distribution
+        run: pnpm build:release
+      - if: runner.os == 'Linux'
+        name: Populate npm cache for the offline install test
+        run: |
+          npm pack ./packages/cli/dist --pack-destination "$RUNNER_TEMP"
+          npm install --prefix "$RUNNER_TEMP/release-deps" --omit=optional --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/pinpoint-debugger-0.1.0.tgz"
+      - if: runner.os == 'Linux'
+        run: npm run test:release
 
   e2e:
     strategy:

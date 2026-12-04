@@ -107,6 +107,10 @@ export async function main(argv: readonly string[], io: CliIO): Promise<number> 
   const store = openCaseStore(join(io.cwd, '.pinpoint'));
   try {
     switch (command) {
+      case '--help':
+        parse(args, {}, 0);
+        io.stdout.write(`${USAGE}\n`);
+        return 0;
       case 'cases':
         parse(args, {}, 0);
         return await casesCommand(store, io);
