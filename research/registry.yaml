@@ -558,8 +558,8 @@ entries:
         url: https://github.com/Spracks/PackageHallucination
         kind: official
         language: Python and JSON data
-        license: MIT (README statement; read the LICENSE file before copying)
-        license_checked: false
+        license: README states MIT; repository has no LICENSE file
+        license_checked: true
         notes: >-
           Public: prompt datasets per language (Data/Python, Data/JavaScript) and the master lists of valid package
           names. Not public: the list of hallucinated names; the README says verified researchers can request it.
@@ -579,13 +579,16 @@ entries:
     decision: reimplement
     decision_reason: >-
       Checks run in TypeScript inside our guard and must also cover hallucinated APIs. Port slopcheck's heuristics with
-      attribution, evaluate on the paper's prompts, and email the authors for the names list.
+      attribution. E4 uses independent prompts and dated npm registry snapshots for labels.
       Socket reports that nearly half of hallucinated names are six or more edits from any real package,
       so registry existence and package age matter more than typo distance.
     fallback: Registry existence and age checks only.
     status: reimplemented
     popular_list: "packages/guards/data/popular-npm.json: top 1000 of npm-high-impact 1.13.0 lib/top-download.js (MIT, Titus Wormer), fetched 2026-12-03"
     spike_log:
+      - date: 2026-12-04
+        tried: Checked the paper repository for a license file during E4 data collection.
+        result: No LICENSE file found per the Phase 4 handoff. No prompts or datasets vendored.
       - date: 2026-12-03
         tried: Downloaded the slopcheck 0.6.1 wheel (pip download --no-deps, not installed) and read LICENSE, detect.py and registries.py
         command: python -m pip download --no-deps slopcheck==0.6.1 -d third_party/_spikes/package-hallucination/dl
@@ -840,3 +843,19 @@ entries:
       BugsJS was read only for the kinds of bugs to seed (missing-value crashes, bad input parsing, state after
       deletion); no code or data from it is used, so its license does not matter here.
     status: adopted
+
+  - id: redos-corpus
+    technique: Evaluate the regex guard against labelled expressions
+    used_by: [bench, "Phase 4 E4"]
+    decision: reimplement
+    decision_reason: >-
+      E4 uses short expression quotations from ten npm packages, OWASP examples and constructed
+      shapes. Each item in bench/data/redos.json records its source and label.
+    status: adopted
+    spike_log:
+      - date: 2026-12-04
+        tried: Collected release pairs from unpkg and examples from OWASP's ReDoS page.
+        result: >-
+          Sources include trim, glob-parent, trim-newlines, color-string, normalize-url,
+          hosted-git-info, ws, ansi-regex, path-parse and ms. The handoff records the independent
+          timing check. Baseline has 30 vulnerable and 32 safe labels. See bench/e4-review.md.

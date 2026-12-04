@@ -220,9 +220,11 @@ package.json          "bench": "tsx bench/src/main.ts"; .github/workflows/ci.yml
 **Produces:** `bench/data/packages.json` (`{ name, source: 'master-list' | 'model', label: 'real' | 'hallucinated' }[]`), `bench/data/redos.json` (`{ id, pattern, flags, label: 'vulnerable' | 'safe', source }[]`), `bench/data/registry/` (recorded packuments), `bench/cassettes/e4.json`; `bench/src/experiments/e4.ts` -> precision, recall, false-positive rate per guard (package: a finding of severity >= medium counts as flagged; ReDoS: a `redos` finding counts).
 
 **Steps:**
-- [ ] Step 1: `/reuse-first package-hallucination` (data only: read the PackageHallucination repo's LICENSE before taking the master list and prompts; record it) and collect 30 + 30 regexes with sources.
-- [ ] Step 2: failing tests `bench/test/e4.test.ts`: metrics on a hand-labelled 6-item set; the run reads only `bench/data/registry/` (a fetch spy is never called).
-- [ ] Step 3: record the cassette and registry answers (the only step with network), run E4, commit `feat(bench): E4 guard precision and recall [P4.6]`.
+- [x] Step 1: `/reuse-first package-hallucination` (data only: read the PackageHallucination repo's LICENSE before taking the master list and prompts; record it) and collect 30 + 30 regexes with sources.
+- [x] Step 2: failing tests `bench/test/e4.test.ts`: metrics on a hand-labelled 6-item set; the run reads only `bench/data/registry/` (a fetch spy is never called).
+- [x] Step 3: record the cassette and registry answers (the only step with network), run E4, commit `feat(bench): E4 guard precision and recall [P4.6]`.
+
+> 2026-12-04: The data, offline tests and E4 replay are complete. Independent prompts and the recorded registry-existence label produced four package positives. Reviewed all six package findings against their actual messages and documented the four disputed regex labels and one miss in [the review](../../bench/e4-review.md). No relabels. Regex timings are machine-dependent. Independent adjudication of those four disagreements remains open.
 
 ### Task 12: E5 protocol and gate M4 [P4.6, part 6]
 
