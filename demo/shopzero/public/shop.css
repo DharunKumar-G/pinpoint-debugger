@@ -260,7 +260,11 @@ aside {
   align-items: center;
 }
 #cart li {
+  align-items: end;
   padding-block: 0.9rem;
+}
+#cart li > span {
+  padding-bottom: 0.55rem;
 }
 #cart label {
   color: #45564a;

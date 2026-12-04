@@ -4,6 +4,8 @@ const cartEl = document.getElementById('cart');
 const cartEmptyEl = document.getElementById('cart-empty');
 const checkoutButton = document.querySelector('[data-testid="checkout-button"]');
 const productNames = new Map();
+const prices = new Map();
+const subtotal = document.getElementById('subtotal');
 /** productId -> the quantity input of that cart line */
 const quantityInputs = new Map();
 let cartId;
@@ -52,7 +54,9 @@ function cartLine(productId) {
     }
   });
 
-  row.append(label, qty);
+  const quantity = document.createElement('label');
+  quantity.append('Quantity', qty);
+  row.append(label, quantity);
   cartEl.append(row);
   quantityInputs.set(productId, qty);
   return qty;
@@ -72,23 +76,35 @@ function showCart(cart) {
     if (input !== document.activeElement) input.value = String(item.qty);
   }
   cartEmptyEl.hidden = cart.items.length > 0;
+  subtotal.textContent = money(
+    cart.items.reduce((sum, item) => sum + (prices.get(item.productId) ?? 0) * item.qty, 0),
+  );
 }
 
 async function newCart() {
   ({ cartId } = await api('POST', '/api/cart'));
   showCart({ items: [] });
-  setStatus(`Cart ${cartId} ready`);
 }
 
 function renderProduct(product) {
   productNames.set(product.id, product.name);
+  prices.set(product.id, product.price);
   const row = document.createElement('li');
-  const label = document.createElement('span');
-  label.textContent = `${product.name} · ${money(product.price)}`;
+  const art = document.createElement('div');
+  art.classList.add('art', product.id);
+  art.setAttribute('aria-hidden', 'true');
+  art.append(document.createElement('i'));
+  const info = document.createElement('div');
+  info.className = 'product-info';
+  const label = document.createElement('strong');
+  label.textContent = product.name;
+  const price = document.createElement('span');
+  price.textContent = money(product.price);
 
   const add = document.createElement('button');
   add.type = 'button';
   add.textContent = 'Add';
+  add.setAttribute('aria-label', `Add ${product.name}`);
   add.dataset.testid = `add-${product.id}`;
   add.addEventListener('click', async () => {
     try {
@@ -99,7 +115,8 @@ function renderProduct(product) {
     }
   });
 
-  row.append(label, add);
+  info.append(label, price, add);
+  row.append(art, info);
   return row;
 }
 
@@ -131,6 +148,7 @@ try {
   const products = await api('GET', '/api/products');
   productsEl.append(...products.map(renderProduct));
   await newCart();
+  setStatus('Cart ready');
 } catch (error) {
   setStatus(`Could not load the shop: ${error.message}`, true);
 }

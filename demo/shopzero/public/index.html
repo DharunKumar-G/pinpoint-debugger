@@ -3,61 +3,33 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ShopZero</title>
-    <style>
-      :root {
-        color-scheme: light dark;
-        font-family: system-ui, sans-serif;
-      }
-      body {
-        max-width: 36rem;
-        margin: 2rem auto;
-        padding: 0 1rem;
-      }
-      ul {
-        list-style: none;
-        padding: 0;
-      }
-      li {
-        display: flex;
-        gap: 0.75rem;
-        align-items: center;
-        padding: 0.5rem 0;
-        border-bottom: 1px solid #8884;
-      }
-      li span {
-        flex: 1;
-      }
-      input {
-        width: 4rem;
-      }
-      form input {
-        width: 10rem;
-      }
-      [data-state='error'] {
-        color: #c62828;
-      }
-    </style>
+    <title>ShopZero · Desk collection</title>
+    <link rel="stylesheet" href="/shop.css" />
   </head>
   <body>
+    <header class="masthead">
+      <div class="bar">
+        <a class="brand" href="/">ShopZero<span aria-hidden="true">.</span></a>
+          <form data-testid="login-form" aria-label="Sign in">
+            <label>Email<input type="email" autocomplete="username" data-testid="login-email" /></label>
+            <label>Password<input type="password" autocomplete="current-password" data-testid="login-password" /></label>
+            <button type="submit" data-testid="login-button">Sign in</button>
+          </form>
+      </div>
+    </header>
     <main>
-      <h1>ShopZero</h1>
-      <form data-testid="login-form" aria-label="Sign in">
-        <input type="email" data-testid="login-email" aria-label="Email" placeholder="Email" />
-        <input
-          type="password"
-          data-testid="login-password"
-          aria-label="Password"
-          placeholder="Password"
-        />
-        <button type="submit" data-testid="login-button">Sign in</button>
-      </form>
-      <ul id="products" aria-label="Products"></ul>
-      <h2>Cart</h2>
-      <ul id="cart" aria-label="Cart"></ul>
-      <p id="cart-empty">Your cart is empty.</p>
-      <button type="button" data-testid="checkout-button">Checkout</button>
-      <p data-testid="status" role="status" aria-live="polite">Loading…</p>
+      <section aria-labelledby="collection">
+        <h1 id="collection">Desk collection</h1>
+        <ul id="products" aria-label="Products"></ul>
+      </section>
+      <aside aria-labelledby="cart-title">
+        <h2 id="cart-title">Your cart</h2>
+        <ul id="cart" aria-label="Cart"></ul>
+        <p id="cart-empty">Add a product to start your order.</p>
+        <div class="subtotal"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+        <button type="button" data-testid="checkout-button">Checkout</button>
+        <p data-testid="status" role="status" aria-live="polite">Loading shop…</p>
+      </aside>
     </main>
     <script type="module" src="/app.js"></script>
   </body>
