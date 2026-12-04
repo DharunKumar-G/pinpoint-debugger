@@ -1,6 +1,6 @@
 {
   "booking/double-cancel": {
-    "durationMs": 2135,
+    "durationMs": 485,
     "keepsTrigger": true,
     "replays": 57,
     "requested": 150,
@@ -8,7 +8,7 @@
     "stepsBefore": 72
   },
   "booking/empty-room-overlap": {
-    "durationMs": 1220,
+    "durationMs": 308,
     "keepsTrigger": true,
     "replays": 48,
     "requested": 67,
@@ -16,7 +16,7 @@
     "stepsBefore": 59
   },
   "booking/move-to-new-room": {
-    "durationMs": 1516,
+    "durationMs": 358,
     "keepsTrigger": true,
     "replays": 55,
     "requested": 111,
@@ -24,7 +24,7 @@
     "stepsBefore": 61
   },
   "notes/export-no-tags": {
-    "durationMs": 765,
+    "durationMs": 175,
     "keepsTrigger": true,
     "replays": 22,
     "requested": 44,
@@ -32,7 +32,7 @@
     "stepsBefore": 55
   },
   "notes/search-no-query": {
-    "durationMs": 855,
+    "durationMs": 238,
     "keepsTrigger": true,
     "replays": 16,
     "requested": 40,
@@ -40,7 +40,7 @@
     "stepsBefore": 70
   },
   "polls/results-no-votes": {
-    "durationMs": 814,
+    "durationMs": 304,
     "keepsTrigger": true,
     "replays": 24,
     "requested": 58,
@@ -48,7 +48,7 @@
     "stepsBefore": 47
   },
   "polls/vote-closed-poll": {
-    "durationMs": 2706,
+    "durationMs": 566,
     "keepsTrigger": true,
     "replays": 60,
     "requested": 223,
@@ -56,7 +56,7 @@
     "stepsBefore": 72
   },
   "shopzero/qty-zero-checkout": {
-    "durationMs": 1573,
+    "durationMs": 361,
     "keepsTrigger": true,
     "replays": 29,
     "requested": 59,
@@ -64,7 +64,7 @@
     "stepsBefore": 44
   },
   "tasks/bad-due-date": {
-    "durationMs": 1422,
+    "durationMs": 348,
     "keepsTrigger": true,
     "replays": 25,
     "requested": 71,
@@ -72,7 +72,7 @@
     "stepsBefore": 56
   },
   "tasks/page-size-zero": {
-    "durationMs": 592,
+    "durationMs": 160,
     "keepsTrigger": true,
     "replays": 18,
     "requested": 28,
@@ -80,7 +80,7 @@
     "stepsBefore": 53
   },
   "tasks/title-not-string": {
-    "durationMs": 973,
+    "durationMs": 256,
     "keepsTrigger": true,
     "replays": 23,
     "requested": 47,

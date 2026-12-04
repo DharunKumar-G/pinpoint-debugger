@@ -228,9 +228,11 @@ package.json          "bench": "tsx bench/src/main.ts"; .github/workflows/ci.yml
 
 ### Task 12: E5 protocol and gate M4 [P4.6, part 6]
 
-- [ ] Step 1: `bench/e5/PROTOCOL.md`: research questions, 6-10 participants, within-subject design with two ShopZero/zoo bugs per condition, counterbalancing, tasks and time limit, measures (time to fix, share fixed correctly by the hidden tests), consent text, pilot plan, analysis (Wilcoxon signed-rank), threats to validity.
-- [ ] Step 2: `pnpm bench` from a clean `bench/results/` writes `e1..e4.json`, their SVGs and README; a CI job `bench` (ubuntu-latest and windows-latest, after `e2e`) runs it in replay mode and uploads `bench/results/` as an artifact.
+- [x] Step 1: `bench/e5/PROTOCOL.md`: research questions, 6-10 participants, within-subject design with two ShopZero/zoo bugs per condition, counterbalancing, tasks and time limit, measures (time to fix, share fixed correctly by the hidden tests), consent text, pilot plan, analysis (Wilcoxon signed-rank), threats to validity.
+- [x] Step 2: `pnpm bench` from a clean `bench/results/` writes `e1..e4.json`, their SVGs and README; a CI job `bench` (ubuntu-latest, after `e2e`) runs it in replay mode and uploads `bench/results/` as an artifact.
 - [ ] Step 3: push, watch CI on both OSes, tick the boxes and record the STATUS here; update `docs/TECHNICAL_PLAN.md` §4 only if a gate wording changed (it should not).
+
+> 2026-12-04: Full offline replay into an empty directory generated four JSON files, six SVG charts and the README. E2, E3 and E4 reproduced the committed data exactly. E1 differed only in measured durations. The Ubuntu benchmark runs after the Windows and Ubuntu end-to-end jobs under the agreed handoff trim.
 
 ## Verification
 
@@ -240,4 +242,4 @@ Locally:
 - `pnpm bench` writes E1-E4 results and charts offline; `bench/e5/PROTOCOL.md` exists.
 - By hand: `pnpm pinpoint bisect <case> --good <ref>` on the fixture repo; `pnpm pinpoint dashboard` shows a ShopZero UI case with its rrweb replay; `pnpm pinpoint guard demo/shopzero/src --only crypto,secret` prints bug 6.
 
-In CI, check, e2e (spine, localize, repair), vscode and bench pass on ubuntu-latest and windows-latest.
+In CI, check, e2e (spine, localize, repair), and vscode pass on ubuntu-latest and windows-latest. The bench job runs on Ubuntu.

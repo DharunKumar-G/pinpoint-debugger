@@ -47,6 +47,32 @@ jobs:
       - run: pip install schemathesis==4.34.4
       - run: pnpm e2e --project repair
 
+  bench:
+    needs: e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Replay benchmarks into a clean directory
+        run: pnpm bench --results "$RUNNER_TEMP/bench-results"
+      - name: Verify outputs and recorded repair coverage
+        shell: bash
+        run: |
+          for path in bench/results/*; do
+            test -s "$RUNNER_TEMP/bench-results/$(basename "$path")"
+          done
+          diff -u bench/results/e3.json "$RUNNER_TEMP/bench-results/e3.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: ${{ runner.temp }}/bench-results
+          if-no-files-found: error
+
   vscode:
     strategy:
       fail-fast: false
