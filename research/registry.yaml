@@ -422,8 +422,21 @@ entries:
         license_checked: true
         notes: Records DOM mutations for visual replay. Phase 1 uses our own small semantic recorder for steps.
     decision: use
-    status: candidate
-    spike_log: []
+    decision_reason: >-
+      An npm dependency of @pinpoint/recorder, pinned. dist/rrweb.umd.min.cjs is self-contained (no requires,
+      sets window.rrweb with record and Replayer), so the recorder serves it as /__pinpoint/rrweb.js and the
+      dashboard serves the same file plus dist/style.css. The package's exports map only exposes "." and
+      style.css, so the bundle path is resolved next to require.resolve('rrweb').
+    version: 2.3.1
+    status: adopted
+    spike_log:
+      - date: 2026-12-04
+        tried: Installed rrweb 2.3.1 (published 2026-12-01, MIT) and recorded a ShopZero login-and-checkout session in Chromium
+        command: pnpm test packages/recorder/test/rrweb.test.ts
+        result: >-
+          rrweb.json holds a full snapshot (type 2) and incremental events (type 3). With maskInputOptions.password
+          the typed demo password never appears; the recorder also drops any event that carries a secret value
+          seen in the session's request bodies or secret-field fills.
 
   - id: restful-fuzzing
     technique: Stateful OpenAPI fuzzing that chains requests and shrinks failures

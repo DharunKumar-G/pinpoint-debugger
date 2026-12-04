@@ -14,7 +14,9 @@ import {
   UiStepSchema,
 } from '@pinpoint/core';
 import type { ErrorRequestHandler, Request, RequestHandler, Response } from 'express';
+import { z } from 'zod';
 import { coverageSession } from './coverage';
+import { rrwebAssets, secretValues, withoutSecrets } from './rrweb';
 import { isUiStep, SessionLog } from './session-log';
 import { type RecordedHttp, templatize } from './templatize';
 
@@ -22,6 +24,12 @@ import { type RecordedHttp, templatize } from './templatize';
 const RECORDER_SCRIPT = fileURLToPath(new URL('../browser/recorder.js', import.meta.url));
 /** What the browser recorder posts to /__pinpoint/ui-events. */
 const UiEventSchema = UiStepSchema.pick({ action: true, target: true, value: true });
+/** What the browser recorder posts to /__pinpoint/rrweb-events: a batch of rrweb events. */
+const RrwebBatchSchema = z.object({
+  events: z.array(z.object({ type: z.number() }).passthrough()),
+});
+/** Events kept per session; a session past this stops recording visually (steps go on). */
+const MAX_RRWEB_EVENTS = 20_000;
 
 export type RecorderOptions = {
   store: CaseStore;
@@ -53,6 +61,8 @@ export function pinpointRecorder(opts: RecorderOptions): Recorder {
   const shouldRecord = opts.shouldRecord ?? ((path: string) => path.startsWith('/api/'));
   const sessions = new SessionLog();
   const failures = new WeakMap<Request, FailureSignature>();
+  /** Session id -> rrweb events posted by the browser recorder (test mode only). */
+  const rrwebEvents = new Map<string, unknown[]>();
   let lastFailure: FailureSignature | undefined;
   // Signature hash -> crash sites of the latest failure with it. Kept across resets: a replay
   // resets the app first, and the sites are asked for after shrinking, not during a run.
@@ -78,7 +88,11 @@ export function pinpointRecorder(opts: RecorderOptions): Recorder {
       deps,
       failure,
     };
-    await opts.store.create(trace, failure);
+    const handle = await opts.store.create(trace, failure);
+    const events = rrwebEvents.get(sessionId);
+    if (events !== undefined && events.length > 0) {
+      await handle.write('rrweb.json', { events: withoutSecrets(events, secretValues(steps)) });
+    }
   }
 
   const before: RequestHandler = (req, res, next) => {
@@ -95,6 +109,7 @@ export function pinpointRecorder(opts: RecorderOptions): Recorder {
     if (opts.testMode && req.method === 'POST' && req.path === '/__pinpoint/reset') {
       lastFailure = undefined;
       sessions.clear();
+      rrwebEvents.clear();
       next(); // the app resets its own state too
       return;
     }
@@ -118,6 +133,28 @@ export function pinpointRecorder(opts: RecorderOptions): Recorder {
       res.type('text/javascript').sendFile(RECORDER_SCRIPT, (error) => {
         if (error) next(error);
       });
+      return;
+    }
+    if (opts.testMode && req.method === 'GET' && req.path === '/__pinpoint/rrweb.js') {
+      // pnpm keeps packages under node_modules/.pnpm, a dot folder sendFile refuses by default.
+      res.type('text/javascript').sendFile(rrwebAssets().script, { dotfiles: 'allow' }, (error) => {
+        if (error) next(error);
+      });
+      return;
+    }
+    if (opts.testMode && req.method === 'POST' && req.path === '/__pinpoint/rrweb-events') {
+      if (req.get(REPLAY_HEADER) !== '1') {
+        const batch = RrwebBatchSchema.safeParse(req.body);
+        if (!batch.success) {
+          res.status(400).json({ error: 'BAD_RRWEB_EVENTS' });
+          return;
+        }
+        const sessionId = req.get(SESSION_HEADER) ?? 'default';
+        const events = rrwebEvents.get(sessionId) ?? [];
+        events.push(...batch.data.events.slice(0, MAX_RRWEB_EVENTS - events.length));
+        rrwebEvents.set(sessionId, events);
+      }
+      res.status(204).end();
       return;
     }
     if (opts.testMode && req.method === 'POST' && req.path === '/__pinpoint/ui-events') {

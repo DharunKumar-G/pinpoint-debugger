@@ -7,7 +7,9 @@
   },
   "dependencies": {
     "@pinpoint/core": "workspace:*",
-    "source-map": "0.8.0"
+    "rrweb": "2.3.1",
+    "source-map": "0.8.0",
+    "zod": "4.6.7"
   },
   "peerDependencies": {
     "express": "5.3.0"

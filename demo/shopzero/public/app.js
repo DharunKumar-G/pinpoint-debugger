@@ -103,6 +103,18 @@ function renderProduct(product) {
   return row;
 }
 
+document.querySelector('[data-testid="login-form"]').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const email = document.querySelector('[data-testid="login-email"]').value;
+  const password = document.querySelector('[data-testid="login-password"]').value;
+  try {
+    const { userId } = await api('POST', '/api/login', { email, password });
+    setStatus(`Signed in as ${userId}`);
+  } catch (error) {
+    setStatus(`Could not sign in: ${error.message}`, true);
+  }
+});
+
 checkoutButton.addEventListener('click', async () => {
   try {
     const order = await api('POST', '/api/checkout', { cartId });

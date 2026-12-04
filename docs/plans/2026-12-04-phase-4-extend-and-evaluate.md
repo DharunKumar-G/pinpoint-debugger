@@ -146,9 +146,11 @@ package.json          "bench": "tsx bench/src/main.ts"; .github/workflows/ci.yml
 - Produces: test-mode routes `GET /__pinpoint/rrweb.js` (rrweb's browser bundle from `node_modules`) and `POST /__pinpoint/rrweb-events` (batched events per session); `rrweb.json` (`{ events: unknown[] }`) written into the case folder when a UI session becomes a case. `maskAllInputs: false`, `maskInputOptions: { password: true }`, and a check that drops any event carrying the value typed into a password field.
 
 **Steps:**
-- [ ] Step 1: `/reuse-first session-recording` (pin `rrweb` exactly; check which file is the browser bundle and the Replayer export; note it).
-- [ ] Step 2: failing test in `packages/recorder/test/rrweb.test.ts` with Playwright Chromium on a recorded ShopZero UI session that ends in the crash: the case has `rrweb.json` with a full snapshot event (type 2) and incremental events; *Review Focus 4:* `rrweb.json holds no typed password` (log in with the demo password, assert the string is absent).
-- [ ] Step 3: implement, `pnpm check`, commit `feat(recorder): rrweb session capture next to UI traces [P4.5]`.
+- [x] Step 1: `/reuse-first session-recording` (pin `rrweb` exactly; check which file is the browser bundle and the Replayer export; note it).
+- [x] Step 2: failing test in `packages/recorder/test/rrweb.test.ts` with Playwright Chromium on a recorded ShopZero UI session that ends in the crash: the case has `rrweb.json` with a full snapshot event (type 2) and incremental events; *Review Focus 4:* `rrweb.json holds no typed password` (log in with the demo password, assert the string is absent).
+- [x] Step 3: implement, `pnpm check`, commit `feat(recorder): rrweb session capture next to UI traces [P4.5]`.
+
+> DONE 2026-12-04: rrweb 2.3.1 pinned in `@pinpoint/recorder` (registry `session-recording`: adopted). `rrwebAssets()` resolves `dist/rrweb.umd.min.cjs` (self-contained, `window.rrweb`) and `dist/style.css`; `sendFile` needs `dotfiles: 'allow'` under pnpm's `.pnpm` folder. The browser recorder loads rrweb, buffers events and flushes them before every app request (and each second, and on pagehide), so the case saved when a request fails already holds the session's events. Events per session are capped at 20,000 and cleared by reset; replays post nothing. **Plan addition:** ShopZero's page had no password field, so it gained a sign-in form (`login-email`, `login-password`, `login-button`) over the existing `POST /api/login`. Secret check: string values of secret-looking body keys and secret-field fills from the session; any rrweb event containing one is dropped before `rrweb.json` is written. Tests: `rrweb.test.ts` (2, Playwright Chromium).
 
 ### Task 6: Dashboard [P4.5, part 2]
 

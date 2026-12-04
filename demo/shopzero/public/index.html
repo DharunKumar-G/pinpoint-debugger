@@ -31,6 +31,9 @@
       input {
         width: 4rem;
       }
+      form input {
+        width: 10rem;
+      }
       [data-state='error'] {
         color: #c62828;
       }
@@ -39,6 +42,16 @@
   <body>
     <main>
       <h1>ShopZero</h1>
+      <form data-testid="login-form" aria-label="Sign in">
+        <input type="email" data-testid="login-email" aria-label="Email" placeholder="Email" />
+        <input
+          type="password"
+          data-testid="login-password"
+          aria-label="Password"
+          placeholder="Password"
+        />
+        <button type="submit" data-testid="login-button">Sign in</button>
+      </form>
       <ul id="products" aria-label="Products"></ul>
       <h2>Cart</h2>
       <ul id="cart" aria-label="Cart"></ul>
