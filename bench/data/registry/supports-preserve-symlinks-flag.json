@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2022-01-03T07:22:56.474Z",
+    "installScripts": false,
+    "latest": "1.0.0",
+    "name": "supports-preserve-symlinks-flag",
+    "repository": "git+https://github.com/inspect-js/node-supports-preserve-symlinks-flag.git"
+  }
+}

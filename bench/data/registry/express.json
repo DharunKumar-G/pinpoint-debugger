@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2010-12-29T19:38:25.450Z",
+    "installScripts": false,
+    "latest": "5.3.0",
+    "name": "express",
+    "repository": "git+https://github.com/expressjs/express.git"
+  }
+}

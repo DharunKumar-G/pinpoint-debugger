@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2011-01-05T17:56:48.593Z",
+    "installScripts": false,
+    "latest": "3.19.3",
+    "name": "uglify-js",
+    "repository": "git+https://github.com/mishoo/UglifyJS.git"
+  }
+}

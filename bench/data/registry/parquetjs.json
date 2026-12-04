@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2017-10-17T16:06:22.867Z",
+    "installScripts": false,
+    "latest": "0.11.2",
+    "name": "parquetjs",
+    "repository": "git://github.com/ironSource/parquetjs.git"
+  }
+}

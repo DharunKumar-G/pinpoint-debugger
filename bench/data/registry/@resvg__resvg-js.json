@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2021-10-09T15:57:54.902Z",
+    "installScripts": false,
+    "latest": "2.6.2",
+    "name": "@resvg/resvg-js",
+    "repository": "git+ssh://git@github.com/yisibl/resvg-js.git"
+  },
+  "weeklyDownloads": 8572062
+}

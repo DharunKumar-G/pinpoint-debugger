@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2020-03-02T10:45:53.070Z",
+    "installScripts": false,
+    "latest": "4.4.4",
+    "name": "swissqrbill",
+    "repository": "git+https://github.com/schoero/swissqrbill.git"
+  }
+}

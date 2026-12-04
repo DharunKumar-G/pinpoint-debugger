@@ -38,7 +38,8 @@ const CachedSchema = z.object({ fetchedAt: z.number(), value: z.unknown() });
 /** The npm wire format, as far as the guard reads it. */
 const NpmPackumentSchema = z.object({
   name: z.string(),
-  time: z.record(z.string(), z.string()).optional(),
+  // Version times are strings; an unpublished package has `unpublished: { time, versions }`.
+  time: z.record(z.string(), z.unknown()).optional(),
   'dist-tags': z.record(z.string(), z.string()).optional(),
   repository: z.union([z.string(), z.object({ url: z.string().optional() })]).optional(),
   versions: z
@@ -86,7 +87,10 @@ export function npmRegistryClient(opts: {
           return undefined;
         }
         if (!res.ok) throw new Error(`npm registry answered ${res.status} for ${name}`);
-        return PackumentSchema.parse(toPackument(NpmPackumentSchema.parse(await res.json())));
+        const data = NpmPackumentSchema.parse(await res.json());
+        // Unpublished: nothing can be installed, and the name is free to take again.
+        if (data.time?.unpublished !== undefined) return undefined;
+        return PackumentSchema.parse(toPackument(data));
       }),
     weeklyDownloads: (name) =>
       cached('downloads', name, async () => {
@@ -107,7 +111,7 @@ function toPackument(data: z.infer<typeof NpmPackumentSchema>): Packument {
   const repository = typeof data.repository === 'string' ? data.repository : data.repository?.url;
   return {
     name: data.name,
-    created: data.time?.created ?? '',
+    created: typeof data.time?.created === 'string' ? data.time.created : '',
     latest,
     ...(repository ? { repository } : {}),
     installScripts:

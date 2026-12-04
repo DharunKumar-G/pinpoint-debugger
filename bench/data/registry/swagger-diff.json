@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2016-01-12T21:14:52.110Z",
+    "installScripts": false,
+    "latest": "0.6.0",
+    "name": "swagger-diff",
+    "repository": "git://github.com/zallek/swagger-diff.git"
+  }
+}

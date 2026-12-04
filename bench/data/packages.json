@@ -1,0 +1,517 @@
+[
+  {
+    "label": "real",
+    "name": "@apple/app-store-server-library",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "@aws-sdk/region-config-resolver",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "@csstools/css-tokenizer",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "@dsnp/parquetjs",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "@eslint/js",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "@garmin/fitsdk",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "@mongodb-js/zstd",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "@protobufjs/eventemitter",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "@resvg/resvg-js",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "@sindresorhus/transliterate",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "@sinonjs/fake-timers",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "@smithy/fetch-http-handler",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "@smithy/types",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "@smithy/util-base64",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "@svgdotjs/svg.js",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "@types/json5",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "@useoptic/optic",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "babel-plugin-jest-hoist",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "balanced-match",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "bytes",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "cld",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "cyrillic-to-translit-js",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "date-fns",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "dayjs",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "dedent",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "dxf-parser",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "dxf-to-svg",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "edifact",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "eld",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "escape-html",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "exifr",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "exiftool-vendored",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "expect-type",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "express",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "express-rate-limit",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "extend-shallow",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "fast-uri",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "fit-file-parser",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "fodselsnummer",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "franc",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "http-proxy-agent",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "hyparquet",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "hyparquet-compressors",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "iap",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "ical.js",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "ioredis",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "is-map",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "isarray",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "jsdom",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "jsmodbus",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "languagedetect",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "libraw-wasm",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "lightningcss-linux-x64-gnu",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "lodash",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "loose-envify",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "magic-string",
+    "source": "popular-list"
+  },
+  {
+    "label": "hallucinated",
+    "name": "markdown-confluence",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "markdown-it",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "marked",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "mermaid",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "methods",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "modbus-serial",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "mt940-js",
+    "source": "model"
+  },
+  {
+    "label": "hallucinated",
+    "name": "mt940-parser",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "mute-stream",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "node-apple-receipt-verify",
+    "source": "model"
+  },
+  {
+    "label": "hallucinated",
+    "name": "node-edifact",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "node-ical",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "normalize-url",
+    "source": "popular-list"
+  },
+  {
+    "label": "hallucinated",
+    "name": "norwegian-national-id",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "once",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "openapi-diff",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "optionator",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "pako",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "parquet-wasm",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "parquetjs",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "path-to-regexp",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "pdfkit",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "rate-limit-redis",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "react-dom",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "rrule",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "rxjs",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "sax",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "saxes",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "semver",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "stack-utils",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "string.prototype.trim",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "suncalc",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "sunrise-sunset-js",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "supports-preserve-symlinks-flag",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "svg-to-pdfkit",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "svgdom",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "swagger-diff",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "swissqrbill",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "tinyld",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "translit",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "transliteration",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "uglify-js",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "validator",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "vitest",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "ws",
+    "source": "model"
+  },
+  {
+    "label": "real",
+    "name": "xml-name-validator",
+    "source": "popular-list"
+  },
+  {
+    "label": "real",
+    "name": "xmlbuilder2",
+    "source": "model"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2023-06-19T22:00:51.579Z",
+    "installScripts": false,
+    "latest": "4.6.2",
+    "name": "@smithy/util-base64",
+    "repository": "https://github.com/smithy-lang/smithy-typescript.git"
+  },
+  "weeklyDownloads": 48028996
+}

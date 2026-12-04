@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2016-01-04T05:15:37.432Z",
+    "installScripts": false,
+    "latest": "2.0.6",
+    "name": "stack-utils",
+    "repository": "git+https://github.com/tapjs/stack-utils.git"
+  }
+}

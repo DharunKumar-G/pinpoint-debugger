@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2012-07-24T01:27:21.585Z",
+    "installScripts": false,
+    "latest": "4.0.0",
+    "name": "mute-stream",
+    "repository": "git+https://github.com/npm/mute-stream.git"
+  },
+  "weeklyDownloads": 133974301
+}

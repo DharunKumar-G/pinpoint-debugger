@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2023-05-31T16:28:39.773Z",
+    "installScripts": false,
+    "latest": "2.1.1",
+    "name": "eld",
+    "repository": "git+https://github.com/nitotm/efficient-language-detector-js.git"
+  }
+}

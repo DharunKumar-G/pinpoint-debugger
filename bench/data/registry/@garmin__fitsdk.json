@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2023-09-19T18:48:59.732Z",
+    "installScripts": false,
+    "latest": "21.223.0",
+    "name": "@garmin/fitsdk",
+    "repository": "git+https://github.com/garmin/fit-javascript-sdk.git"
+  },
+  "weeklyDownloads": 126245
+}

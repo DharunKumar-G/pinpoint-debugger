@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2022-03-06T22:15:03.037Z",
+    "installScripts": false,
+    "latest": "0.9.0",
+    "name": "parquet-wasm",
+    "repository": "git+https://github.com/kylebarron/parquet-wasm.git"
+  }
+}

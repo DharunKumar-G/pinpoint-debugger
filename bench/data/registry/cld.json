@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2011-12-31T15:12:22.369Z",
+    "installScripts": true,
+    "latest": "2.10.1",
+    "name": "cld",
+    "repository": "git://github.com/dachev/cld.git"
+  },
+  "weeklyDownloads": 132549
+}

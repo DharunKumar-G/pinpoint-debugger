@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2011-07-18T10:17:18.795Z",
+    "installScripts": false,
+    "latest": "2.0.0",
+    "name": "languagedetect",
+    "repository": "git://github.com/FGRibreau/node-language-detect.git"
+  }
+}

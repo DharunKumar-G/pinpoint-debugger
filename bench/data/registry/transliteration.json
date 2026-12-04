@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2014-08-27T08:14:49.389Z",
+    "installScripts": false,
+    "latest": "2.7.0",
+    "name": "transliteration",
+    "repository": "git+https://github.com/yf-hk/transliteration.git"
+  },
+  "weeklyDownloads": 1641594
+}

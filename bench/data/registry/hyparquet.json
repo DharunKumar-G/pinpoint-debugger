@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2024-01-04T19:25:01.314Z",
+    "installScripts": false,
+    "latest": "1.34.1",
+    "name": "hyparquet",
+    "repository": "git+https://github.com/hyparam/hyparquet.git"
+  }
+}

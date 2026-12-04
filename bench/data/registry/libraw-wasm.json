@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2025-01-22T05:24:54.256Z",
+    "installScripts": false,
+    "latest": "1.6.0",
+    "name": "libraw-wasm",
+    "repository": "git+https://github.com/ybouane/LibRaw-Wasm.git"
+  }
+}

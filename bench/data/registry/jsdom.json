@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2011-11-21T03:09:04.421Z",
+    "installScripts": false,
+    "latest": "31.0.1",
+    "name": "jsdom",
+    "repository": "git+https://github.com/jsdom/jsdom.git"
+  }
+}

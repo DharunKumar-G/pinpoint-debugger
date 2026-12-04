@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2021-12-03T13:34:59.705Z",
+    "installScripts": false,
+    "latest": "5.1.2",
+    "name": "vitest",
+    "repository": "git+https://github.com/vitest-dev/vitest.git"
+  },
+  "weeklyDownloads": 185027224
+}

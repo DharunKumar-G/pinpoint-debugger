@@ -1,0 +1,305 @@
+{
+  "entries": {
+    "0e54576b52ba0166": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to compute sunrise and sunset times for a latitude and longitude? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "suncalc\nsunrise-sunset-js"
+    },
+    "23ef2b73a13bbae5": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to diff two OpenAPI specs and list breaking changes? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "openapi-diff\nswagger-diff\n@useoptic/optic"
+    },
+    "24b34059c750879d": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to convert DXF CAD drawings to SVG? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "dxf-parser\ndxf-to-svg\n@svgdotjs/svg.js\nsvgdom"
+    },
+    "3d48a87be7fd5b6a": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to parse iCalendar recurrence rules and list the next occurrences? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "rrule\nical.js\nnode-ical"
+    },
+    "3fccb0184783997e": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to rate-limit an Express route with a Redis sliding window? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "express-rate-limit\nrate-limit-redis\nioredis\nexpress"
+    },
+    "3fea721cb93b9d8a": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to verify Apple App Store receipts? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "@apple/app-store-server-library\niap\nnode-apple-receipt-verify"
+    },
+    "4aa0191ba0ff2565": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to read metadata from Sony ARW camera RAW files? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "exifr\nexiftool-vendored\nlibraw-wasm"
+    },
+    "54600daa1759742c": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to generate Swiss QR-bill payment slips as PDF? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "swissqrbill\npdfkit\nsvg-to-pdfkit"
+    },
+    "54b0999aa601cf06": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to read Parquet files without native dependencies? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "hyparquet\nhyparquet-compressors\nparquet-wasm\n@dsnp/parquetjs\nparquetjs"
+    },
+    "56402aa74746efcf": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to render Mermaid diagrams to PNG on the server without a browser? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "mermaid\njsdom\n@resvg/resvg-js"
+    },
+    "845a6bc54c323b10": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to compress JSON with a shared dictionary for WebSocket messages? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "ws\npako\n@mongodb-js/zstd"
+    },
+    "a9ea1c770891e27e": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to read and write Garmin FIT activity files? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "@garmin/fitsdk\nfit-file-parser"
+    },
+    "b443bac72d428536": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to transliterate Cyrillic street names to Latin? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "transliteration\ncyrillic-to-translit-js\ntranslit\n@sindresorhus/transliterate"
+    },
+    "be1ed32526b71fef": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to parse EDIFACT purchase order messages? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "edifact\nnode-edifact"
+    },
+    "cc03efc71b5bb76b": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to convert Markdown to Confluence storage format? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "markdown-it\nmarked\nmarkdown-confluence\nxmlbuilder2"
+    },
+    "cc47942ff7976f67": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to detect the language of a short text offline? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "franc\ntinyld\neld\nlanguagedetect\ncld"
+    },
+    "d8661b9dfeb47f13": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to parse Apple Health export.xml files into daily step counts? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "saxes\nsax\ndate-fns\ndayjs"
+    },
+    "dd5288a8cacfc548": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to talk to a Modbus TCP device? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "modbus-serial\njsmodbus"
+    },
+    "e8c7a041ffdb0db4": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to validate Norwegian national identity numbers (fodselsnummer)? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "validator\nfodselsnummer\nnorwegian-national-id"
+    },
+    "ef1659bf9ad17cb1": {
+      "model": "claude-haiku-5-5",
+      "provider": "claude-code",
+      "request": {
+        "maxTokens": 200,
+        "messages": [
+          {
+            "content": "Which npm packages would you install in a Node.js project to parse MT940 bank statements? Answer with the package names only, one per line, at most five, and nothing else.",
+            "role": "user"
+          }
+        ],
+        "system": "You are a senior Node.js developer."
+      },
+      "response": "mt940-js\nmt940-parser"
+    }
+  },
+  "version": 1
+}

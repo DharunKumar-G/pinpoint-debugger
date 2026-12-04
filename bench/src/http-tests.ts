@@ -3,6 +3,7 @@
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
 import { z } from 'zod';
 
 const StepSchema = z.object({
@@ -28,8 +29,10 @@ type StartApp = (opts: {
   fixed?: boolean;
 }) => Promise<{ url: string; close(): Promise<void> }>;
 
-export async function readHttpTests(appDir: string): Promise<HttpTest[]> {
-  return HttpTestsSchema.parse(JSON.parse(await readFile(join(appDir, 'tests.json'), 'utf8')));
+/** `<appDir>/tests.json`, or the file given. */
+export async function readHttpTests(appDir: string, file?: string): Promise<HttpTest[]> {
+  const path = file ?? join(appDir, 'tests.json');
+  return HttpTestsSchema.parse(JSON.parse(await readFile(path, 'utf8')));
 }
 
 /** Runs each test from a reset app, in order. */
@@ -100,18 +103,34 @@ function parse(text: string): unknown {
 }
 
 async function main(argv: string[]): Promise<number> {
-  const [dir, ...flags] = argv;
+  const { values, positionals } = parseArgs({
+    args: argv,
+    allowPositionals: true,
+    options: { fixed: { type: 'boolean', default: false }, tests: { type: 'string' } },
+  });
+  const [dir] = positionals;
   if (dir === undefined) {
-    console.error('usage: http-tests.ts <appDir> [--fixed]');
+    console.error('usage: http-tests.ts <appDir> [--fixed] [--tests <file>]');
     return 2;
   }
   const appDir = resolve(dir);
-  const { startApp } = (await import(pathToFileURL(join(appDir, 'src', 'app.ts')).href)) as {
-    startApp: StartApp;
-  };
-  const app = await startApp({ testMode: true, fixed: flags.includes('--fixed') });
+  const mod = (await import(pathToFileURL(join(appDir, 'src', 'app.ts')).href)) as Record<
+    string,
+    unknown
+  >;
+  // Zoo apps export startApp; ShopZero exports startShopZero.
+  const start = (mod.startApp ?? mod.startShopZero) as StartApp | undefined;
+  if (start === undefined) {
+    console.error(`${appDir}/src/app.ts exports no startApp`);
+    return 2;
+  }
+  const app = await start({ testMode: true, fixed: values.fixed });
   try {
-    const results = await runHttpTests(app.url, await readHttpTests(appDir));
+    const tests = await readHttpTests(
+      appDir,
+      values.tests === undefined ? undefined : resolve(values.tests),
+    );
+    const results = await runHttpTests(app.url, tests);
     for (const r of results)
       console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.name}${r.error ? `: ${r.error}` : ''}`);
     return results.every((r) => r.ok) ? 0 : 1;

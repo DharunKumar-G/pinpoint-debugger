@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2012-08-15T20:17:33.506Z",
+    "installScripts": false,
+    "latest": "2.8.1",
+    "name": "rrule",
+    "repository": "git://github.com/jakubroztocil/rrule.git"
+  },
+  "weeklyDownloads": 5279354
+}

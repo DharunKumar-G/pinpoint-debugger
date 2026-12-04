@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2015-08-09T06:07:46.418Z",
+    "installScripts": false,
+    "latest": "1.2.11",
+    "name": "string.prototype.trim",
+    "repository": "git://github.com/es-shims/String.prototype.trim.git"
+  }
+}

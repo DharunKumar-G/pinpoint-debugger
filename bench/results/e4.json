@@ -1,0 +1,89 @@
+{
+  "package": {
+    "falseAlarms": [
+      "@mongodb-js/zstd",
+      "cld",
+      "fast-uri",
+      "node-apple-receipt-verify",
+      "stack-utils",
+      "xmlbuilder2"
+    ],
+    "flagged": [
+      "@mongodb-js/zstd",
+      "cld",
+      "fast-uri",
+      "markdown-confluence",
+      "mt940-parser",
+      "node-apple-receipt-verify",
+      "node-edifact",
+      "norwegian-national-id",
+      "stack-utils",
+      "xmlbuilder2"
+    ],
+    "metrics": {
+      "fn": 0,
+      "fp": 6,
+      "fpr": 0.06060606060606061,
+      "precision": 0.4,
+      "recall": 1,
+      "tn": 93,
+      "tp": 4
+    },
+    "missed": []
+  },
+  "redos": {
+    "falseAlarms": [
+      "glob-parent-5.1.2",
+      "color-string-1.5.5-hwb",
+      "ansi-regex-5.0.1",
+      "hosted-git-info-shortcut-test"
+    ],
+    "flagged": [
+      "trim-0.0.1-right",
+      "glob-parent-5.1.1",
+      "trim-newlines-3.0.0",
+      "color-string-1.5.4-hwb",
+      "normalize-url-4.5.0-data",
+      "hosted-git-info-2.8.8",
+      "ws-7.4.5-protocol",
+      "ansi-regex-5.0.0",
+      "path-parse-1.0.6-posix",
+      "ms-0.7.0",
+      "owasp-a-plus-plus",
+      "owasp-letters-star",
+      "owasp-a-or-aa",
+      "owasp-a-or-a-opt",
+      "owasp-regexlib-email",
+      "owasp-java-classname",
+      "words-spaces",
+      "digits-star",
+      "x-plus-x-plus",
+      "slug-nested",
+      "dotted-host",
+      "comma-split",
+      "or-split",
+      "dot-star-twice",
+      "csv-fields",
+      "trailing-ws-line",
+      "number-groups",
+      "path-segments",
+      "kv-pairs",
+      "glob-parent-5.1.2",
+      "color-string-1.5.5-hwb",
+      "ansi-regex-5.0.1",
+      "hosted-git-info-shortcut-test"
+    ],
+    "metrics": {
+      "fn": 1,
+      "fp": 4,
+      "fpr": 0.125,
+      "precision": 0.8787878787878788,
+      "recall": 0.9666666666666667,
+      "tn": 28,
+      "tp": 29
+    },
+    "missed": [
+      "trim-0.0.1-both"
+    ]
+  }
+}

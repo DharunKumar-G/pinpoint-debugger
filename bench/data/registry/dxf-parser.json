@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2015-04-23T00:20:44.804Z",
+    "installScripts": false,
+    "latest": "1.1.2",
+    "name": "dxf-parser",
+    "repository": "git+https://github.com/gdsestimating/dxf-parser.git"
+  }
+}

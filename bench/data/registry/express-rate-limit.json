@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2014-12-11T01:58:05.543Z",
+    "installScripts": false,
+    "latest": "8.7.5",
+    "name": "express-rate-limit",
+    "repository": "git+https://github.com/express-rate-limit/express-rate-limit.git"
+  }
+}

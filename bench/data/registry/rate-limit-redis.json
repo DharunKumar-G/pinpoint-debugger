@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2016-05-18T18:45:08.854Z",
+    "installScripts": false,
+    "latest": "6.0.2",
+    "name": "rate-limit-redis",
+    "repository": "git+https://github.com/express-rate-limit/rate-limit-redis.git"
+  }
+}

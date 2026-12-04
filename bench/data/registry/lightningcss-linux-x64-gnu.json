@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2022-09-08T05:19:15.776Z",
+    "installScripts": false,
+    "latest": "1.33.0",
+    "name": "lightningcss-linux-x64-gnu",
+    "repository": "git+https://github.com/parcel-bundler/lightningcss.git"
+  }
+}

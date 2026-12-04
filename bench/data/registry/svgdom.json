@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2017-03-18T15:38:13.235Z",
+    "installScripts": false,
+    "latest": "0.1.29",
+    "name": "svgdom",
+    "repository": "git+https://github.com/svgdotjs/svgdom.git"
+  },
+  "weeklyDownloads": 708931
+}

@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2013-05-22T19:10:00.756Z",
+    "installScripts": false,
+    "latest": "2.0.5",
+    "name": "isarray",
+    "repository": "git://github.com/juliangruber/isarray.git"
+  }
+}

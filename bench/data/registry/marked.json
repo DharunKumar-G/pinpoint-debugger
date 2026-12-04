@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2011-07-24T13:15:09.719Z",
+    "installScripts": false,
+    "latest": "18.4.0",
+    "name": "marked",
+    "repository": "git+https://github.com/markedjs/marked.git"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2012-08-20T22:54:26.303Z",
+    "installScripts": false,
+    "latest": "1.0.3",
+    "name": "escape-html",
+    "repository": "https://github.com/component/escape-html"
+  },
+  "weeklyDownloads": 186109207
+}

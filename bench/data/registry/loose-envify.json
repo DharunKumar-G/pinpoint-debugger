@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2015-09-21T04:02:42.524Z",
+    "installScripts": false,
+    "latest": "1.4.0",
+    "name": "loose-envify",
+    "repository": "git://github.com/zertosh/loose-envify.git"
+  }
+}

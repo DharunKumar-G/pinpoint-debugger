@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2017-05-01T10:39:25.072Z",
+    "installScripts": false,
+    "latest": "0.1.8",
+    "name": "svg-to-pdfkit",
+    "repository": "git+https://github.com/alafr/SVG-to-PDFKit.git"
+  }
+}

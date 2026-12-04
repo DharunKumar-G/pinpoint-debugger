@@ -1,0 +1,436 @@
+[
+  {
+    "flags": "g",
+    "id": "trim-0.0.1-both",
+    "label": "vulnerable",
+    "pattern": "^\\s*|\\s*$",
+    "source": "trim@0.0.1 index.js (CVE-2020-7753)"
+  },
+  {
+    "flags": "",
+    "id": "trim-0.0.1-right",
+    "label": "vulnerable",
+    "pattern": "\\s*$",
+    "source": "trim@0.0.1 index.js right() (CVE-2020-7753)"
+  },
+  {
+    "flags": "",
+    "id": "glob-parent-5.1.1",
+    "label": "vulnerable",
+    "pattern": "[\\{\\[].*[\\/]*.*[\\}\\]]$",
+    "source": "glob-parent@5.1.1 index.js enclosure (CVE-2020-28469)"
+  },
+  {
+    "flags": "",
+    "id": "trim-newlines-3.0.0",
+    "label": "vulnerable",
+    "pattern": "[\\r\\n]+$",
+    "source": "trim-newlines@3.0.0 index.js (CVE-2021-33623)"
+  },
+  {
+    "flags": "",
+    "id": "color-string-1.5.4-hwb",
+    "label": "vulnerable",
+    "pattern": "^hwb\\(\\s*([+-]?\\d*[\\.]?\\d+)(?:deg)?\\s*,\\s*([+-]?[\\d\\.]+)%\\s*,\\s*([+-]?[\\d\\.]+)%\\s*(?:,\\s*([+-]?[\\d\\.]+)\\s*)?\\)$",
+    "source": "color-string@1.5.4 index.js hwb (CVE-2021-29060)"
+  },
+  {
+    "flags": "",
+    "id": "normalize-url-4.5.0-data",
+    "label": "vulnerable",
+    "pattern": "^data:(.*?),(.*?)(?:#(.*))?$",
+    "source": "normalize-url@4.5.0 index.js (CVE-2021-33502)"
+  },
+  {
+    "flags": "",
+    "id": "hosted-git-info-2.8.8",
+    "label": "vulnerable",
+    "pattern": "^([^:]+):(?:(?:[^@:]+(?:[^@]+)?@)?([^/]*))[/](.+?)(?:[.]git)?($|#)",
+    "source": "hosted-git-info@2.8.8 index.js shortcutMatch (CVE-2021-23362)"
+  },
+  {
+    "flags": "",
+    "id": "ws-7.4.5-protocol",
+    "label": "vulnerable",
+    "pattern": " *, *",
+    "source": "ws@7.4.5 lib/websocket-server.js (CVE-2021-32640)"
+  },
+  {
+    "flags": "g",
+    "id": "ansi-regex-5.0.0",
+    "label": "vulnerable",
+    "pattern": "[\\u001B\\u009B][[\\]()#;?]*(?:(?:(?:[a-zA-Z\\d]*(?:;[-a-zA-Z\\d\\/#&.:=?%@~_]*)*)?\\u0007)|(?:(?:\\d{1,4}(?:;\\d{0,4})*)?[\\dA-PR-TZcf-ntqry=><~]))",
+    "source": "ansi-regex@5.0.0 index.js (CVE-2021-3807)"
+  },
+  {
+    "flags": "",
+    "id": "path-parse-1.0.6-posix",
+    "label": "vulnerable",
+    "pattern": "^(\\/?|)([\\s\\S]*?)((?:\\.{1,2}|[^\\/]+?|)(\\.[^.\\/]*|))(?:[\\/]*)$",
+    "source": "path-parse@1.0.6 index.js splitPathRe (CVE-2021-23343)"
+  },
+  {
+    "flags": "i",
+    "id": "ms-0.7.0",
+    "label": "vulnerable",
+    "pattern": "^((?:\\d+)?\\.?\\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|years?|yrs?|y)?$",
+    "source": "ms@0.7.0 index.js parse (CVE-2015-8315)"
+  },
+  {
+    "flags": "",
+    "id": "owasp-a-plus-plus",
+    "label": "vulnerable",
+    "pattern": "(a+)+$",
+    "source": "OWASP, Regular expression Denial of Service - ReDoS (owasp.org/www-community/attacks)"
+  },
+  {
+    "flags": "",
+    "id": "owasp-letters-star",
+    "label": "vulnerable",
+    "pattern": "([a-zA-Z]+)*$",
+    "source": "OWASP, Regular expression Denial of Service - ReDoS (owasp.org/www-community/attacks)"
+  },
+  {
+    "flags": "",
+    "id": "owasp-a-or-aa",
+    "label": "vulnerable",
+    "pattern": "(a|aa)+$",
+    "source": "OWASP, Regular expression Denial of Service - ReDoS (owasp.org/www-community/attacks)"
+  },
+  {
+    "flags": "",
+    "id": "owasp-a-or-a-opt",
+    "label": "vulnerable",
+    "pattern": "(a|a?)+$",
+    "source": "OWASP, Regular expression Denial of Service - ReDoS (owasp.org/www-community/attacks)"
+  },
+  {
+    "flags": "",
+    "id": "owasp-regexlib-email",
+    "label": "vulnerable",
+    "pattern": "^([a-zA-Z0-9])(([\\-.]|[_]+)?([a-zA-Z0-9]+))*(@){1}[a-z0-9]+[.]{1}(([a-z]{2,3})|([a-z]{2,3}[.]{1}[a-z]{2,3}))$",
+    "source": "OWASP, Regular expression Denial of Service - ReDoS (owasp.org/www-community/attacks): RegExLib id 1757"
+  },
+  {
+    "flags": "",
+    "id": "owasp-java-classname",
+    "label": "vulnerable",
+    "pattern": "^(([a-z])+.)+[A-Z]([a-z])+$",
+    "source": "OWASP, Regular expression Denial of Service - ReDoS (owasp.org/www-community/attacks): OWASP Validation Regex Repository"
+  },
+  {
+    "flags": "",
+    "id": "words-spaces",
+    "label": "vulnerable",
+    "pattern": "^(\\w+\\s?)*$",
+    "source": "constructed: nested quantifier"
+  },
+  {
+    "flags": "",
+    "id": "digits-star",
+    "label": "vulnerable",
+    "pattern": "^(\\d+)*$",
+    "source": "constructed: nested quantifier"
+  },
+  {
+    "flags": "",
+    "id": "x-plus-x-plus",
+    "label": "vulnerable",
+    "pattern": "(x+x+)+y",
+    "source": "constructed: nested quantifier with adjacent overlap"
+  },
+  {
+    "flags": "",
+    "id": "slug-nested",
+    "label": "vulnerable",
+    "pattern": "^([a-z0-9]+-?)*[a-z0-9]$",
+    "source": "constructed: optional separator in a repeated group"
+  },
+  {
+    "flags": "i",
+    "id": "dotted-host",
+    "label": "vulnerable",
+    "pattern": "^([a-z0-9]+\\.?)+$",
+    "source": "constructed: optional separator in a repeated group"
+  },
+  {
+    "flags": "",
+    "id": "comma-split",
+    "label": "vulnerable",
+    "pattern": "\\s*,\\s*",
+    "source": "constructed: unanchored leading \\s* (quadratic)"
+  },
+  {
+    "flags": "",
+    "id": "or-split",
+    "label": "vulnerable",
+    "pattern": "\\s*\\|\\|\\s*",
+    "source": "semver@5.7.1 semver.js Range split (shape; quadratic on long whitespace)"
+  },
+  {
+    "flags": "",
+    "id": "dot-star-twice",
+    "label": "vulnerable",
+    "pattern": "^.*a.*a.*b$",
+    "source": "constructed: three overlapping .* (cubic)"
+  },
+  {
+    "flags": "",
+    "id": "csv-fields",
+    "label": "vulnerable",
+    "pattern": "^(.*?,){11}P",
+    "source": "regular-expressions.info, Catastrophic Backtracking"
+  },
+  {
+    "flags": "",
+    "id": "html-attrs",
+    "label": "safe",
+    "pattern": "<\\w+(\\s+\\w+=\"[^\"]*\")*\\s*\\/?>",
+    "source": "constructed: attributes separated by required \\s+ and quotes"
+  },
+  {
+    "flags": "gm",
+    "id": "trailing-ws-line",
+    "label": "vulnerable",
+    "pattern": "[ \\t]+$",
+    "source": "constructed: unanchored [ \\t]+$ (quadratic)"
+  },
+  {
+    "flags": "",
+    "id": "number-groups",
+    "label": "vulnerable",
+    "pattern": "^(\\d+,?)+$",
+    "source": "constructed: optional separator in a repeated group"
+  },
+  {
+    "flags": "",
+    "id": "path-segments",
+    "label": "vulnerable",
+    "pattern": "^(\\/?[\\w-]+)*\\/?$",
+    "source": "constructed: optional separator in a repeated group"
+  },
+  {
+    "flags": "",
+    "id": "kv-pairs",
+    "label": "vulnerable",
+    "pattern": "^(\\w+=\\w*&?)*$",
+    "source": "constructed: optional separator in a repeated group"
+  },
+  {
+    "flags": "",
+    "id": "trim-0.0.3-left",
+    "label": "safe",
+    "pattern": "^\\s\\s*",
+    "source": "trim@0.0.3 index.js left() (fix of CVE-2020-7753)"
+  },
+  {
+    "flags": "",
+    "id": "glob-parent-5.1.2",
+    "label": "safe",
+    "pattern": "[\\{\\[].*[\\}\\]]$",
+    "source": "glob-parent@5.1.2 index.js enclosure (fix of CVE-2020-28469)"
+  },
+  {
+    "flags": "",
+    "id": "color-string-1.5.5-hwb",
+    "label": "safe",
+    "pattern": "^hwb\\(\\s*([+-]?\\d{0,3}(?:\\.\\d+)?)(?:deg)?\\s*,\\s*([+-]?[\\d\\.]+)%\\s*,\\s*([+-]?[\\d\\.]+)%\\s*(?:,\\s*([+-]?[\\d\\.]+)\\s*)?\\)$",
+    "source": "color-string@1.5.5 index.js hwb (fix of CVE-2021-29060)"
+  },
+  {
+    "flags": "",
+    "id": "normalize-url-4.5.1-data",
+    "label": "safe",
+    "pattern": "^data:([^,]*?),([^#]*?)(?:#(.*))?$",
+    "source": "normalize-url@4.5.1 index.js (fix of CVE-2021-33502)"
+  },
+  {
+    "flags": "",
+    "id": "hosted-git-info-2.8.9",
+    "label": "safe",
+    "pattern": "^([^:]+):(?:[^@]+@)?(?:([^/]*)\\/)?([^#]+)",
+    "source": "hosted-git-info@2.8.9 index.js shortcutMatch (fix of CVE-2021-23362)"
+  },
+  {
+    "flags": "g",
+    "id": "ansi-regex-5.0.1",
+    "label": "safe",
+    "pattern": "[\\u001B\\u009B][[\\]()#;?]*(?:(?:(?:(?:;[-a-zA-Z\\d\\/#&.:=?%@~_]+)*|[a-zA-Z\\d]+(?:;[-a-zA-Z\\d\\/#&.:=?%@~_]*)*)?\\u0007)|(?:(?:\\d{1,4}(?:;\\d{0,4})*)?[\\dA-PR-TZcf-ntqry=><~]))",
+    "source": "ansi-regex@5.0.1 index.js (fix of CVE-2021-3807)"
+  },
+  {
+    "flags": "",
+    "id": "path-parse-1.0.7-posix",
+    "label": "safe",
+    "pattern": "^((\\/?)(?:[^\\/]*\\/)*)((\\.{1,2}|[^\\/]+?|)(\\.[^.\\/]*|))[\\/]*$",
+    "source": "path-parse@1.0.7 index.js splitPathRe (fix of CVE-2021-23343)"
+  },
+  {
+    "flags": "",
+    "id": "trim-newlines-start",
+    "label": "safe",
+    "pattern": "^[\\r\\n]+",
+    "source": "trim-newlines@3.0.0 index.js start()"
+  },
+  {
+    "flags": "g",
+    "id": "glob-parent-escaped",
+    "label": "safe",
+    "pattern": "\\\\([\\!\\*\\?\\|\\[\\]\\(\\)\\{\\}])",
+    "source": "glob-parent@5.1.1 index.js escaped"
+  },
+  {
+    "flags": "i",
+    "id": "normalize-url-utm",
+    "label": "safe",
+    "pattern": "^utm_\\w+",
+    "source": "normalize-url@4.5.0 index.js removeQueryParameters"
+  },
+  {
+    "flags": "",
+    "id": "normalize-url-index",
+    "label": "safe",
+    "pattern": "^index\\.[a-z]+$",
+    "source": "normalize-url@4.5.0 index.js removeDirectoryIndex"
+  },
+  {
+    "flags": "",
+    "id": "normalize-url-relative",
+    "label": "safe",
+    "pattern": "^\\.*\\/",
+    "source": "normalize-url@4.5.0 index.js isRelativeUrl"
+  },
+  {
+    "flags": "",
+    "id": "color-string-rgba",
+    "label": "safe",
+    "pattern": "^rgba?\\(\\s*([+-]?\\d+)\\s*,\\s*([+-]?\\d+)\\s*,\\s*([+-]?\\d+)\\s*(?:,\\s*([+-]?[\\d\\.]+)\\s*)?\\)$",
+    "source": "color-string@1.5.4 index.js rgba"
+  },
+  {
+    "flags": "",
+    "id": "color-string-keyword",
+    "label": "safe",
+    "pattern": "(\\D+)",
+    "source": "color-string@1.5.4 index.js keyword"
+  },
+  {
+    "flags": "",
+    "id": "hosted-git-info-shortcut-test",
+    "label": "safe",
+    "pattern": "^[^:@%/\\s.-][^:@%/\\s]*[/][^:@\\s/%]+(?:#.*)?$",
+    "source": "hosted-git-info@2.8.8 index.js isGitHubShorthand"
+  },
+  {
+    "flags": "",
+    "id": "semver-ws",
+    "label": "safe",
+    "pattern": "\\s+",
+    "source": "semver@5.7.1 semver.js"
+  },
+  {
+    "flags": "",
+    "id": "a-plus",
+    "label": "safe",
+    "pattern": "^a+$",
+    "source": "constructed: owasp-a-plus-plus without the outer quantifier"
+  },
+  {
+    "flags": "",
+    "id": "letters-plus",
+    "label": "safe",
+    "pattern": "^[a-zA-Z]+$",
+    "source": "constructed: owasp-letters-star without the outer quantifier"
+  },
+  {
+    "flags": "",
+    "id": "words-single-space",
+    "label": "safe",
+    "pattern": "^\\w+(?: \\w+)*$",
+    "source": "constructed: words-spaces with a required separator"
+  },
+  {
+    "flags": "",
+    "id": "slug-required",
+    "label": "safe",
+    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+    "source": "constructed: slug-nested with a required separator"
+  },
+  {
+    "flags": "i",
+    "id": "dotted-host-required",
+    "label": "safe",
+    "pattern": "^[a-z0-9]+(?:\\.[a-z0-9]+)*$",
+    "source": "constructed: dotted-host with a required separator"
+  },
+  {
+    "flags": "",
+    "id": "number-groups-required",
+    "label": "safe",
+    "pattern": "^\\d+(?:,\\d+)*$",
+    "source": "constructed: number-groups with a required separator"
+  },
+  {
+    "flags": "",
+    "id": "iso-date",
+    "label": "safe",
+    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+    "source": "constructed: bounded repeats"
+  },
+  {
+    "flags": "",
+    "id": "object-id",
+    "label": "safe",
+    "pattern": "^[0-9a-f]{24}$",
+    "source": "constructed: bounded repeat"
+  },
+  {
+    "flags": "",
+    "id": "hex-colour",
+    "label": "safe",
+    "pattern": "^#?[0-9a-fA-F]{6}$",
+    "source": "constructed: bounded repeat"
+  },
+  {
+    "flags": "",
+    "id": "bearer",
+    "label": "safe",
+    "pattern": "^Bearer [A-Za-z0-9._-]+$",
+    "source": "constructed: one character class"
+  },
+  {
+    "flags": "",
+    "id": "country",
+    "label": "safe",
+    "pattern": "^[A-Z]{2}$",
+    "source": "constructed: bounded repeat"
+  },
+  {
+    "flags": "",
+    "id": "todo",
+    "label": "safe",
+    "pattern": "\\bTODO\\b",
+    "source": "constructed: literal"
+  },
+  {
+    "flags": "",
+    "id": "phone",
+    "label": "safe",
+    "pattern": "^\\+?[0-9]{7,15}$",
+    "source": "constructed: bounded repeat"
+  },
+  {
+    "flags": "",
+    "id": "api-version",
+    "label": "safe",
+    "pattern": "^\\/api\\/v\\d+\\/",
+    "source": "constructed: one quantifier"
+  },
+  {
+    "flags": "",
+    "id": "simple-email",
+    "label": "safe",
+    "pattern": "^[^@\\s]+@[^@\\s.]+(?:\\.[^@\\s.]+)+$",
+    "source": "constructed: disjoint classes around separators"
+  }
+]

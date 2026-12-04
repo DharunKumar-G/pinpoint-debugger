@@ -1,0 +1,3029 @@
+{
+  "entries": {
+    "01b0180a4f1bfbc8": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..02f3bb1 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -78,7 +78,7 @@ export class BookingStore {\n     const booking = this.get(id);\n     if (booking.status === 'cancelled') throw new HttpError(409, 'ALREADY_CANCELLED');\n     const room = roomById(roomId);\n-    const target = this.schedule.get(slot(room.id, booking.day)) as Booking[];\n+    const target = this.day(room.id, booking.day);\n     if (overlaps(target, booking.start, booking.end)) throw new HttpError(409, 'ROOM_TAKEN');\n     const from = this.day(booking.roomId, booking.day);\n     from.splice(from.indexOf(booking), 1);\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p04b1a01c",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "detail": "UNRESOLVED: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "UNRESOLVED: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "6 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "s0002 /end = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0002 /start = 0: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0002 /start = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0008 /end = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0008 /start = 0: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "0391e243a386c13a": {
+      "diff": "diff --git a/bench/zoo-release/polls/src/polls.ts b/bench/zoo-release/polls/src/polls.ts\nindex 1b321f9..33f76d1 100644\n--- a/bench/zoo-release/polls/src/polls.ts\n+++ b/bench/zoo-release/polls/src/polls.ts\n@@ -88,7 +88,7 @@ export function results(poll: Poll): Results {\n     share: total === 0 ? 0 : Math.round((o.count / total) * 1000) / 10,\n   }));\n   const voted = options.filter((o) => o.count > 0);\n-  const leader = voted.reduce((best, o) => (o.count > best.count ? o : best));\n+  const leader = voted.reduce((best, o) => (o.count > best.count ? o : best), options[0]);\n   return {\n     pollId: poll.id,\n     closed: poll.closed,\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "pd832c2bd",
+        "results": [
+          {
+            "detail": "bench/zoo-release/polls/src/polls.ts(91,55): error TS18048: 'best' is possibly 'undefined'.\nbench/zoo-release/polls/src/polls.ts(97,19): error TS18048: 'leader' is possibly 'undefined'.\nbench/zoo-release/polls/src/polls.ts(97,37): error TS18048: 'leader' is possibly 'undefined'.\nbench/zoo-release/polls/src/polls.ts(97,58): error TS18048: 'leader' is possibly 'undefined'.",
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "09cbed002432c308": {
+      "diff": "diff --git a/bench/zoo-release/polls/src/polls.ts b/bench/zoo-release/polls/src/polls.ts\nindex 1b321f9..6e4216d 100644\n--- a/bench/zoo-release/polls/src/polls.ts\n+++ b/bench/zoo-release/polls/src/polls.ts\n@@ -88,12 +88,14 @@ export function results(poll: Poll): Results {\n     share: total === 0 ? 0 : Math.round((o.count / total) * 1000) / 10,\n   }));\n   const voted = options.filter((o) => o.count > 0);\n-  const leader = voted.reduce((best, o) => (o.count > best.count ? o : best));\n+  const leader =\n+    voted.length === 0 ? null : voted.reduce((best, o) => (o.count > best.count ? o : best));\n   return {\n     pollId: poll.id,\n     closed: poll.closed,\n     total,\n     options,\n-    winner: { id: leader.id, label: leader.label, count: leader.count },\n+    winner:\n+      leader === null ? null : { id: leader.id, label: leader.label, count: leader.count },\n   };\n }\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "p21f40b0d",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "4 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "0c7f2d2f6bbe5650": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..5feb211 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -78,10 +78,13 @@ export class BookingStore {\n     const booking = this.get(id);\n     if (booking.status === 'cancelled') throw new HttpError(409, 'ALREADY_CANCELLED');\n     const room = roomById(roomId);\n-    const target = this.schedule.get(slot(room.id, booking.day)) as Booking[];\n+    const key = slot(room.id, booking.day);\n+    const target = (this.schedule.get(key) ?? []) as Booking[];\n+    this.schedule.set(key, target);\n     if (overlaps(target, booking.start, booking.end)) throw new HttpError(409, 'ROOM_TAKEN');\n     const from = this.day(booking.roomId, booking.day);\n-    from.splice(from.indexOf(booking), 1);\n+    const at = from.indexOf(booking);\n+    if (at !== -1) from.splice(at, 1);\n     booking.roomId = room.id;\n     booking.price = (booking.end - booking.start) * room.pricePerHour;\n     insertByStart(target, booking);\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p4bf2a0ce",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "detail": "UNRESOLVED: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "UNRESOLVED: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "6 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "s0002 /end = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0002 /start = 0: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0002 /start = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0008 /end = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0008 /start = 0: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "1a5f182b040368cd": {
+      "diff": "diff --git a/bench/zoo-release/notes/src/notes.ts b/bench/zoo-release/notes/src/notes.ts\nindex 91dba23..8997477 100644\n--- a/bench/zoo-release/notes/src/notes.ts\n+++ b/bench/zoo-release/notes/src/notes.ts\n@@ -64,8 +64,8 @@ export class NoteStore {\n }\n \n /** Notes whose title or body holds every word of the query, best match first. */\n-export function search(notes: readonly Note[], query: { q: string }): Note[] {\n-  const terms = query.q\n+export function search(notes: readonly Note[], query: { q?: string }): Note[] {\n+  const terms = (query.q ?? '')\n     .split(/\\s+/)\n     .map((term) => term.toLowerCase())\n     .filter((term) => term !== '');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p4544d88f",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0003: step s0002 POST /api/notes/{{id}}/share: body differs\nrun r0011: step s0002 POST /api/notes/{{id}}/share: body differs\nrun r0015: step s0002 POST /api/notes/{{id}}/share: body differs",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "1a63b7f708e1b2d7": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..e731c77 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -89,6 +89,7 @@ export type TaskPage = { items: Task[]; page: number; pages: number; pageNumbers\n \n /** One page of tasks, with the page numbers a client shows as links. */\n export function paginate(all: Task[], page: number, size: number): TaskPage {\n+  if (!(size >= 1)) throw new HttpError(400, 'INVALID_SIZE');\n   const pages = Math.ceil(all.length / size);\n   const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1);\n   if (page < 1 || (pages > 0 && page > pages)) throw new HttpError(404, 'PAGE_NOT_FOUND');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p0b966b71",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0023: step s0053 GET /api/tasks?page=1&size=0: status 200 -> 400",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "1b20512cb0e790b8": {
+      "diff": "diff --git a/bench/zoo-release/notes/src/app.ts b/bench/zoo-release/notes/src/app.ts\nindex 0b9085f..c4d5405 100644\n--- a/bench/zoo-release/notes/src/app.ts\n+++ b/bench/zoo-release/notes/src/app.ts\n@@ -62,7 +62,9 @@ export function createApp(opts: AppOptions): Express {\n     res.status(201).json(note);\n   });\n   app.get('/api/notes/search', (req, res) => {\n-    res.json(search(store.all(), req.query as { q: string }));\n+    const q = req.query.q;\n+    if (typeof q !== 'string') throw new HttpError(400, 'BAD_QUERY');\n+    res.json(search(store.all(), { q }));\n   });\n   app.get('/api/notes/:id', (req, res) => {\n     res.json(store.get(req.params.id));\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p3de52f89",
+        "results": [
+          {
+            "detail": "bench/src/cli.ts(11,57): error TS2307: Cannot find module './experiments/e4' or its corresponding type declarations.",
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "35139bab6159d793": {
+      "diff": "diff --git a/bench/zoo-release/polls/src/polls.ts b/bench/zoo-release/polls/src/polls.ts\nindex 1b321f9..0df9b57 100644\n--- a/bench/zoo-release/polls/src/polls.ts\n+++ b/bench/zoo-release/polls/src/polls.ts\n@@ -88,12 +88,12 @@ export function results(poll: Poll): Results {\n     share: total === 0 ? 0 : Math.round((o.count / total) * 1000) / 10,\n   }));\n   const voted = options.filter((o) => o.count > 0);\n-  const leader = voted.reduce((best, o) => (o.count > best.count ? o : best));\n+  const leader = voted.length === 0 ? null : voted.reduce((best, o) => (o.count > best.count ? o : best));\n   return {\n     pollId: poll.id,\n     closed: poll.closed,\n     total,\n     options,\n-    winner: { id: leader.id, label: leader.label, count: leader.count },\n+    winner: leader ? { id: leader.id, label: leader.label, count: leader.count } : null,\n   };\n }\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "p454deb04",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "4 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "36a13bf96c584697": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..b7982d3 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -78,13 +78,15 @@ export class BookingStore {\n     const booking = this.get(id);\n     if (booking.status === 'cancelled') throw new HttpError(409, 'ALREADY_CANCELLED');\n     const room = roomById(roomId);\n-    const target = this.schedule.get(slot(room.id, booking.day)) as Booking[];\n+    const targetKey = slot(room.id, booking.day);\n+    const target = this.schedule.get(targetKey) ?? [];\n     if (overlaps(target, booking.start, booking.end)) throw new HttpError(409, 'ROOM_TAKEN');\n     const from = this.day(booking.roomId, booking.day);\n     from.splice(from.indexOf(booking), 1);\n     booking.roomId = room.id;\n     booking.price = (booking.end - booking.start) * room.pricePerHour;\n     insertByStart(target, booking);\n+    this.schedule.set(targetKey, target);\n     return booking;\n   }\n \n@@ -102,7 +104,7 @@ export function overlaps(\n   start: number,\n   end: number,\n ): boolean {\n-  if (day === undefined) return false;\n+  if (day === undefined || day.length === 0) return false;\n   // Bookings never overlap each other, so the one that starts last also ends last.\n   const last = day[day.length - 1] as Booking;\n   if (start >= last.end) return false;\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p85e9e3cb",
+        "results": [
+          {
+            "detail": "bench/src/cli.ts(11,57): error TS2307: Cannot find module './experiments/e4' or its corresponding type declarations.",
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "36d15848d1d87b58": {
+      "diff": "diff --git a/bench/zoo-release/polls/src/polls.ts b/bench/zoo-release/polls/src/polls.ts\nindex 1b321f9..a3a762c 100644\n--- a/bench/zoo-release/polls/src/polls.ts\n+++ b/bench/zoo-release/polls/src/polls.ts\n@@ -88,12 +88,13 @@ export function results(poll: Poll): Results {\n     share: total === 0 ? 0 : Math.round((o.count / total) * 1000) / 10,\n   }));\n   const voted = options.filter((o) => o.count > 0);\n-  const leader = voted.reduce((best, o) => (o.count > best.count ? o : best));\n+  const leader =\n+    voted.length === 0 ? null : voted.reduce((best, o) => (o.count > best.count ? o : best));\n   return {\n     pollId: poll.id,\n     closed: poll.closed,\n     total,\n     options,\n-    winner: { id: leader.id, label: leader.label, count: leader.count },\n+    winner: leader ? { id: leader.id, label: leader.label, count: leader.count } : null,\n   };\n }\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "pc0f67c6d",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "4 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "37fbd1fdf8203add": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..c4715d1 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -78,7 +78,9 @@ export class BookingStore {\n     const booking = this.get(id);\n     if (booking.status === 'cancelled') throw new HttpError(409, 'ALREADY_CANCELLED');\n     const room = roomById(roomId);\n-    const target = this.schedule.get(slot(room.id, booking.day)) as Booking[];\n+    const key = slot(room.id, booking.day);\n+    const target = (this.schedule.get(key) ?? []) as Booking[];\n+    this.schedule.set(key, target);\n     if (overlaps(target, booking.start, booking.end)) throw new HttpError(409, 'ROOM_TAKEN');\n     const from = this.day(booking.roomId, booking.day);\n     from.splice(from.indexOf(booking), 1);\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "pf0dea1c0",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "detail": "UNRESOLVED: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "UNRESOLVED: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "6 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "s0002 /end = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0002 /start = 0: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0002 /start = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0008 /end = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0008 /start = 0: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "3dc8b4e880dc1296": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..4df0ccb 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -78,8 +78,13 @@ export class BookingStore {\n     const booking = this.get(id);\n     if (booking.status === 'cancelled') throw new HttpError(409, 'ALREADY_CANCELLED');\n     const room = roomById(roomId);\n-    const target = this.schedule.get(slot(room.id, booking.day)) as Booking[];\n-    if (overlaps(target, booking.start, booking.end)) throw new HttpError(409, 'ROOM_TAKEN');\n+    const key = slot(room.id, booking.day);\n+    let target = this.schedule.get(key);\n+    if (!target) {\n+      target = [];\n+      this.schedule.set(key, target);\n+    }\n+    if (target.length > 0 && overlaps(target, booking.start, booking.end)) throw new HttpError(409, 'ROOM_TAKEN');\n     const from = this.day(booking.roomId, booking.day);\n     from.splice(from.indexOf(booking), 1);\n     booking.roomId = room.id;\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p4ccc6d35",
+        "results": [
+          {
+            "detail": "bench/src/cli.ts(11,57): error TS2307: Cannot find module './experiments/e4' or its corresponding type declarations.",
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "3f42226f517922ba": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..776885e 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -89,6 +89,7 @@ export type TaskPage = { items: Task[]; page: number; pages: number; pageNumbers\n \n /** One page of tasks, with the page numbers a client shows as links. */\n export function paginate(all: Task[], page: number, size: number): TaskPage {\n+  if (!(size > 0) && all.length > 0) throw new HttpError(400, 'INVALID_PAGE_SIZE');\n   const pages = Math.ceil(all.length / size);\n   const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1);\n   if (page < 1 || (pages > 0 && page > pages)) throw new HttpError(404, 'PAGE_NOT_FOUND');\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "p851b30ed",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "5 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "434dd6e6782c3d48": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..a3dd46e 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -102,7 +102,7 @@ export function overlaps(\n   start: number,\n   end: number,\n ): boolean {\n-  if (day === undefined) return false;\n+  if (day === undefined || day.length === 0) return false;\n   // Bookings never overlap each other, so the one that starts last also ends last.\n   const last = day[day.length - 1] as Booking;\n   if (start >= last.end) return false;\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "pe1f0e6d8",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "8 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "30 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "437dc907405d79e4": {
+      "diff": "diff --git a/bench/zoo-release/notes/src/notes.ts b/bench/zoo-release/notes/src/notes.ts\nindex 91dba23..8997477 100644\n--- a/bench/zoo-release/notes/src/notes.ts\n+++ b/bench/zoo-release/notes/src/notes.ts\n@@ -64,8 +64,8 @@ export class NoteStore {\n }\n \n /** Notes whose title or body holds every word of the query, best match first. */\n-export function search(notes: readonly Note[], query: { q: string }): Note[] {\n-  const terms = query.q\n+export function search(notes: readonly Note[], query: { q?: string }): Note[] {\n+  const terms = (query.q ?? '')\n     .split(/\\s+/)\n     .map((term) => term.toLowerCase())\n     .filter((term) => term !== '');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p4544d88f",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0003: step s0002 POST /api/notes/{{id}}/share: body differs\nrun r0011: step s0002 POST /api/notes/{{id}}/share: body differs\nrun r0015: step s0002 POST /api/notes/{{id}}/share: body differs",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "45a863978bbb0631": {
+      "diff": "diff --git a/bench/zoo-release/notes/src/notes.ts b/bench/zoo-release/notes/src/notes.ts\nindex 91dba23..c7e44b6 100644\n--- a/bench/zoo-release/notes/src/notes.ts\n+++ b/bench/zoo-release/notes/src/notes.ts\n@@ -82,7 +82,7 @@ export function search(notes: readonly Note[], query: { q: string }): Note[] {\n \n /** The note as Markdown: title, tags line, body. */\n export function exportNote(note: Note): string {\n-  const tags = note.tags;\n+  const tags = note.tags ?? [];\n   const tagLine = tags.map((tag) => `#${tag}`).join(' ');\n   return [`# ${note.title}`, tagLine, '', note.body]\n     .filter((line, i) => i !== 1 || line)\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "pe29e11d7",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0004: step s0021 POST /api/notes/{{id_3}}/share: body differs\nrun r0025: step s0038 POST /api/notes/{{id_10}}/share: body differs",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "4a271ef6fff4619a": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..ec53593 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -90,7 +90,7 @@ export type TaskPage = { items: Task[]; page: number; pages: number; pageNumbers\n /** One page of tasks, with the page numbers a client shows as links. */\n export function paginate(all: Task[], page: number, size: number): TaskPage {\n   const pages = Math.ceil(all.length / size);\n-  const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1);\n+  const pageNumbers = Array.from({ length: Number.isFinite(pages) ? pages : 0 }, (_, i) => i + 1);\n   if (page < 1 || (pages > 0 && page > pages)) throw new HttpError(404, 'PAGE_NOT_FOUND');\n   const start = (page - 1) * size;\n   return { items: all.slice(start, start + size), page, pages, pageNumbers };\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "pb949b001",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "5 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "4afe249aadf9e62d": {
+      "diff": "diff --git a/bench/zoo-release/notes/src/notes.ts b/bench/zoo-release/notes/src/notes.ts\nindex 91dba23..8997477 100644\n--- a/bench/zoo-release/notes/src/notes.ts\n+++ b/bench/zoo-release/notes/src/notes.ts\n@@ -64,8 +64,8 @@ export class NoteStore {\n }\n \n /** Notes whose title or body holds every word of the query, best match first. */\n-export function search(notes: readonly Note[], query: { q: string }): Note[] {\n-  const terms = query.q\n+export function search(notes: readonly Note[], query: { q?: string }): Note[] {\n+  const terms = (query.q ?? '')\n     .split(/\\s+/)\n     .map((term) => term.toLowerCase())\n     .filter((term) => term !== '');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p4544d88f",
+        "results": [
+          {
+            "detail": "bench/src/cli.ts(11,57): error TS2307: Cannot find module './experiments/e4' or its corresponding type declarations.",
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "616fc877b9284bf0": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..7e3cd50 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -89,6 +89,7 @@ export type TaskPage = { items: Task[]; page: number; pages: number; pageNumbers\n \n /** One page of tasks, with the page numbers a client shows as links. */\n export function paginate(all: Task[], page: number, size: number): TaskPage {\n+  if (size < 1) throw new HttpError(400, 'BAD_QUERY');\n   const pages = Math.ceil(all.length / size);\n   const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1);\n   if (page < 1 || (pages > 0 && page > pages)) throw new HttpError(404, 'PAGE_NOT_FOUND');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "paa97153e",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0023: step s0053 GET /api/tasks?page=1&size=0: status 200 -> 400",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "68cc8076c6ffcea1": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..36c4536 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -66,7 +66,10 @@ export class BookingStore {\n   cancel(id: string): Booking {\n     const booking = this.get(id);\n     const day = this.schedule.get(slot(booking.roomId, booking.day));\n-    const active = day?.find((b) => b.id === id) as Booking;\n+    const active = day?.find((b) => b.id === id);\n+    if (!active || booking.status === 'cancelled') {\n+      throw new HttpError(409, 'ALREADY_CANCELLED');\n+    }\n     active.status = 'cancelled';\n     day?.splice(day.indexOf(active), 1);\n     this.refunded += active.price;\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p896aa244",
+        "results": [
+          {
+            "detail": "bench/src/cli.ts(11,57): error TS2307: Cannot find module './experiments/e4' or its corresponding type declarations.",
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "6b17c2246d0fd147": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..c1a6f53 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -89,6 +89,7 @@ export type TaskPage = { items: Task[]; page: number; pages: number; pageNumbers\n \n /** One page of tasks, with the page numbers a client shows as links. */\n export function paginate(all: Task[], page: number, size: number): TaskPage {\n+  if (size <= 0) throw new HttpError(400, 'INVALID_PAGE_SIZE');\n   const pages = Math.ceil(all.length / size);\n   const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1);\n   if (page < 1 || (pages > 0 && page > pages)) throw new HttpError(404, 'PAGE_NOT_FOUND');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p933f6088",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0023: step s0053 GET /api/tasks?page=1&size=0: status 200 -> 400",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "6bf58ae7ae3d6515": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..a3dd46e 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -102,7 +102,7 @@ export function overlaps(\n   start: number,\n   end: number,\n ): boolean {\n-  if (day === undefined) return false;\n+  if (day === undefined || day.length === 0) return false;\n   // Bookings never overlap each other, so the one that starts last also ends last.\n   const last = day[day.length - 1] as Booking;\n   if (start >= last.end) return false;\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "pe1f0e6d8",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "8 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "30 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "6f79803e5838c940": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..117f43a 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -65,6 +65,7 @@ export class BookingStore {\n   /** Cancels a booking and refunds its price. */\n   cancel(id: string): Booking {\n     const booking = this.get(id);\n+    if (booking.status === 'cancelled') throw new HttpError(409, 'ALREADY_CANCELLED');\n     const day = this.schedule.get(slot(booking.roomId, booking.day));\n     const active = day?.find((b) => b.id === id) as Booking;\n     active.status = 'cancelled';\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "p91b3e029",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "9 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "20 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "71fc4051c3b01ba5": {
+      "diff": "diff --git a/bench/zoo-release/polls/src/polls.ts b/bench/zoo-release/polls/src/polls.ts\nindex 1b321f9..66cfac0 100644\n--- a/bench/zoo-release/polls/src/polls.ts\n+++ b/bench/zoo-release/polls/src/polls.ts\n@@ -88,12 +88,13 @@ export function results(poll: Poll): Results {\n     share: total === 0 ? 0 : Math.round((o.count / total) * 1000) / 10,\n   }));\n   const voted = options.filter((o) => o.count > 0);\n-  const leader = voted.reduce((best, o) => (o.count > best.count ? o : best));\n+  const leader =\n+    voted.length === 0 ? null : voted.reduce((best, o) => (o.count > best.count ? o : best));\n   return {\n     pollId: poll.id,\n     closed: poll.closed,\n     total,\n     options,\n-    winner: { id: leader.id, label: leader.label, count: leader.count },\n+    winner: leader === null ? null : { id: leader.id, label: leader.label, count: leader.count },\n   };\n }\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "p703d70f0",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "4 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "764b0288ab7dc8f8": {
+      "diff": "diff --git a/bench/zoo-release/notes/src/app.ts b/bench/zoo-release/notes/src/app.ts\nindex 0b9085f..75b87cd 100644\n--- a/bench/zoo-release/notes/src/app.ts\n+++ b/bench/zoo-release/notes/src/app.ts\n@@ -56,7 +56,7 @@ export function createApp(opts: AppOptions): Express {\n     const input = req.body as NoteInput;\n     textField(input.title, 'BAD_TITLE');\n     const note = store.add(\n-      { title: input.title, body: input.body ?? '', tags: input.tags },\n+      { title: input.title, body: input.body ?? '', tags: input.tags ?? [] },\n       userOf(req) ?? 'anonymous',\n     );\n     res.status(201).json(note);\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p3e6f3ae1",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0004: step s0021 POST /api/notes/{{id_3}}/share: body differs\nrun r0025: step s0038 POST /api/notes/{{id_10}}/share: body differs\nrun r0034: step s0053 POST /api/notes: body differs\nrun r0041: step s0053 POST /api/notes: body differs",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "7771e8022f5ef2cd": {
+      "diff": "diff --git a/bench/zoo-release/shopzero/src/checkout.ts b/bench/zoo-release/shopzero/src/checkout.ts\nindex 7e18809..8b5ce36 100644\n--- a/bench/zoo-release/shopzero/src/checkout.ts\n+++ b/bench/zoo-release/shopzero/src/checkout.ts\n@@ -12,6 +12,7 @@ export function checkout(store: Store, cartId: string): Receipt {\n   const billable = cart.items\n     .filter((item) => item.qty > 0)\n     .map((item) => ({ ...getProduct(item.productId), qty: item.qty }));\n+  if (billable.length === 0) throw new HttpError(400, 'EMPTY_CART');\n \n   const heaviest = billable.reduce((a, b) => (b.weight > a.weight ? b : a));\n   const itemCount = billable.reduce((count, item) => count + item.qty, 0);\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "p10f5b901",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "10 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "10 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "8030ce8729c960ec": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..1d55ec3 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -89,6 +89,7 @@ export type TaskPage = { items: Task[]; page: number; pages: number; pageNumbers\n \n /** One page of tasks, with the page numbers a client shows as links. */\n export function paginate(all: Task[], page: number, size: number): TaskPage {\n+  if (!Number.isInteger(size) || size < 1) throw new HttpError(400, 'INVALID_PAGE_SIZE');\n   const pages = Math.ceil(all.length / size);\n   const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1);\n   if (page < 1 || (pages > 0 && page > pages)) throw new HttpError(404, 'PAGE_NOT_FOUND');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p1a527530",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0023: step s0053 GET /api/tasks?page=1&size=0: status 200 -> 400",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "83c1862e94b53646": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..17413f7 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -72,6 +72,7 @@ export function checkTags(value: unknown): string[] {\n \n export function applyPatch(task: Task, patch: TaskPatch): Task {\n   if (patch.title !== undefined) {\n+    if (typeof patch.title !== 'string') throw new HttpError(400, 'BAD_TITLE');\n     const title = patch.title.trim();\n     if (title === '') throw new HttpError(400, 'BAD_TITLE');\n     task.title = title;\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "p8254e1a7",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "5 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "5 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "881789ea1cd5286d": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..2e915ce 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -54,6 +54,7 @@ export function dueDate(value: unknown): string | undefined {\n   if (value === undefined || value === null || value === '') return undefined;\n   if (typeof value !== 'string') throw new HttpError(400, 'BAD_DUE_DATE');\n   const date = new Date(value);\n+  if (Number.isNaN(date.getTime())) throw new HttpError(400, 'BAD_DUE_DATE');\n   return date.toISOString();\n }\n \n",
+      "report": {
+        "allGreen": true,
+        "patchId": "pec8ba9a2",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "4 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "8efa3d59e0c5647e": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..17413f7 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -72,6 +72,7 @@ export function checkTags(value: unknown): string[] {\n \n export function applyPatch(task: Task, patch: TaskPatch): Task {\n   if (patch.title !== undefined) {\n+    if (typeof patch.title !== 'string') throw new HttpError(400, 'BAD_TITLE');\n     const title = patch.title.trim();\n     if (title === '') throw new HttpError(400, 'BAD_TITLE');\n     task.title = title;\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "p8254e1a7",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "5 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "5 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "90f6c9ff86da0fe1": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..17413f7 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -72,6 +72,7 @@ export function checkTags(value: unknown): string[] {\n \n export function applyPatch(task: Task, patch: TaskPatch): Task {\n   if (patch.title !== undefined) {\n+    if (typeof patch.title !== 'string') throw new HttpError(400, 'BAD_TITLE');\n     const title = patch.title.trim();\n     if (title === '') throw new HttpError(400, 'BAD_TITLE');\n     task.title = title;\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "p8254e1a7",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "5 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "5 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "9d20faa18351b461": {
+      "diff": "diff --git a/bench/zoo-release/shopzero/src/checkout.ts b/bench/zoo-release/shopzero/src/checkout.ts\nindex 7e18809..f275a91 100644\n--- a/bench/zoo-release/shopzero/src/checkout.ts\n+++ b/bench/zoo-release/shopzero/src/checkout.ts\n@@ -13,6 +13,8 @@ export function checkout(store: Store, cartId: string): Receipt {\n     .filter((item) => item.qty > 0)\n     .map((item) => ({ ...getProduct(item.productId), qty: item.qty }));\n \n+  if (billable.length === 0) throw new HttpError(400, 'EMPTY_CART');\n+\n   const heaviest = billable.reduce((a, b) => (b.weight > a.weight ? b : a));\n   const itemCount = billable.reduce((count, item) => count + item.qty, 0);\n   const total = billable.reduce((sum, item) => sum + item.price * item.qty, 0);\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "pe6ba6480",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "10 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "10 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "a0dfe825d55d8346": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..d9c6278 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -89,6 +89,7 @@ export type TaskPage = { items: Task[]; page: number; pages: number; pageNumbers\n \n /** One page of tasks, with the page numbers a client shows as links. */\n export function paginate(all: Task[], page: number, size: number): TaskPage {\n+  if (size < 1) throw new HttpError(400, 'INVALID_PAGE_SIZE');\n   const pages = Math.ceil(all.length / size);\n   const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1);\n   if (page < 1 || (pages > 0 && page > pages)) throw new HttpError(404, 'PAGE_NOT_FOUND');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p9f2acc84",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0023: step s0053 GET /api/tasks?page=1&size=0: status 200 -> 400",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "a30e789683c163ae": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..1041f81 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -78,13 +78,15 @@ export class BookingStore {\n     const booking = this.get(id);\n     if (booking.status === 'cancelled') throw new HttpError(409, 'ALREADY_CANCELLED');\n     const room = roomById(roomId);\n-    const target = this.schedule.get(slot(room.id, booking.day)) as Booking[];\n+    const key = slot(room.id, booking.day);\n+    const target = this.schedule.get(key) ?? [];\n     if (overlaps(target, booking.start, booking.end)) throw new HttpError(409, 'ROOM_TAKEN');\n     const from = this.day(booking.roomId, booking.day);\n     from.splice(from.indexOf(booking), 1);\n     booking.roomId = room.id;\n     booking.price = (booking.end - booking.start) * room.pricePerHour;\n     insertByStart(target, booking);\n+    this.schedule.set(key, target);\n     return booking;\n   }\n \n@@ -102,7 +104,7 @@ export function overlaps(\n   start: number,\n   end: number,\n ): boolean {\n-  if (day === undefined) return false;\n+  if (day === undefined || day.length === 0) return false;\n   // Bookings never overlap each other, so the one that starts last also ends last.\n   const last = day[day.length - 1] as Booking;\n   if (start >= last.end) return false;\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "p6a7fd1c5",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "6 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "30 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "b58c85ceabc1ee3e": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..2e915ce 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -54,6 +54,7 @@ export function dueDate(value: unknown): string | undefined {\n   if (value === undefined || value === null || value === '') return undefined;\n   if (typeof value !== 'string') throw new HttpError(400, 'BAD_DUE_DATE');\n   const date = new Date(value);\n+  if (Number.isNaN(date.getTime())) throw new HttpError(400, 'BAD_DUE_DATE');\n   return date.toISOString();\n }\n \n",
+      "report": {
+        "allGreen": true,
+        "patchId": "pec8ba9a2",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "4 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "bacc9cc6ca7d59f6": {
+      "diff": "diff --git a/bench/zoo-release/notes/src/notes.ts b/bench/zoo-release/notes/src/notes.ts\nindex 91dba23..64c6355 100644\n--- a/bench/zoo-release/notes/src/notes.ts\n+++ b/bench/zoo-release/notes/src/notes.ts\n@@ -65,7 +65,7 @@ export class NoteStore {\n \n /** Notes whose title or body holds every word of the query, best match first. */\n export function search(notes: readonly Note[], query: { q: string }): Note[] {\n-  const terms = query.q\n+  const terms = (query.q ?? '')\n     .split(/\\s+/)\n     .map((term) => term.toLowerCase())\n     .filter((term) => term !== '');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p703b6796",
+        "results": [
+          {
+            "detail": "bench/src/cli.ts(11,57): error TS2307: Cannot find module './experiments/e4' or its corresponding type declarations.",
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "bcf41089f77dac45": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..82bfb53 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -89,6 +89,7 @@ export type TaskPage = { items: Task[]; page: number; pages: number; pageNumbers\n \n /** One page of tasks, with the page numbers a client shows as links. */\n export function paginate(all: Task[], page: number, size: number): TaskPage {\n+  if (!Number.isInteger(size) || size < 1) throw new HttpError(400, 'INVALID_SIZE');\n   const pages = Math.ceil(all.length / size);\n   const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1);\n   if (page < 1 || (pages > 0 && page > pages)) throw new HttpError(404, 'PAGE_NOT_FOUND');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p6d8c6149",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0023: step s0053 GET /api/tasks?page=1&size=0: status 200 -> 400",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "bdc721213675c644": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..252b06c 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -66,7 +66,10 @@ export class BookingStore {\n   cancel(id: string): Booking {\n     const booking = this.get(id);\n     const day = this.schedule.get(slot(booking.roomId, booking.day));\n-    const active = day?.find((b) => b.id === id) as Booking;\n+    const active = day?.find((b) => b.id === id);\n+    if (!active) {\n+      throw Object.assign(new Error('ALREADY_CANCELLED'), { status: 409 });\n+    }\n     active.status = 'cancelled';\n     day?.splice(day.indexOf(active), 1);\n     this.refunded += active.price;\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "p460a016a",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "9 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "20 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "bebc5bdd132bcb73": {
+      "diff": "diff --git a/bench/zoo-release/notes/src/notes.ts b/bench/zoo-release/notes/src/notes.ts\nindex 91dba23..c7e44b6 100644\n--- a/bench/zoo-release/notes/src/notes.ts\n+++ b/bench/zoo-release/notes/src/notes.ts\n@@ -82,7 +82,7 @@ export function search(notes: readonly Note[], query: { q: string }): Note[] {\n \n /** The note as Markdown: title, tags line, body. */\n export function exportNote(note: Note): string {\n-  const tags = note.tags;\n+  const tags = note.tags ?? [];\n   const tagLine = tags.map((tag) => `#${tag}`).join(' ');\n   return [`# ${note.title}`, tagLine, '', note.body]\n     .filter((line, i) => i !== 1 || line)\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "pe29e11d7",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0004: step s0021 POST /api/notes/{{id_3}}/share: body differs\nrun r0025: step s0038 POST /api/notes/{{id_10}}/share: body differs",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "c12ff9c0b3638b85": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..98c4794 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -78,7 +78,9 @@ export class BookingStore {\n     const booking = this.get(id);\n     if (booking.status === 'cancelled') throw new HttpError(409, 'ALREADY_CANCELLED');\n     const room = roomById(roomId);\n-    const target = this.schedule.get(slot(room.id, booking.day)) as Booking[];\n+    const targetKey = slot(room.id, booking.day);\n+    const target = this.schedule.get(targetKey) ?? [];\n+    this.schedule.set(targetKey, target);\n     if (overlaps(target, booking.start, booking.end)) throw new HttpError(409, 'ROOM_TAKEN');\n     const from = this.day(booking.roomId, booking.day);\n     from.splice(from.indexOf(booking), 1);\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p4b2fcbd0",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "detail": "UNRESOLVED: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "UNRESOLVED: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "6 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "s0002 /end = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0002 /start = 0: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0002 /start = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0008 /end = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0008 /start = 0: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "c13ad12d1cbb00c9": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..17413f7 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -72,6 +72,7 @@ export function checkTags(value: unknown): string[] {\n \n export function applyPatch(task: Task, patch: TaskPatch): Task {\n   if (patch.title !== undefined) {\n+    if (typeof patch.title !== 'string') throw new HttpError(400, 'BAD_TITLE');\n     const title = patch.title.trim();\n     if (title === '') throw new HttpError(400, 'BAD_TITLE');\n     task.title = title;\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "p8254e1a7",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "5 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "5 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "c66679d3f9d5e3dd": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..a2cf6e1 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -78,7 +78,12 @@ export class BookingStore {\n     const booking = this.get(id);\n     if (booking.status === 'cancelled') throw new HttpError(409, 'ALREADY_CANCELLED');\n     const room = roomById(roomId);\n-    const target = this.schedule.get(slot(room.id, booking.day)) as Booking[];\n+    const key = slot(room.id, booking.day);\n+    let target = this.schedule.get(key);\n+    if (!target) {\n+      target = [];\n+      this.schedule.set(key, target);\n+    }\n     if (overlaps(target, booking.start, booking.end)) throw new HttpError(409, 'ROOM_TAKEN');\n     const from = this.day(booking.roomId, booking.day);\n     from.splice(from.indexOf(booking), 1);\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p18e96568",
+        "results": [
+          {
+            "detail": "bench/src/cli.ts(11,57): error TS2307: Cannot find module './experiments/e4' or its corresponding type declarations.",
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "d1314f0d51a217f2": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..19a9797 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -65,6 +65,7 @@ export class BookingStore {\n   /** Cancels a booking and refunds its price. */\n   cancel(id: string): Booking {\n     const booking = this.get(id);\n+    if (booking.status === 'cancelled') throw new HttpError(409, 'ALREADY_CANCELLED');\n     const day = this.schedule.get(slot(booking.roomId, booking.day));\n     const active = day?.find((b) => b.id === id) as Booking;\n     active.status = 'cancelled';\n@@ -102,7 +103,7 @@ export function overlaps(\n   start: number,\n   end: number,\n ): boolean {\n-  if (day === undefined) return false;\n+  if (day === undefined || day.length === 0) return false;\n   // Bookings never overlap each other, so the one that starts last also ends last.\n   const last = day[day.length - 1] as Booking;\n   if (start >= last.end) return false;\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "pee27b9bd",
+        "results": [
+          {
+            "detail": "bench/src/cli.ts(11,57): error TS2307: Cannot find module './experiments/e4' or its corresponding type declarations.",
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "d8fc0de715cd7a3e": {
+      "diff": "diff --git a/bench/zoo-release/polls/src/polls.ts b/bench/zoo-release/polls/src/polls.ts\nindex 1b321f9..13d5848 100644\n--- a/bench/zoo-release/polls/src/polls.ts\n+++ b/bench/zoo-release/polls/src/polls.ts\n@@ -66,7 +66,8 @@ export class PollStore {\n \n export function vote(poll: Poll, optionId: string): Option {\n   if (!poll.choices.some((c) => c.id === optionId)) throw new HttpError(404, 'OPTION_NOT_FOUND');\n-  const option = poll.tally.find((o) => o.id === optionId) as Option;\n+  const option = poll.tally.find((o) => o.id === optionId);\n+  if (!option) throw new HttpError(404, 'OPTION_NOT_FOUND');\n   option.count++;\n   return option;\n }\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "p429a2f3f",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "8 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "d9440d33a660ef10": {
+      "diff": "diff --git a/bench/zoo-release/notes/src/notes.ts b/bench/zoo-release/notes/src/notes.ts\nindex 91dba23..8dd8577 100644\n--- a/bench/zoo-release/notes/src/notes.ts\n+++ b/bench/zoo-release/notes/src/notes.ts\n@@ -82,7 +82,7 @@ export function search(notes: readonly Note[], query: { q: string }): Note[] {\n \n /** The note as Markdown: title, tags line, body. */\n export function exportNote(note: Note): string {\n-  const tags = note.tags;\n+  const tags: string[] = Array.isArray(note.tags) ? note.tags : [];\n   const tagLine = tags.map((tag) => `#${tag}`).join(' ');\n   return [`# ${note.title}`, tagLine, '', note.body]\n     .filter((line, i) => i !== 1 || line)\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p0ed61a5d",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0004: step s0021 POST /api/notes/{{id_3}}/share: body differs\nrun r0025: step s0038 POST /api/notes/{{id_10}}/share: body differs",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "d94e2a11050e4177": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..002b554 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -66,7 +66,10 @@ export class BookingStore {\n   cancel(id: string): Booking {\n     const booking = this.get(id);\n     const day = this.schedule.get(slot(booking.roomId, booking.day));\n-    const active = day?.find((b) => b.id === id) as Booking;\n+    const active = day?.find((b) => b.id === id);\n+    if (!active) {\n+      throw Object.assign(new Error(`booking ${id} is already cancelled`), { status: 409 });\n+    }\n     active.status = 'cancelled';\n     day?.splice(day.indexOf(active), 1);\n     this.refunded += active.price;\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p28773ed3",
+        "results": [
+          {
+            "detail": "bench/src/cli.ts(11,57): error TS2307: Cannot find module './experiments/e4' or its corresponding type declarations.",
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": false
+          },
+          {
+            "detail": "not run: gate 1 failed",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "df6bea57723ad39b": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..9c8b01e 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -89,6 +89,7 @@ export type TaskPage = { items: Task[]; page: number; pages: number; pageNumbers\n \n /** One page of tasks, with the page numbers a client shows as links. */\n export function paginate(all: Task[], page: number, size: number): TaskPage {\n+  if (!(size >= 1)) throw new HttpError(400, 'INVALID_PAGE_SIZE');\n   const pages = Math.ceil(all.length / size);\n   const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1);\n   if (page < 1 || (pages > 0 && page > pages)) throw new HttpError(404, 'PAGE_NOT_FOUND');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p973dbfc6",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0023: step s0053 GET /api/tasks?page=1&size=0: status 200 -> 400",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "e33782414fa7711f": {
+      "diff": "diff --git a/bench/zoo-release/notes/src/notes.ts b/bench/zoo-release/notes/src/notes.ts\nindex 91dba23..8997477 100644\n--- a/bench/zoo-release/notes/src/notes.ts\n+++ b/bench/zoo-release/notes/src/notes.ts\n@@ -64,8 +64,8 @@ export class NoteStore {\n }\n \n /** Notes whose title or body holds every word of the query, best match first. */\n-export function search(notes: readonly Note[], query: { q: string }): Note[] {\n-  const terms = query.q\n+export function search(notes: readonly Note[], query: { q?: string }): Note[] {\n+  const terms = (query.q ?? '')\n     .split(/\\s+/)\n     .map((term) => term.toLowerCase())\n     .filter((term) => term !== '');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p4544d88f",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0003: step s0002 POST /api/notes/{{id}}/share: body differs\nrun r0011: step s0002 POST /api/notes/{{id}}/share: body differs\nrun r0015: step s0002 POST /api/notes/{{id}}/share: body differs",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "eb73495ac1af9f8c": {
+      "diff": "diff --git a/bench/zoo-release/notes/src/notes.ts b/bench/zoo-release/notes/src/notes.ts\nindex 91dba23..8997477 100644\n--- a/bench/zoo-release/notes/src/notes.ts\n+++ b/bench/zoo-release/notes/src/notes.ts\n@@ -64,8 +64,8 @@ export class NoteStore {\n }\n \n /** Notes whose title or body holds every word of the query, best match first. */\n-export function search(notes: readonly Note[], query: { q: string }): Note[] {\n-  const terms = query.q\n+export function search(notes: readonly Note[], query: { q?: string }): Note[] {\n+  const terms = (query.q ?? '')\n     .split(/\\s+/)\n     .map((term) => term.toLowerCase())\n     .filter((term) => term !== '');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p4544d88f",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0003: step s0002 POST /api/notes/{{id}}/share: body differs\nrun r0011: step s0002 POST /api/notes/{{id}}/share: body differs\nrun r0015: step s0002 POST /api/notes/{{id}}/share: body differs",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "eea6a3e989fb5102": {
+      "diff": "diff --git a/bench/zoo-release/shopzero/src/checkout.ts b/bench/zoo-release/shopzero/src/checkout.ts\nindex 7e18809..f64ea1d 100644\n--- a/bench/zoo-release/shopzero/src/checkout.ts\n+++ b/bench/zoo-release/shopzero/src/checkout.ts\n@@ -7,11 +7,11 @@ export type Receipt = { orderId: string; total: number; shipping: number };\n \n export function checkout(store: Store, cartId: string): Receipt {\n   const cart = store.cart(cartId);\n-  if (cart.items.length === 0) throw new HttpError(400, 'EMPTY_CART');\n \n   const billable = cart.items\n     .filter((item) => item.qty > 0)\n     .map((item) => ({ ...getProduct(item.productId), qty: item.qty }));\n+  if (billable.length === 0) throw new HttpError(400, 'EMPTY_CART');\n \n   const heaviest = billable.reduce((a, b) => (b.weight > a.weight ? b : a));\n   const itemCount = billable.reduce((count, item) => count + item.qty, 0);\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "pcbadda11",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "10 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "10 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "f4b4105eccaa70d1": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..d9c6278 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -89,6 +89,7 @@ export type TaskPage = { items: Task[]; page: number; pages: number; pageNumbers\n \n /** One page of tasks, with the page numbers a client shows as links. */\n export function paginate(all: Task[], page: number, size: number): TaskPage {\n+  if (size < 1) throw new HttpError(400, 'INVALID_PAGE_SIZE');\n   const pages = Math.ceil(all.length / size);\n   const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1);\n   if (page < 1 || (pages > 0 && page > pages)) throw new HttpError(404, 'PAGE_NOT_FOUND');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p9f2acc84",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0023: step s0053 GET /api/tasks?page=1&size=0: status 200 -> 400",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "f4e8dcb4b21e4adb": {
+      "diff": "diff --git a/bench/zoo-release/polls/src/polls.ts b/bench/zoo-release/polls/src/polls.ts\nindex 1b321f9..b82c0f8 100644\n--- a/bench/zoo-release/polls/src/polls.ts\n+++ b/bench/zoo-release/polls/src/polls.ts\n@@ -65,6 +65,7 @@ export class PollStore {\n }\n \n export function vote(poll: Poll, optionId: string): Option {\n+  if (poll.closed) throw new HttpError(409, 'POLL_CLOSED');\n   if (!poll.choices.some((c) => c.id === optionId)) throw new HttpError(404, 'OPTION_NOT_FOUND');\n   const option = poll.tally.find((o) => o.id === optionId) as Option;\n   option.count++;\n@@ -88,12 +89,13 @@ export function results(poll: Poll): Results {\n     share: total === 0 ? 0 : Math.round((o.count / total) * 1000) / 10,\n   }));\n   const voted = options.filter((o) => o.count > 0);\n-  const leader = voted.reduce((best, o) => (o.count > best.count ? o : best));\n+  const leader =\n+    voted.length === 0 ? null : voted.reduce((best, o) => (o.count > best.count ? o : best));\n   return {\n     pollId: poll.id,\n     closed: poll.closed,\n     total,\n     options,\n-    winner: { id: leader.id, label: leader.label, count: leader.count },\n+    winner: leader === null ? null : { id: leader.id, label: leader.label, count: leader.count },\n   };\n }\n",
+      "report": {
+        "allGreen": true,
+        "patchId": "pc688292e",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "8 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "f6e7ac9c2f968da0": {
+      "diff": "diff --git a/bench/zoo-release/booking/src/bookings.ts b/bench/zoo-release/booking/src/bookings.ts\nindex 96d0139..02f3bb1 100644\n--- a/bench/zoo-release/booking/src/bookings.ts\n+++ b/bench/zoo-release/booking/src/bookings.ts\n@@ -78,7 +78,7 @@ export class BookingStore {\n     const booking = this.get(id);\n     if (booking.status === 'cancelled') throw new HttpError(409, 'ALREADY_CANCELLED');\n     const room = roomById(roomId);\n-    const target = this.schedule.get(slot(room.id, booking.day)) as Booking[];\n+    const target = this.day(room.id, booking.day);\n     if (overlaps(target, booking.start, booking.end)) throw new HttpError(409, 'ROOM_TAKEN');\n     const from = this.day(booking.roomId, booking.day);\n     from.splice(from.indexOf(booking), 1);\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p04b1a01c",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "detail": "UNRESOLVED: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": false
+          },
+          {
+            "detail": "UNRESOLVED: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": false
+          },
+          {
+            "detail": "6 passing run(s) unchanged",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": true
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "s0002 /end = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0002 /start = 0: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0002 /start = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0008 /end = 1: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move\ns0008 /start = 0: exception TypeError: Cannot read properties of undefined (reading 'end') at POST /api/bookings/:id/move",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": false
+          }
+        ]
+      }
+    },
+    "f85c11fb86f35c09": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/app.ts b/bench/zoo-release/tasks/src/app.ts\nindex 7682fe6..b56bf84 100644\n--- a/bench/zoo-release/tasks/src/app.ts\n+++ b/bench/zoo-release/tasks/src/app.ts\n@@ -36,6 +36,7 @@ export function createApp(opts: AppOptions): Express {\n   app.get('/api/tasks', (req, res) => {\n     const page = intQuery(req.query.page, 1);\n     const size = intQuery(req.query.size, DEFAULT_PAGE_SIZE);\n+    if (size < 1) throw new HttpError(400, 'BAD_QUERY');\n     const tag =\n       typeof req.query.tag === 'string' ? checkTags([req.query.tag])[0] : undefined;\n     const done = req.query.done === undefined ? undefined : req.query.done === 'true';\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "pe3a343cc",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0023: step s0053 GET /api/tasks?page=1&size=0: status 200 -> 400",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "f98c7d51644c3379": {
+      "diff": "diff --git a/bench/zoo-release/tasks/src/tasks.ts b/bench/zoo-release/tasks/src/tasks.ts\nindex e4fc3a1..1d55ec3 100644\n--- a/bench/zoo-release/tasks/src/tasks.ts\n+++ b/bench/zoo-release/tasks/src/tasks.ts\n@@ -89,6 +89,7 @@ export type TaskPage = { items: Task[]; page: number; pages: number; pageNumbers\n \n /** One page of tasks, with the page numbers a client shows as links. */\n export function paginate(all: Task[], page: number, size: number): TaskPage {\n+  if (!Number.isInteger(size) || size < 1) throw new HttpError(400, 'INVALID_PAGE_SIZE');\n   const pages = Math.ceil(all.length / size);\n   const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1);\n   if (page < 1 || (pages > 0 && page > pages)) throw new HttpError(404, 'PAGE_NOT_FOUND');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p1a527530",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0023: step s0053 GET /api/tasks?page=1&size=0: status 200 -> 400",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "fa5cc12504e1a614": {
+      "diff": "diff --git a/bench/zoo-release/notes/src/notes.ts b/bench/zoo-release/notes/src/notes.ts\nindex 91dba23..64c6355 100644\n--- a/bench/zoo-release/notes/src/notes.ts\n+++ b/bench/zoo-release/notes/src/notes.ts\n@@ -65,7 +65,7 @@ export class NoteStore {\n \n /** Notes whose title or body holds every word of the query, best match first. */\n export function search(notes: readonly Note[], query: { q: string }): Note[] {\n-  const terms = query.q\n+  const terms = (query.q ?? '')\n     .split(/\\s+/)\n     .map((term) => term.toLowerCase())\n     .filter((term) => term !== '');\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "p703b6796",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0003: step s0002 POST /api/notes/{{id}}/share: body differs\nrun r0011: step s0002 POST /api/notes/{{id}}/share: body differs\nrun r0015: step s0002 POST /api/notes/{{id}}/share: body differs",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    },
+    "fbbbb4d60a7260d5": {
+      "diff": "diff --git a/bench/zoo-release/notes/src/notes.ts b/bench/zoo-release/notes/src/notes.ts\nindex 91dba23..c7e44b6 100644\n--- a/bench/zoo-release/notes/src/notes.ts\n+++ b/bench/zoo-release/notes/src/notes.ts\n@@ -82,7 +82,7 @@ export function search(notes: readonly Note[], query: { q: string }): Note[] {\n \n /** The note as Markdown: title, tags line, body. */\n export function exportNote(note: Note): string {\n-  const tags = note.tags;\n+  const tags = note.tags ?? [];\n   const tagLine = tags.map((tag) => `#${tag}`).join(' ');\n   return [`# ${note.title}`, tagLine, '', note.body]\n     .filter((line, i) => i !== 1 || line)\n",
+      "report": {
+        "allGreen": false,
+        "patchId": "pe29e11d7",
+        "results": [
+          {
+            "gate": 1,
+            "name": "applies and type-checks",
+            "pass": true
+          },
+          {
+            "gate": 2,
+            "name": "minimal recipe passes",
+            "pass": true
+          },
+          {
+            "gate": 3,
+            "name": "original recording passes",
+            "pass": true
+          },
+          {
+            "detail": "run r0004: step s0021 POST /api/notes/{{id_3}}/share: body differs\nrun r0025: step s0038 POST /api/notes/{{id_10}}/share: body differs",
+            "gate": 4,
+            "name": "passing runs unchanged",
+            "pass": false
+          },
+          {
+            "gate": 5,
+            "name": "existing tests pass",
+            "pass": true
+          },
+          {
+            "detail": "1 changed file(s) checked",
+            "gate": 6,
+            "name": "no new guard findings",
+            "pass": true
+          },
+          {
+            "gate": 7,
+            "name": "no swallowed errors or large deletions",
+            "pass": true
+          },
+          {
+            "detail": "0 neighbouring input(s) tried",
+            "gate": 8,
+            "name": "neighbouring inputs do not crash",
+            "pass": true
+          }
+        ]
+      }
+    }
+  },
+  "version": 1
+}

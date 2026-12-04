@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2014-12-02T17:39:42.546Z",
+    "installScripts": false,
+    "latest": "12.4.1",
+    "name": "mermaid",
+    "repository": "git+https://github.com/mermaid-js/mermaid.git"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2014-10-06T12:10:33.939Z",
+    "installScripts": false,
+    "latest": "4.4.0",
+    "name": "date-fns",
+    "repository": "https://github.com/date-fns/date-fns"
+  }
+}

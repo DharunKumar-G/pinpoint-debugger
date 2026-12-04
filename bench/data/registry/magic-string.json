@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2014-11-04T16:24:39.084Z",
+    "installScripts": false,
+    "latest": "1.4.5",
+    "name": "magic-string",
+    "repository": "git+https://github.com/Rich-Harris/magic-string.git"
+  }
+}

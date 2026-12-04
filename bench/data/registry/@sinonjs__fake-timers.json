@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2020-02-04T11:41:51.250Z",
+    "installScripts": false,
+    "latest": "15.5.0",
+    "name": "@sinonjs/fake-timers",
+    "repository": "git+https://github.com/sinonjs/fake-timers.git"
+  },
+  "weeklyDownloads": 87454393
+}

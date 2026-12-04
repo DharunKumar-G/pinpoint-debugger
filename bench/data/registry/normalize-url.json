@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2015-01-11T14:26:12.438Z",
+    "installScripts": false,
+    "latest": "10.0.0",
+    "name": "normalize-url",
+    "repository": "git+https://github.com/sindresorhus/normalize-url.git"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2012-03-04T19:21:13.873Z",
+    "installScripts": false,
+    "latest": "7.8.2",
+    "name": "rxjs",
+    "repository": "git+https://github.com/reactivex/rxjs.git"
+  }
+}

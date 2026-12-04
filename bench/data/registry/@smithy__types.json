@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2023-04-27T17:22:03.321Z",
+    "installScripts": false,
+    "latest": "4.20.0",
+    "name": "@smithy/types",
+    "repository": "https://github.com/smithy-lang/smithy-typescript.git"
+  },
+  "weeklyDownloads": 198609127
+}

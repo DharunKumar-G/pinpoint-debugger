@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2011-12-07T15:20:03.263Z",
+    "installScripts": false,
+    "latest": "2.1.4",
+    "name": "suncalc",
+    "repository": "git://github.com/mourner/suncalc.git"
+  },
+  "weeklyDownloads": 585623
+}

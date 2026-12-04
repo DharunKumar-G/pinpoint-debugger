@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2023-09-07T21:46:23.724Z",
+    "installScripts": false,
+    "latest": "3.972.64",
+    "name": "@aws-sdk/region-config-resolver",
+    "repository": "git+https://github.com/aws/aws-sdk-js-v3.git"
+  },
+  "weeklyDownloads": 47259130
+}

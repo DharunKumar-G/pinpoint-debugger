@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2021-05-18T12:44:30.554Z",
+    "installScripts": false,
+    "latest": "1.9.4",
+    "name": "@dsnp/parquetjs",
+    "repository": "git+https://github.com/frequency-chain/parquetjs.git"
+  },
+  "weeklyDownloads": 791251
+}

@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2018-07-20T16:07:38.065Z",
+    "installScripts": false,
+    "latest": "3.3.1",
+    "name": "sunrise-sunset-js",
+    "repository": "git+https://github.com/udivankin/sunrise-sunset-js.git"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2014-10-06T08:44:08.862Z",
+    "installScripts": false,
+    "latest": "3.0.2",
+    "name": "extend-shallow",
+    "repository": "git+https://github.com/jonschlinkert/extend-shallow.git"
+  }
+}

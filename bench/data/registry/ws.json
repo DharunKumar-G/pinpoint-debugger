@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2011-12-04T10:32:12.839Z",
+    "installScripts": false,
+    "latest": "8.23.1",
+    "name": "ws",
+    "repository": "git+https://github.com/websockets/ws.git"
+  }
+}

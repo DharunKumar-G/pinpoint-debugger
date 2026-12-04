@@ -257,6 +257,9 @@ importers:
       '@pinpoint/core':
         specifier: workspace:*
         version: link:../packages/core
+      '@pinpoint/guards':
+        specifier: workspace:*
+        version: link:../packages/guards
       '@pinpoint/localize':
         specifier: workspace:*
         version: link:../packages/localize

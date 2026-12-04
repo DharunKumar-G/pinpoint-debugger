@@ -13,6 +13,7 @@
     "bench/vitest.config.ts",
     "bench/test",
     "bench/zoo/*/src",
+    "bench/zoo-release/*/src",
     "bench/zoo/*/sessions"
   ],
   "exclude": ["packages/*/test/fixtures"]

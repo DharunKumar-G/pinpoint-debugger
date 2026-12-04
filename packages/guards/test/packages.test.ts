@@ -189,6 +189,24 @@ describe('package guard', () => {
     expect(urls[0]).toBe('https://registry.npmjs.org/zod');
   });
 
+  it('treats an unpublished package as missing (its time.unpublished is an object)', async () => {
+    const unpublished = (async () =>
+      Response.json({
+        name: 'gone-pkg',
+        time: {
+          created: '2019-01-01T00:00:00.000Z',
+          modified: '2020-01-01T00:00:00.000Z',
+          unpublished: { time: '2020-01-01T00:00:00.000Z', versions: ['1.0.0'] },
+        },
+      })) as typeof fetch;
+    const client = npmRegistryClient({
+      cacheDir: join(dir, 'cache-unpublished'),
+      clock: fixedClock(AT),
+      fetch: unpublished,
+    });
+    expect(await client.packument('gone-pkg')).toBeUndefined();
+  });
+
   it('remembers that a package does not exist', async () => {
     let calls = 0;
     const notFound = (async () => {

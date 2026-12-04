@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2014-12-24T23:12:24.719Z",
+    "installScripts": false,
+    "latest": "0.0.1",
+    "name": "fodselsnummer",
+    "repository": "https://github.com/andersos/fodselsnummer.git"
+  }
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" viewBox="0 0 760 230" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">E4: guard precision, recall and false-positive rate on labelled data</title>
+<desc id="chart-desc">Horizontal bars in % for 2 items (package guard, ReDoS guard); series: precision, recall, false-positive rate. The README next to this chart has the numbers as a table.</desc>
+<style>text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#191919}.title{font-size:15px;font-weight:600}.legend,.label{font-size:12px}.tick,.unit,.value{font-size:11px;fill:#5c5c5c}.grid{stroke:#e3e3e3;stroke-width:1}.axis{stroke:#9c9c9c;stroke-width:1}.s1{fill:#257de0}.s2{fill:#f47230}.s3{fill:#00b894}.s4{fill:#f2a600}.s5{fill:#ee7fac}.s6{fill:#008a17}.s7{fill:#6a4ce2}.s8{fill:#ec4647}@media (prefers-color-scheme: dark){text{fill:#efefef}.tick,.unit,.value{fill:#a8a8a8}.grid{stroke:#333}.axis{stroke:#6b6b6b}.s1{fill:#338ced}.s2{fill:#e76624}.s3{fill:#00a888}.s4{fill:#d28e05}.s5{fill:#e24d8b}.s6{fill:#0aac23}.s7{fill:#9887ef}.s8{fill:#eb6263}}</style>
+<clipPath id="plot"><rect class="clip" x="105" y="66" width="655" height="116"/></clipPath>
+<text class="title" x="0" y="20">E4: guard precision, recall and false-positive rate on labelled data</text>
+<path class="s1" d="M2 38h6a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2z"/>
+<text class="legend" x="15" y="47">precision</text>
+<path class="s2" d="M100.19999999999999 38h6a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2z"/>
+<text class="legend" x="113.19999999999999" y="47">recall</text>
+<path class="s3" d="M178 38h6a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2z"/>
+<text class="legend" x="191" y="47">false-positive rate</text>
+<line class="grid" x1="105" x2="105" y1="66" y2="178"/>
+<text class="tick" x="105" y="194" text-anchor="middle">0</text>
+<line class="grid" x1="224.8" x2="224.8" y1="66" y2="178"/>
+<text class="tick" x="224.8" y="194" text-anchor="middle">20</text>
+<line class="grid" x1="344.6" x2="344.6" y1="66" y2="178"/>
+<text class="tick" x="344.6" y="194" text-anchor="middle">40</text>
+<line class="grid" x1="464.4" x2="464.4" y1="66" y2="178"/>
+<text class="tick" x="464.4" y="194" text-anchor="middle">60</text>
+<line class="grid" x1="584.2" x2="584.2" y1="66" y2="178"/>
+<text class="tick" x="584.2" y="194" text-anchor="middle">80</text>
+<line class="grid" x1="704" x2="704" y1="66" y2="178"/>
+<text class="tick" x="704" y="194" text-anchor="middle">100</text>
+<line class="axis" x1="105" x2="105" y1="66" y2="178"/>
+<text class="unit" x="404.5" y="216" text-anchor="middle">%</text>
+<text class="label" x="95" y="101" text-anchor="end">package guard</text>
+<rect class="bar s1" x="101" y="77" width="243.6" height="12" rx="4" clip-path="url(#plot)"><title>package guard, precision: 40 %</title></rect>
+<text class="value" x="350.6" y="87">40</text>
+<rect class="bar s2" x="101" y="91" width="603" height="12" rx="4" clip-path="url(#plot)"><title>package guard, recall: 100 %</title></rect>
+<text class="value" x="710" y="101">100</text>
+<rect class="bar s3" x="101" y="105" width="40.5" height="12" rx="4" clip-path="url(#plot)"><title>package guard, false-positive rate: 6.1 %</title></rect>
+<text class="value" x="147.5" y="115">6.1</text>
+<text class="label" x="95" y="155" text-anchor="end">ReDoS guard</text>
+<rect class="bar s1" x="101" y="131" width="530.5" height="12" rx="4" clip-path="url(#plot)"><title>ReDoS guard, precision: 87.9 %</title></rect>
+<text class="value" x="637.5" y="141">87.9</text>
+<rect class="bar s2" x="101" y="145" width="583.2" height="12" rx="4" clip-path="url(#plot)"><title>ReDoS guard, recall: 96.7 %</title></rect>
+<text class="value" x="690.2" y="155">96.7</text>
+<rect class="bar s3" x="101" y="159" width="78.9" height="12" rx="4" clip-path="url(#plot)"><title>ReDoS guard, false-positive rate: 12.5 %</title></rect>
+<text class="value" x="185.9" y="169">12.5</text>
+</svg>

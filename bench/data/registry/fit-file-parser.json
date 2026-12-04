@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2019-03-02T20:44:36.626Z",
+    "installScripts": false,
+    "latest": "6.2.10",
+    "name": "fit-file-parser",
+    "repository": "git+ssh://git@github.com/jimmykane/fit-parser.git"
+  }
+}

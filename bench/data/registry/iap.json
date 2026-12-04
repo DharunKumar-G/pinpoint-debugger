@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2014-02-25T07:48:38.848Z",
+    "installScripts": false,
+    "latest": "1.1.1",
+    "name": "iap",
+    "repository": "git+https://github.com/Wizcorp/node-iap.git"
+  }
+}

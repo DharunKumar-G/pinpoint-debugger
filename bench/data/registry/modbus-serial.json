@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2015-11-07T23:23:09.538Z",
+    "installScripts": false,
+    "latest": "8.0.25",
+    "name": "modbus-serial",
+    "repository": "git+https://github.com/yaacov/node-modbus-serial.git"
+  }
+}

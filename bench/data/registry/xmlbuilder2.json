@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2019-11-12T10:00:26.319Z",
+    "installScripts": false,
+    "latest": "4.0.3",
+    "name": "xmlbuilder2",
+    "repository": "git+https://github.com/oozcitak/xmlbuilder2.git"
+  }
+}

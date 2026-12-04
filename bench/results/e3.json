@@ -1,0 +1,381 @@
+{
+  "booking/double-cancel": {
+    "haiku": {
+      "best-of-n": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "raw": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 1,
+        "firstGreenRound": 0
+      },
+      "single": {
+        "allGreen": true,
+        "calls": 1
+      }
+    },
+    "opus": {
+      "best-of-n": {
+        "allGreen": true,
+        "calls": 3
+      },
+      "raw": {
+        "allGreen": false,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 3,
+        "firstGreenRound": 0
+      },
+      "single": {
+        "allGreen": false,
+        "calls": 1
+      }
+    }
+  },
+  "booking/empty-room-overlap": {
+    "haiku": {
+      "best-of-n": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "raw": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 1,
+        "firstGreenRound": 0
+      },
+      "single": {
+        "allGreen": true,
+        "calls": 1
+      }
+    },
+    "opus": {
+      "best-of-n": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "raw": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 1,
+        "firstGreenRound": 0
+      },
+      "single": {
+        "allGreen": true,
+        "calls": 1
+      }
+    }
+  },
+  "booking/move-to-new-room": {
+    "haiku": {
+      "best-of-n": {
+        "allGreen": false,
+        "calls": 5
+      },
+      "raw": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": false,
+        "calls": 13
+      },
+      "single": {
+        "allGreen": false,
+        "calls": 1
+      }
+    },
+    "opus": {
+      "best-of-n": {
+        "allGreen": false,
+        "calls": 5
+      },
+      "raw": {
+        "allGreen": false,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": false,
+        "calls": 13
+      },
+      "single": {
+        "allGreen": false,
+        "calls": 1
+      }
+    }
+  },
+  "notes/export-no-tags": {
+    "haiku": {
+      "best-of-n": {
+        "allGreen": false,
+        "calls": 5
+      },
+      "raw": {
+        "allGreen": false,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": false,
+        "calls": 13
+      },
+      "single": {
+        "allGreen": false,
+        "calls": 1
+      }
+    }
+  },
+  "notes/search-no-query": {
+    "haiku": {
+      "best-of-n": {
+        "allGreen": false,
+        "calls": 5
+      },
+      "raw": {
+        "allGreen": false,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": false,
+        "calls": 13
+      },
+      "single": {
+        "allGreen": false,
+        "calls": 1
+      }
+    }
+  },
+  "polls/results-no-votes": {
+    "haiku": {
+      "best-of-n": {
+        "allGreen": true,
+        "calls": 2
+      },
+      "raw": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 2,
+        "firstGreenRound": 0
+      },
+      "single": {
+        "allGreen": false,
+        "calls": 1
+      }
+    },
+    "opus": {
+      "best-of-n": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "raw": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 1,
+        "firstGreenRound": 0
+      },
+      "single": {
+        "allGreen": true,
+        "calls": 1
+      }
+    }
+  },
+  "polls/vote-closed-poll": {
+    "haiku": {
+      "best-of-n": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "raw": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 1,
+        "firstGreenRound": 0
+      },
+      "single": {
+        "allGreen": true,
+        "calls": 1
+      }
+    }
+  },
+  "shopzero/qty-zero-checkout": {
+    "haiku": {
+      "best-of-n": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "raw": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 1,
+        "firstGreenRound": 0
+      },
+      "single": {
+        "allGreen": true,
+        "calls": 1
+      }
+    },
+    "opus": {
+      "best-of-n": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "raw": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 1,
+        "firstGreenRound": 0
+      },
+      "single": {
+        "allGreen": true,
+        "calls": 1
+      }
+    }
+  },
+  "tasks/bad-due-date": {
+    "haiku": {
+      "best-of-n": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "raw": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 1,
+        "firstGreenRound": 0
+      },
+      "single": {
+        "allGreen": true,
+        "calls": 1
+      }
+    },
+    "opus": {
+      "best-of-n": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "raw": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 1,
+        "firstGreenRound": 0
+      },
+      "single": {
+        "allGreen": true,
+        "calls": 1
+      }
+    }
+  },
+  "tasks/page-size-zero": {
+    "haiku": {
+      "best-of-n": {
+        "allGreen": false,
+        "calls": 5
+      },
+      "raw": {
+        "allGreen": false,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 6,
+        "firstGreenRound": 1
+      },
+      "single": {
+        "allGreen": false,
+        "calls": 1
+      }
+    },
+    "opus": {
+      "best-of-n": {
+        "allGreen": false,
+        "calls": 5
+      },
+      "raw": {
+        "allGreen": false,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 6,
+        "firstGreenRound": 1
+      },
+      "single": {
+        "allGreen": false,
+        "calls": 1
+      }
+    }
+  },
+  "tasks/title-not-string": {
+    "haiku": {
+      "best-of-n": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "raw": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 1,
+        "firstGreenRound": 0
+      },
+      "single": {
+        "allGreen": true,
+        "calls": 1
+      }
+    },
+    "opus": {
+      "best-of-n": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "raw": {
+        "allGreen": true,
+        "calls": 1
+      },
+      "rsa": {
+        "allGreen": true,
+        "calls": 1,
+        "firstGreenRound": 0
+      },
+      "single": {
+        "allGreen": true,
+        "calls": 1
+      }
+    }
+  }
+}

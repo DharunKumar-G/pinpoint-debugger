@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2012-08-14T07:25:56.929Z",
+    "installScripts": false,
+    "latest": "1.4.0",
+    "name": "once",
+    "repository": "git://github.com/isaacs/once.git"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2011-01-04T23:51:47.750Z",
+    "installScripts": false,
+    "latest": "13.15.35",
+    "name": "validator",
+    "repository": "git+https://github.com/validatorjs/validator.js.git"
+  }
+}

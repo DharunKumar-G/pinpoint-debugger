@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2014-07-19T14:55:55.857Z",
+    "installScripts": false,
+    "latest": "6.2.0",
+    "name": "franc",
+    "repository": "git+https://github.com/wooorm/franc.git#main"
+  }
+}

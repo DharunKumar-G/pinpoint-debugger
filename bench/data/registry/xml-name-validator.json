@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2014-12-28T03:59:50.159Z",
+    "installScripts": false,
+    "latest": "5.0.0",
+    "name": "xml-name-validator",
+    "repository": "git+https://github.com/jsdom/xml-name-validator.git"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2013-10-13T12:26:00.713Z",
+    "installScripts": false,
+    "latest": "5.0.0",
+    "name": "balanced-match",
+    "repository": "git://github.com/juliangruber/balanced-match.git"
+  },
+  "weeklyDownloads": 566127857
+}

@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2017-02-17T13:47:06.367Z",
+    "installScripts": false,
+    "latest": "0.27.7",
+    "name": "node-ical",
+    "repository": "git+https://github.com/jens-maus/node-ical.git"
+  },
+  "weeklyDownloads": 623707
+}

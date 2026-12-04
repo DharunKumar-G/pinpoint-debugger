@@ -6,6 +6,7 @@ import { launchApp } from '@pinpoint/repair';
 import { runSteps } from '@pinpoint/replay';
 import { describe, expect, it } from 'vitest';
 import { readHttpTests, runHttpTests } from '../src/http-tests';
+import { releaseFiles } from '../src/release';
 import { crashBugs, tracePath, ZOO, type ZooBug } from '../src/zoo';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -82,6 +83,14 @@ describe('the zoo registry', () => {
     for (const file of filesUnder(join(ROOT, 'bench', 'zoo', 'kit', 'src'))) {
       expect(hint.exec(readFileSync(file, 'utf8'))?.[0], file).toBeUndefined();
     }
+  });
+});
+
+describe('release copies (bench/zoo-release)', () => {
+  it('are up to date with their sources (node --import tsx bench/src/release.ts)', async () => {
+    const files = await releaseFiles();
+    expect(files.size).toBeGreaterThan(20);
+    for (const [path, text] of files) expect(read(path), path).toBe(text);
   });
 });
 

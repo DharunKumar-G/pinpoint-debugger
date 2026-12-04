@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2017-06-16T07:56:45.825Z",
+    "installScripts": false,
+    "latest": "2.4.5",
+    "name": "dxf-to-svg",
+    "repository": "git+ssh://git@github.com/nesfe/dxf.git"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2012-06-26T18:34:52.941Z",
+    "installScripts": false,
+    "latest": "2.0.0",
+    "name": "methods",
+    "repository": "git+https://github.com/jshttp/methods.git"
+  }
+}

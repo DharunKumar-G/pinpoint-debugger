@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2012-08-01T22:49:08.434Z",
+    "installScripts": false,
+    "latest": "9.0.0",
+    "name": "path-to-regexp",
+    "repository": "git+https://github.com/pillarjs/path-to-regexp.git"
+  }
+}

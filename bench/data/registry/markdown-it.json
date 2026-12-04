@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2014-12-19T23:46:48.471Z",
+    "installScripts": false,
+    "latest": "15.0.3",
+    "name": "markdown-it",
+    "repository": "git+https://github.com/markdown-it/markdown-it.git"
+  }
+}

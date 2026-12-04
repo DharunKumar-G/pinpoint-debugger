@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2013-07-09T20:36:57.810Z",
+    "installScripts": false,
+    "latest": "9.1.0",
+    "name": "http-proxy-agent",
+    "repository": "git+https://github.com/TooTallNate/proxy-agents.git"
+  }
+}

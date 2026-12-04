@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2015-02-18T12:24:11.571Z",
+    "installScripts": false,
+    "latest": "2.0.3",
+    "name": "is-map",
+    "repository": "git+https://github.com/inspect-js/is-map.git"
+  }
+}

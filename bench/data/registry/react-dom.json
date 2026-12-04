@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2014-05-06T18:59:36.160Z",
+    "installScripts": false,
+    "latest": "19.3.1",
+    "name": "react-dom",
+    "repository": "git+https://github.com/react/react.git"
+  },
+  "weeklyDownloads": 247910895
+}

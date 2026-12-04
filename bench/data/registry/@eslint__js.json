@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2023-01-31T18:07:13.747Z",
+    "installScripts": false,
+    "latest": "10.0.1",
+    "name": "@eslint/js",
+    "repository": "git+https://github.com/eslint/eslint.git"
+  },
+  "weeklyDownloads": 172320259
+}

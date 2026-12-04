@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2013-11-02T01:40:11.286Z",
+    "installScripts": false,
+    "latest": "0.9.4",
+    "name": "optionator",
+    "repository": "git://github.com/gkz/optionator.git"
+  }
+}

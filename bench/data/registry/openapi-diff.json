@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2017-06-22T05:44:14.119Z",
+    "installScripts": false,
+    "latest": "0.24.1",
+    "name": "openapi-diff",
+    "repository": "git+ssh://git@bitbucket.org/atlassian/openapi-diff.git"
+  },
+  "weeklyDownloads": 204216
+}

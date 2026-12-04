@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2015-03-28T09:30:59.403Z",
+    "installScripts": false,
+    "latest": "6.1.1",
+    "name": "ioredis",
+    "repository": "git+https://github.com/redis/ioredis.git"
+  }
+}

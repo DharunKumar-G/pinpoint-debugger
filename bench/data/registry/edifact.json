@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2015-11-17T11:34:00.005Z",
+    "installScripts": false,
+    "latest": "1.2.12",
+    "name": "edifact",
+    "repository": "git+https://github.com/tdecaluwe/node-edifact.git"
+  }
+}

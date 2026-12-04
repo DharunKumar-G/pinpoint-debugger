@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2021-12-12T10:42:04.330Z",
+    "installScripts": false,
+    "latest": "4.2.4",
+    "name": "fast-uri",
+    "repository": "git+https://github.com/fastify/fast-uri.git"
+  }
+}

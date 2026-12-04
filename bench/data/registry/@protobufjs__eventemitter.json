@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2016-12-11T00:10:55.087Z",
+    "installScripts": false,
+    "latest": "1.1.1",
+    "name": "@protobufjs/eventemitter",
+    "repository": "git+https://github.com/dcodeIO/protobuf.js.git"
+  },
+  "weeklyDownloads": 106623613
+}

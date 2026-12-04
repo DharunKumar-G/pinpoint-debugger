@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2022-11-14T09:45:20.590Z",
+    "installScripts": false,
+    "latest": "4.0.3",
+    "name": "@csstools/css-tokenizer",
+    "repository": "git+https://github.com/csstools/postcss-plugins.git"
+  },
+  "weeklyDownloads": 123887742
+}

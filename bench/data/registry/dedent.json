@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2015-01-13T10:11:05.527Z",
+    "installScripts": false,
+    "latest": "1.7.2",
+    "name": "dedent",
+    "repository": "git+https://github.com/dmnd/dedent.git"
+  }
+}

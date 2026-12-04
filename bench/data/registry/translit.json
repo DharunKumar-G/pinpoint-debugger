@@ -1,0 +1,10 @@
+{
+  "packument": {
+    "created": "2013-06-20T13:38:05.508Z",
+    "installScripts": false,
+    "latest": "0.1.0",
+    "name": "translit",
+    "repository": "git://github.com/eldargab/translit.git"
+  },
+  "weeklyDownloads": 917
+}

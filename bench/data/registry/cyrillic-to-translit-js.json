@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2016-01-29T01:43:41.568Z",
+    "installScripts": false,
+    "latest": "3.2.1",
+    "name": "cyrillic-to-translit-js",
+    "repository": "git+https://github.com/greybax/CyrillicToTranslitJS.git"
+  }
+}

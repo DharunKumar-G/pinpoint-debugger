@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2018-07-23T15:19:39.440Z",
+    "installScripts": false,
+    "latest": "6.0.0",
+    "name": "saxes",
+    "repository": "git+https://github.com/lddubeau/saxes.git"
+  }
+}

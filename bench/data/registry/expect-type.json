@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2020-03-03T03:02:44.461Z",
+    "installScripts": false,
+    "latest": "1.4.0",
+    "name": "expect-type",
+    "repository": "git+https://github.com/mmkal/expect-type.git"
+  }
+}

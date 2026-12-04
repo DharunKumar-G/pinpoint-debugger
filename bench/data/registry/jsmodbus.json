@@ -1,0 +1,9 @@
+{
+  "packument": {
+    "created": "2013-09-10T14:32:15.208Z",
+    "installScripts": false,
+    "latest": "5.0.0",
+    "name": "jsmodbus",
+    "repository": "git+https://github.com/Cloud-Automation/node-modbus.git"
+  }
+}
