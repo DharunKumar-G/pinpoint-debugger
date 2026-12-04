@@ -46,4 +46,13 @@ describe('boundaries', () => {
       .sort();
     expect(offenders).toEqual([]);
   });
+
+  it('the dashboard is model-free', () => {
+    const dashboard = readManifests().find(
+      ({ manifest }) => manifest.name === '@pinpoint/dashboard',
+    );
+    expect(dashboard).toBeDefined();
+    expect(dependsOnModelCode(dashboard?.manifest ?? {})).toBe(false);
+    expect(Object.keys(dashboard?.manifest.dependencies ?? {})).not.toContain('@pinpoint/repair');
+  });
 });

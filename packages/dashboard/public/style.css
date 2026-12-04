@@ -1,0 +1,422 @@
+/* Pinpoint dashboard: a lab bench for one failure at a time. The shrink "gel" is the one bold
+   element; everything around it stays quiet. */
+:root {
+  --paper: #e9eef2;
+  --paper-raised: #f6f8fa;
+  --ink: #17283a;
+  --ink-soft: #4a5b6c;
+  --rule: #b9c4ce;
+  --fail: #b3261e;
+  --pass: #1f7a6d;
+  --unresolved: #b7791f;
+  --focus: #2b59c3;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --code: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #142130;
+    --paper-raised: #1b2b3d;
+    --ink: #dfe7ee;
+    --ink-soft: #9fb0c0;
+    --rule: #34485c;
+    --fail: #ef6f66;
+    --pass: #4fb8a8;
+    --unresolved: #e0a84a;
+    --focus: #8fb0ff;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px / 1.5 var(--sans);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(14rem, 18rem) 1fr;
+  min-height: 100vh;
+}
+
+/* Case list */
+.cases {
+  border-right: 1px solid var(--rule);
+  padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+.brand {
+  font: 600 1.35rem / 1.2 var(--serif);
+  text-decoration: none;
+}
+
+.brand-note {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  margin: 0.25rem 0 1rem;
+}
+
+.case-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.case-list a {
+  display: block;
+  padding: 0.55rem 0.6rem;
+  border-radius: 4px;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+}
+
+.case-list a:hover {
+  background: var(--paper-raised);
+}
+
+.case-list a[aria-current="page"] {
+  background: var(--paper-raised);
+  border-left-color: var(--fail);
+}
+
+.case-list .what {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.case-list .where {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+/* Case view */
+.view {
+  padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
+  max-width: 72rem;
+  min-width: 0;
+}
+
+.view:focus {
+  outline: none;
+}
+
+.empty {
+  color: var(--ink-soft);
+  max-width: 40rem;
+}
+
+.failure-type {
+  color: var(--fail);
+  font-weight: 600;
+  margin: 0;
+}
+
+.failure h1 {
+  font: 400 clamp(1.6rem, 3.2vw, 2.4rem) / 1.15 var(--serif);
+  margin: 0.2rem 0 0.6rem;
+  max-width: 30ch;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.facts div {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+section {
+  margin-top: 2.5rem;
+}
+
+h2 {
+  font: 600 1.15rem / 1.3 var(--serif);
+  margin: 0 0 0.25rem;
+}
+
+.lead {
+  color: var(--ink-soft);
+  margin: 0 0 1rem;
+  max-width: 60ch;
+}
+
+/* The gel: one lane per replay, one cell per recorded step. */
+.gel {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.lanes {
+  max-height: 26rem;
+  overflow-y: auto;
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: 6.5rem repeat(var(--steps), minmax(0.5rem, 1.4rem));
+  gap: 3px;
+  align-items: center;
+  padding: 2px 0.25rem;
+  border-radius: 3px;
+}
+
+.lane[aria-current="step"] {
+  background: color-mix(in srgb, var(--focus) 16%, transparent);
+}
+
+.lane-label {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lane[aria-current="step"] .lane-label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cell {
+  height: 0.9rem;
+  border-radius: 2px;
+  border: 1px solid var(--rule);
+}
+
+.cell.kept {
+  border-color: transparent;
+}
+
+.lane[data-verdict="FAIL"] .cell.kept {
+  background: var(--fail);
+}
+
+.lane[data-verdict="PASS"] .cell.kept {
+  background: var(--pass);
+}
+
+.lane[data-verdict="UNRESOLVED"] .cell.kept {
+  background: var(--unresolved);
+}
+
+.lane.recipe-lane .cell.kept {
+  background: var(--ink);
+}
+
+.gel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--ink-soft);
+}
+
+.now {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li::before {
+  content: "";
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.35rem;
+  vertical-align: -0.1rem;
+  border-radius: 2px;
+  background: var(--swatch);
+  border: 1px solid var(--rule);
+}
+
+/* Recipe, suspects, values, gates */
+.recipe {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.recipe li {
+  padding: 0.15rem 0;
+}
+
+code {
+  font-family: var(--code);
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.35rem 0.5rem;
+}
+
+td {
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 60%, transparent);
+  padding: 0.45rem 0.5rem;
+  vertical-align: top;
+}
+
+td.num,
+th.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  width: 4.5rem;
+}
+
+.reasons {
+  margin: 0;
+  padding-left: 1rem;
+  color: var(--ink-soft);
+}
+
+.patch h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0;
+}
+
+.gates {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+
+.gates li {
+  padding: 0.15rem 0;
+}
+
+.gates .mark {
+  display: inline-block;
+  width: 1.4rem;
+  font-weight: 700;
+}
+
+.gates .pass .mark {
+  color: var(--pass);
+}
+
+.gates .fail .mark {
+  color: var(--fail);
+}
+
+.gates .detail {
+  color: var(--ink-soft);
+  margin-left: 1.4rem;
+  display: block;
+  font-size: 0.85rem;
+}
+
+/* Replay */
+.replay-frame {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.75rem;
+  overflow: auto;
+  max-height: 34rem;
+}
+
+.replay-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.replay-controls input[type="range"] {
+  flex: 1;
+  accent-color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .cases {
+    position: static;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pinpoint cases</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/vendor/rrweb.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <nav class="cases" aria-label="Cases">
+        <a class="brand" href="#/">Pinpoint</a>
+        <p class="brand-note">Cases recorded in this project, newest first.</p>
+        <ol id="case-list" class="case-list"></ol>
+      </nav>
+      <main id="view" class="view" tabindex="-1">
+        <p class="empty">Loading cases…</p>
+      </main>
+    </div>
+    <script src="/vendor/rrweb.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

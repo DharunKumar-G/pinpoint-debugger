@@ -136,6 +136,7 @@ describe('gate M2: localize and guards', () => {
       'guards',
       'cli',
       'vscode',
+      'dashboard',
     ]) {
       const manifest = readFileSync(join(REPO_ROOT, 'packages', name, 'package.json'), 'utf8');
       expect(manifest, name).not.toContain('@pinpoint/llm');

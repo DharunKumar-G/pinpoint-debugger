@@ -3,6 +3,7 @@ import { parseArgs } from 'node:util';
 import { openCaseStore, PinpointError } from '@pinpoint/core';
 import { bisectCommand } from './commands/bisect';
 import { casesCommand } from './commands/cases';
+import { dashboardCommand } from './commands/dashboard';
 import { exploreCommand } from './commands/explore';
 import { exportCommand } from './commands/export';
 import { fixCommand } from './commands/fix';
@@ -24,7 +25,7 @@ export type CliIO = {
 };
 
 const USAGE = [
-  'usage: pinpoint <cases|show|shrink|export|localize|guard|serve|fix|mcp|explore|bisect> ...',
+  'usage: pinpoint <cases|show|shrink|export|localize|guard|serve|fix|mcp|explore|bisect|dashboard> ...',
   '  pinpoint cases',
   '  pinpoint show <caseId>',
   '  pinpoint shrink <caseId> --base-url <url> [--mode http|ui] [--repeats N] [--budget-ms N]',
@@ -35,6 +36,7 @@ const USAGE = [
   '  pinpoint explore --base-url <url> [--spec openapi.json] [--trace trace.json]... [--users users.json] [--skip-fuzz] [--schemathesis <cmd>] [--seed N] [--max-examples N]',
   '  pinpoint mcp [--base-url <url>]                MCP server over stdio for coding agents',
   '  pinpoint bisect <caseId> --good <ref> [--bad <ref>]      the commit and the hunks that broke the recipe',
+  '  pinpoint dashboard [--port N]                  the case browser on http://127.0.0.1 (default port 4317)',
   '  pinpoint fix <caseId> [--model <provider:model>] [--strategy single|best-of-n|rsa] [--n N] [--k K] [--t T] [--seed N] [--cassette <file> [--record|--replay]]',
 ].join('\n');
 
@@ -246,6 +248,10 @@ export async function main(argv: readonly string[], io: CliIO): Promise<number> 
           good,
           bad: text(values.bad),
         });
+      }
+      case 'dashboard': {
+        const { values } = parse(args, { port: { type: 'string' } }, 0);
+        return await dashboardCommand(io, { port: positiveInt('port', values.port) });
       }
       default:
         throw new UsageError(

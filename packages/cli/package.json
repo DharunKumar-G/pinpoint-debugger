@@ -7,6 +7,7 @@
   },
   "dependencies": {
     "@pinpoint/core": "workspace:*",
+    "@pinpoint/dashboard": "workspace:*",
     "@pinpoint/explore": "workspace:*",
     "@pinpoint/guards": "workspace:*",
     "@pinpoint/localize": "workspace:*",
