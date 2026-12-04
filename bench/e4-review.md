@@ -21,4 +21,4 @@ The regex comparison below uses the frozen corpus and ordinary benchmark replay.
 | hosted-git-info-shortcut-test | isGitHubShorthand in 2.8.8 | Flagged, labelled safe |
 | trim-0.0.1-both | Global trim expression in 0.0.1, CVE-2020-7753 | Missed, labelled vulnerable |
 
-All five labels are retained. The benchmark does not isolate whether the global replacement semantics or a later confirmation step accounts for the trim miss. Independent adjudication of the four safe-label disagreements remains open.
+All five labels are retained. Running the guard’s static analyzer on the frozen trim entry returned `safe`. The guard therefore skipped its runtime confirmation step for this entry. Independent adjudication of the four safe-label disagreements remains open.
