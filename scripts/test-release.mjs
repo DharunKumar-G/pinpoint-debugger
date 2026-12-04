@@ -44,6 +44,12 @@ try {
   // Exercise npm's installed executable shim as well as the JS entry used over stdio.
   const help = npm('exec', '--offline', '--', 'pinpoint', '--help');
   assert.match(help, /^usage: pinpoint/);
+  const list = execFileSync(process.execPath, [entry, 'serve', '--stdio'], {
+    cwd,
+    encoding: 'utf8',
+    input: '{"jsonrpc":"2.0","id":1,"method":"cases.list"}\n',
+  });
+  assert.deepEqual(JSON.parse(list), { jsonrpc: '2.0', id: 1, result: [] });
   const cases = join(cwd, '.pinpoint');
   const app = await startShopZeroProcess({ casesDir: cases });
   try {
