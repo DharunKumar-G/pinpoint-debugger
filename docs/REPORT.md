@@ -4,6 +4,8 @@ A checkout crash can arrive with a minute of browsing history and no reliable ac
 
 ## From a failure to a repair
 
+The [ShopZero dashboard recording](media/pinpoint-shopzero.webm) shows one recorded session, its minimized recipe, the first suspect and the eight checks on the proposed repair.
+
 | Module | Contribution |
 | --- | --- |
 | Recorder | Captures HTTP requests or browser events and writes a case with a failure signature. |
