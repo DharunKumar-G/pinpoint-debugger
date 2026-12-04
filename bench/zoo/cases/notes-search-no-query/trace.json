@@ -1,0 +1,2054 @@
+{
+  "app": {
+    "baseUrl": "http://127.0.0.1:58990",
+    "name": "notes"
+  },
+  "deps": {
+    "s0002": ["s0001"],
+    "s0003": ["s0001"],
+    "s0004": ["s0001"],
+    "s0006": ["s0001"],
+    "s0007": ["s0001"],
+    "s0011": ["s0005"],
+    "s0012": ["s0005"],
+    "s0015": ["s0013"],
+    "s0016": ["s0001"],
+    "s0017": ["s0013"],
+    "s0020": ["s0010"],
+    "s0021": ["s0010"],
+    "s0022": ["s0001"],
+    "s0023": ["s0018"],
+    "s0027": ["s0001"],
+    "s0029": ["s0013"],
+    "s0031": ["s0001"],
+    "s0032": ["s0013"],
+    "s0034": ["s0018"],
+    "s0035": ["s0013"],
+    "s0036": ["s0005"],
+    "s0046": ["s0039"],
+    "s0047": ["s0045"],
+    "s0049": ["s0010"],
+    "s0057": ["s0045"],
+    "s0061": ["s0055"],
+    "s0062": ["s0025"],
+    "s0065": ["s0030"],
+    "s0067": ["s0039"]
+  },
+  "failure": {
+    "frames": ["bench/zoo/notes/src/notes.ts:search", "bench/zoo/notes/src/app.ts:<anonymous>"],
+    "hash": "cf4391ce3a2e7908",
+    "kind": "exception",
+    "message": "Cannot read properties of undefined (reading 'split')",
+    "route": "GET /api/notes/search",
+    "status": 500,
+    "type": "TypeError"
+  },
+  "schemaVersion": 1,
+  "sessionId": "notes-search-no-query",
+  "steps": [
+    {
+      "binds": {
+        "id": "/id"
+      },
+      "body": {
+        "body": "retro tomato chargers",
+        "tags": ["travel"],
+        "title": "Garden plan 2"
+      },
+      "id": "s0001",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "retro tomato chargers",
+          "id": "n1",
+          "owner": "anonymous",
+          "tags": ["travel"],
+          "title": "Garden plan 2",
+          "updatedAt": 1
+        },
+        "status": 201
+      },
+      "t": 0
+    },
+    {
+      "id": "s0002",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id}}/share",
+      "response": {
+        "body": {
+          "id": "n1",
+          "shareToken": "kpgm5iqunz"
+        },
+        "status": 200
+      },
+      "t": 4,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0003",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id}}/export",
+      "response": {
+        "status": 200
+      },
+      "t": 6,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0004",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id}}/share",
+      "response": {
+        "body": {
+          "id": "n1",
+          "shareToken": "kpgm5iqunz"
+        },
+        "status": 200
+      },
+      "t": 9,
+      "uses": ["id"]
+    },
+    {
+      "binds": {
+        "id_2": "/id"
+      },
+      "body": {
+        "body": "soup basil chargers",
+        "tags": [],
+        "title": "Garden plan 7"
+      },
+      "id": "s0005",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "soup basil chargers",
+          "id": "n2",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Garden plan 7",
+          "updatedAt": 2
+        },
+        "status": 201
+      },
+      "t": 10
+    },
+    {
+      "id": "s0006",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id}}",
+      "response": {
+        "body": {
+          "body": "retro tomato chargers",
+          "id": "n1",
+          "owner": "anonymous",
+          "shareToken": "kpgm5iqunz",
+          "tags": ["travel"],
+          "title": "Garden plan 2",
+          "updatedAt": 1
+        },
+        "status": 200
+      },
+      "t": 12,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0007",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id}}",
+      "response": {
+        "body": {
+          "body": "retro tomato chargers",
+          "id": "n1",
+          "owner": "anonymous",
+          "shareToken": "kpgm5iqunz",
+          "tags": ["travel"],
+          "title": "Garden plan 2",
+          "updatedAt": 1
+        },
+        "status": 200
+      },
+      "t": 14,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0008",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n2",
+            "title": "Garden plan 7",
+            "updatedAt": 2
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 2",
+            "updatedAt": 1
+          }
+        ],
+        "status": 200
+      },
+      "t": 15
+    },
+    {
+      "id": "s0009",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n2",
+            "title": "Garden plan 7",
+            "updatedAt": 2
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 2",
+            "updatedAt": 1
+          }
+        ],
+        "status": 200
+      },
+      "t": 17
+    },
+    {
+      "binds": {
+        "id_3": "/id"
+      },
+      "body": {
+        "body": "soup tomato tomato",
+        "tags": [],
+        "title": "Trip packing 8"
+      },
+      "id": "s0010",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "soup tomato tomato",
+          "id": "n3",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Trip packing 8",
+          "updatedAt": 3
+        },
+        "status": 201
+      },
+      "t": 19
+    },
+    {
+      "body": {
+        "body": "novel chargers"
+      },
+      "id": "s0011",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id_2}}",
+      "response": {
+        "body": {
+          "body": "novel chargers",
+          "id": "n2",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Garden plan 7",
+          "updatedAt": 4
+        },
+        "status": 200
+      },
+      "t": 22,
+      "uses": ["id_2"]
+    },
+    {
+      "id": "s0012",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_2}}",
+      "response": {
+        "body": {
+          "body": "novel chargers",
+          "id": "n2",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Garden plan 7",
+          "updatedAt": 4
+        },
+        "status": 200
+      },
+      "t": 24,
+      "uses": ["id_2"]
+    },
+    {
+      "binds": {
+        "id_4": "/id"
+      },
+      "body": {
+        "body": "soup novel tomato",
+        "tags": ["work"],
+        "title": "Garden plan 3"
+      },
+      "id": "s0013",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "soup novel tomato",
+          "id": "n4",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Garden plan 3",
+          "updatedAt": 5
+        },
+        "status": 201
+      },
+      "t": 26
+    },
+    {
+      "id": "s0014",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n4",
+            "title": "Garden plan 3",
+            "updatedAt": 5
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 7",
+            "updatedAt": 4
+          },
+          {
+            "id": "n3",
+            "title": "Trip packing 8",
+            "updatedAt": 3
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 2",
+            "updatedAt": 1
+          }
+        ],
+        "status": 200
+      },
+      "t": 28
+    },
+    {
+      "body": {
+        "body": "retro tomato"
+      },
+      "id": "s0015",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id_4}}",
+      "response": {
+        "body": {
+          "body": "retro tomato",
+          "id": "n4",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Garden plan 3",
+          "updatedAt": 6
+        },
+        "status": 200
+      },
+      "t": 31,
+      "uses": ["id_4"]
+    },
+    {
+      "id": "s0016",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id}}/share",
+      "response": {
+        "body": {
+          "id": "n1",
+          "shareToken": "kpgm5iqunz"
+        },
+        "status": 200
+      },
+      "t": 33,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0017",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_4}}/export",
+      "response": {
+        "status": 200
+      },
+      "t": 34,
+      "uses": ["id_4"]
+    },
+    {
+      "binds": {
+        "id_5": "/id"
+      },
+      "body": {
+        "body": "basil retro retro",
+        "tags": ["food"],
+        "title": "Reading list 3"
+      },
+      "id": "s0018",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "basil retro retro",
+          "id": "n5",
+          "owner": "anonymous",
+          "tags": ["food"],
+          "title": "Reading list 3",
+          "updatedAt": 7
+        },
+        "status": 201
+      },
+      "t": 37
+    },
+    {
+      "id": "s0019",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=passport",
+      "response": {
+        "body": [],
+        "status": 200
+      },
+      "t": 39
+    },
+    {
+      "id": "s0020",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id_3}}/share",
+      "response": {
+        "body": {
+          "id": "n3",
+          "shareToken": "zn62wvuldf"
+        },
+        "status": 200
+      },
+      "t": 41,
+      "uses": ["id_3"]
+    },
+    {
+      "id": "s0021",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_3}}",
+      "response": {
+        "body": {
+          "body": "soup tomato tomato",
+          "id": "n3",
+          "owner": "anonymous",
+          "shareToken": "zn62wvuldf",
+          "tags": [],
+          "title": "Trip packing 8",
+          "updatedAt": 3
+        },
+        "status": 200
+      },
+      "t": 43,
+      "uses": ["id_3"]
+    },
+    {
+      "id": "s0022",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id}}/share",
+      "response": {
+        "body": {
+          "id": "n1",
+          "shareToken": "kpgm5iqunz"
+        },
+        "status": 200
+      },
+      "t": 45,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0023",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id_5}}/share",
+      "response": {
+        "body": {
+          "id": "n5",
+          "shareToken": "iqqpnt417y"
+        },
+        "status": 200
+      },
+      "t": 47,
+      "uses": ["id_5"]
+    },
+    {
+      "id": "s0024",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=roadmap",
+      "response": {
+        "body": [],
+        "status": 200
+      },
+      "t": 49
+    },
+    {
+      "binds": {
+        "id_6": "/id"
+      },
+      "body": {
+        "body": "chargers chargers novel",
+        "tags": ["work"],
+        "title": "Standup 5"
+      },
+      "id": "s0025",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "chargers chargers novel",
+          "id": "n6",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Standup 5",
+          "updatedAt": 8
+        },
+        "status": 201
+      },
+      "t": 52
+    },
+    {
+      "id": "s0026",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=basil",
+      "response": {
+        "body": [
+          {
+            "body": "basil retro retro",
+            "id": "n5",
+            "owner": "anonymous",
+            "shareToken": "iqqpnt417y",
+            "tags": ["food"],
+            "title": "Reading list 3",
+            "updatedAt": 7
+          }
+        ],
+        "status": 200
+      },
+      "t": 54
+    },
+    {
+      "body": {
+        "body": "novel passport"
+      },
+      "id": "s0027",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id}}",
+      "response": {
+        "body": {
+          "body": "novel passport",
+          "id": "n1",
+          "owner": "anonymous",
+          "shareToken": "kpgm5iqunz",
+          "tags": ["travel"],
+          "title": "Garden plan 2",
+          "updatedAt": 9
+        },
+        "status": 200
+      },
+      "t": 57,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0028",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=novel",
+      "response": {
+        "body": [
+          {
+            "body": "novel passport",
+            "id": "n1",
+            "owner": "anonymous",
+            "shareToken": "kpgm5iqunz",
+            "tags": ["travel"],
+            "title": "Garden plan 2",
+            "updatedAt": 9
+          },
+          {
+            "body": "chargers chargers novel",
+            "id": "n6",
+            "owner": "anonymous",
+            "tags": ["work"],
+            "title": "Standup 5",
+            "updatedAt": 8
+          },
+          {
+            "body": "novel chargers",
+            "id": "n2",
+            "owner": "anonymous",
+            "tags": [],
+            "title": "Garden plan 7",
+            "updatedAt": 4
+          }
+        ],
+        "status": 200
+      },
+      "t": 60
+    },
+    {
+      "id": "s0029",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id_4}}/share",
+      "response": {
+        "body": {
+          "id": "n4",
+          "shareToken": "a4lq004jgs"
+        },
+        "status": 200
+      },
+      "t": 62,
+      "uses": ["id_4"]
+    },
+    {
+      "binds": {
+        "id_7": "/id"
+      },
+      "body": {
+        "body": "soup basil roadmap",
+        "tags": ["work"],
+        "title": "Reading list 8"
+      },
+      "id": "s0030",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "soup basil roadmap",
+          "id": "n7",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Reading list 8",
+          "updatedAt": 10
+        },
+        "status": 201
+      },
+      "t": 64
+    },
+    {
+      "body": {
+        "body": "roadmap roadmap"
+      },
+      "id": "s0031",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id}}",
+      "response": {
+        "body": {
+          "body": "roadmap roadmap",
+          "id": "n1",
+          "owner": "anonymous",
+          "shareToken": "kpgm5iqunz",
+          "tags": ["travel"],
+          "title": "Garden plan 2",
+          "updatedAt": 11
+        },
+        "status": 200
+      },
+      "t": 67,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0032",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id_4}}/share",
+      "response": {
+        "body": {
+          "id": "n4",
+          "shareToken": "a4lq004jgs"
+        },
+        "status": 200
+      },
+      "t": 69,
+      "uses": ["id_4"]
+    },
+    {
+      "binds": {
+        "id_8": "/id"
+      },
+      "body": {
+        "body": "soup retro novel",
+        "tags": [],
+        "title": "Trip packing 8"
+      },
+      "id": "s0033",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "soup retro novel",
+          "id": "n8",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Trip packing 8",
+          "updatedAt": 12
+        },
+        "status": 201
+      },
+      "t": 72
+    },
+    {
+      "id": "s0034",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id_5}}/share",
+      "response": {
+        "body": {
+          "id": "n5",
+          "shareToken": "iqqpnt417y"
+        },
+        "status": 200
+      },
+      "t": 74,
+      "uses": ["id_5"]
+    },
+    {
+      "id": "s0035",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_4}}/export",
+      "response": {
+        "status": 200
+      },
+      "t": 76,
+      "uses": ["id_4"]
+    },
+    {
+      "body": {
+        "body": "novel chargers"
+      },
+      "id": "s0036",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id_2}}",
+      "response": {
+        "body": {
+          "body": "novel chargers",
+          "id": "n2",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Garden plan 7",
+          "updatedAt": 13
+        },
+        "status": 200
+      },
+      "t": 80,
+      "uses": ["id_2"]
+    },
+    {
+      "binds": {
+        "id_9": "/id"
+      },
+      "body": {
+        "body": "novel soup novel",
+        "tags": ["work"],
+        "title": "Standup 2"
+      },
+      "id": "s0037",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "novel soup novel",
+          "id": "n9",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Standup 2",
+          "updatedAt": 14
+        },
+        "status": 201
+      },
+      "t": 82
+    },
+    {
+      "id": "s0038",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n9",
+            "title": "Standup 2",
+            "updatedAt": 14
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 7",
+            "updatedAt": 13
+          },
+          {
+            "id": "n8",
+            "title": "Trip packing 8",
+            "updatedAt": 12
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 2",
+            "updatedAt": 11
+          },
+          {
+            "id": "n7",
+            "title": "Reading list 8",
+            "updatedAt": 10
+          },
+          {
+            "id": "n6",
+            "title": "Standup 5",
+            "updatedAt": 8
+          },
+          {
+            "id": "n5",
+            "title": "Reading list 3",
+            "updatedAt": 7
+          },
+          {
+            "id": "n4",
+            "title": "Garden plan 3",
+            "updatedAt": 6
+          },
+          {
+            "id": "n3",
+            "title": "Trip packing 8",
+            "updatedAt": 3
+          }
+        ],
+        "status": 200
+      },
+      "t": 84
+    },
+    {
+      "binds": {
+        "id_10": "/id"
+      },
+      "body": {
+        "body": "novel tomato soup",
+        "tags": ["work"],
+        "title": "Recipe ideas 9"
+      },
+      "id": "s0039",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "novel tomato soup",
+          "id": "n10",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Recipe ideas 9",
+          "updatedAt": 15
+        },
+        "status": 201
+      },
+      "t": 88
+    },
+    {
+      "binds": {
+        "id_11": "/id"
+      },
+      "body": {
+        "body": "basil soup passport",
+        "tags": ["food"],
+        "title": "Reading list 3"
+      },
+      "id": "s0040",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "basil soup passport",
+          "id": "n11",
+          "owner": "anonymous",
+          "tags": ["food"],
+          "title": "Reading list 3",
+          "updatedAt": 16
+        },
+        "status": 201
+      },
+      "t": 91
+    },
+    {
+      "binds": {
+        "id_12": "/id"
+      },
+      "body": {
+        "body": "chargers basil retro",
+        "tags": ["home"],
+        "title": "Reading list 8"
+      },
+      "id": "s0041",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "chargers basil retro",
+          "id": "n12",
+          "owner": "anonymous",
+          "tags": ["home"],
+          "title": "Reading list 8",
+          "updatedAt": 17
+        },
+        "status": 201
+      },
+      "t": 93
+    },
+    {
+      "binds": {
+        "id_13": "/id"
+      },
+      "body": {
+        "body": "passport novel chargers",
+        "tags": [],
+        "title": "Reading list 5"
+      },
+      "id": "s0042",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "passport novel chargers",
+          "id": "n13",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Reading list 5",
+          "updatedAt": 18
+        },
+        "status": 201
+      },
+      "t": 96
+    },
+    {
+      "id": "s0043",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n13",
+            "title": "Reading list 5",
+            "updatedAt": 18
+          },
+          {
+            "id": "n12",
+            "title": "Reading list 8",
+            "updatedAt": 17
+          },
+          {
+            "id": "n11",
+            "title": "Reading list 3",
+            "updatedAt": 16
+          },
+          {
+            "id": "n10",
+            "title": "Recipe ideas 9",
+            "updatedAt": 15
+          },
+          {
+            "id": "n9",
+            "title": "Standup 2",
+            "updatedAt": 14
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 7",
+            "updatedAt": 13
+          },
+          {
+            "id": "n8",
+            "title": "Trip packing 8",
+            "updatedAt": 12
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 2",
+            "updatedAt": 11
+          },
+          {
+            "id": "n7",
+            "title": "Reading list 8",
+            "updatedAt": 10
+          },
+          {
+            "id": "n6",
+            "title": "Standup 5",
+            "updatedAt": 8
+          },
+          {
+            "id": "n5",
+            "title": "Reading list 3",
+            "updatedAt": 7
+          },
+          {
+            "id": "n4",
+            "title": "Garden plan 3",
+            "updatedAt": 6
+          },
+          {
+            "id": "n3",
+            "title": "Trip packing 8",
+            "updatedAt": 3
+          }
+        ],
+        "status": 200
+      },
+      "t": 98
+    },
+    {
+      "id": "s0044",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=tomato",
+      "response": {
+        "body": [
+          {
+            "body": "novel tomato soup",
+            "id": "n10",
+            "owner": "anonymous",
+            "tags": ["work"],
+            "title": "Recipe ideas 9",
+            "updatedAt": 15
+          },
+          {
+            "body": "retro tomato",
+            "id": "n4",
+            "owner": "anonymous",
+            "shareToken": "a4lq004jgs",
+            "tags": ["work"],
+            "title": "Garden plan 3",
+            "updatedAt": 6
+          },
+          {
+            "body": "soup tomato tomato",
+            "id": "n3",
+            "owner": "anonymous",
+            "shareToken": "zn62wvuldf",
+            "tags": [],
+            "title": "Trip packing 8",
+            "updatedAt": 3
+          }
+        ],
+        "status": 200
+      },
+      "t": 100
+    },
+    {
+      "binds": {
+        "id_14": "/id"
+      },
+      "body": {
+        "body": "roadmap tomato chargers",
+        "tags": ["travel"],
+        "title": "Garden plan 3"
+      },
+      "id": "s0045",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "roadmap tomato chargers",
+          "id": "n14",
+          "owner": "anonymous",
+          "tags": ["travel"],
+          "title": "Garden plan 3",
+          "updatedAt": 19
+        },
+        "status": 201
+      },
+      "t": 102
+    },
+    {
+      "body": {
+        "body": "soup tomato"
+      },
+      "id": "s0046",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id_10}}",
+      "response": {
+        "body": {
+          "body": "soup tomato",
+          "id": "n10",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Recipe ideas 9",
+          "updatedAt": 20
+        },
+        "status": 200
+      },
+      "t": 104,
+      "uses": ["id_10"]
+    },
+    {
+      "body": {
+        "body": "retro chargers"
+      },
+      "id": "s0047",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id_14}}",
+      "response": {
+        "body": {
+          "body": "retro chargers",
+          "id": "n14",
+          "owner": "anonymous",
+          "tags": ["travel"],
+          "title": "Garden plan 3",
+          "updatedAt": 21
+        },
+        "status": 200
+      },
+      "t": 107,
+      "uses": ["id_14"]
+    },
+    {
+      "id": "s0048",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n14",
+            "title": "Garden plan 3",
+            "updatedAt": 21
+          },
+          {
+            "id": "n10",
+            "title": "Recipe ideas 9",
+            "updatedAt": 20
+          },
+          {
+            "id": "n13",
+            "title": "Reading list 5",
+            "updatedAt": 18
+          },
+          {
+            "id": "n12",
+            "title": "Reading list 8",
+            "updatedAt": 17
+          },
+          {
+            "id": "n11",
+            "title": "Reading list 3",
+            "updatedAt": 16
+          },
+          {
+            "id": "n9",
+            "title": "Standup 2",
+            "updatedAt": 14
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 7",
+            "updatedAt": 13
+          },
+          {
+            "id": "n8",
+            "title": "Trip packing 8",
+            "updatedAt": 12
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 2",
+            "updatedAt": 11
+          },
+          {
+            "id": "n7",
+            "title": "Reading list 8",
+            "updatedAt": 10
+          },
+          {
+            "id": "n6",
+            "title": "Standup 5",
+            "updatedAt": 8
+          },
+          {
+            "id": "n5",
+            "title": "Reading list 3",
+            "updatedAt": 7
+          },
+          {
+            "id": "n4",
+            "title": "Garden plan 3",
+            "updatedAt": 6
+          },
+          {
+            "id": "n3",
+            "title": "Trip packing 8",
+            "updatedAt": 3
+          }
+        ],
+        "status": 200
+      },
+      "t": 109
+    },
+    {
+      "id": "s0049",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_3}}",
+      "response": {
+        "body": {
+          "body": "soup tomato tomato",
+          "id": "n3",
+          "owner": "anonymous",
+          "shareToken": "zn62wvuldf",
+          "tags": [],
+          "title": "Trip packing 8",
+          "updatedAt": 3
+        },
+        "status": 200
+      },
+      "t": 111,
+      "uses": ["id_3"]
+    },
+    {
+      "id": "s0050",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=basil",
+      "response": {
+        "body": [
+          {
+            "body": "chargers basil retro",
+            "id": "n12",
+            "owner": "anonymous",
+            "tags": ["home"],
+            "title": "Reading list 8",
+            "updatedAt": 17
+          },
+          {
+            "body": "basil soup passport",
+            "id": "n11",
+            "owner": "anonymous",
+            "tags": ["food"],
+            "title": "Reading list 3",
+            "updatedAt": 16
+          },
+          {
+            "body": "soup basil roadmap",
+            "id": "n7",
+            "owner": "anonymous",
+            "tags": ["work"],
+            "title": "Reading list 8",
+            "updatedAt": 10
+          },
+          {
+            "body": "basil retro retro",
+            "id": "n5",
+            "owner": "anonymous",
+            "shareToken": "iqqpnt417y",
+            "tags": ["food"],
+            "title": "Reading list 3",
+            "updatedAt": 7
+          }
+        ],
+        "status": 200
+      },
+      "t": 112
+    },
+    {
+      "id": "s0051",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n14",
+            "title": "Garden plan 3",
+            "updatedAt": 21
+          },
+          {
+            "id": "n10",
+            "title": "Recipe ideas 9",
+            "updatedAt": 20
+          },
+          {
+            "id": "n13",
+            "title": "Reading list 5",
+            "updatedAt": 18
+          },
+          {
+            "id": "n12",
+            "title": "Reading list 8",
+            "updatedAt": 17
+          },
+          {
+            "id": "n11",
+            "title": "Reading list 3",
+            "updatedAt": 16
+          },
+          {
+            "id": "n9",
+            "title": "Standup 2",
+            "updatedAt": 14
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 7",
+            "updatedAt": 13
+          },
+          {
+            "id": "n8",
+            "title": "Trip packing 8",
+            "updatedAt": 12
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 2",
+            "updatedAt": 11
+          },
+          {
+            "id": "n7",
+            "title": "Reading list 8",
+            "updatedAt": 10
+          },
+          {
+            "id": "n6",
+            "title": "Standup 5",
+            "updatedAt": 8
+          },
+          {
+            "id": "n5",
+            "title": "Reading list 3",
+            "updatedAt": 7
+          },
+          {
+            "id": "n4",
+            "title": "Garden plan 3",
+            "updatedAt": 6
+          },
+          {
+            "id": "n3",
+            "title": "Trip packing 8",
+            "updatedAt": 3
+          }
+        ],
+        "status": 200
+      },
+      "t": 114
+    },
+    {
+      "binds": {
+        "id_15": "/id"
+      },
+      "body": {
+        "body": "roadmap passport tomato",
+        "tags": [],
+        "title": "Trip packing 5"
+      },
+      "id": "s0052",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "roadmap passport tomato",
+          "id": "n15",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Trip packing 5",
+          "updatedAt": 22
+        },
+        "status": 201
+      },
+      "t": 117
+    },
+    {
+      "binds": {
+        "id_16": "/id"
+      },
+      "body": {
+        "body": "chargers soup passport",
+        "tags": ["travel"],
+        "title": "Recipe ideas 1"
+      },
+      "id": "s0053",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "chargers soup passport",
+          "id": "n16",
+          "owner": "anonymous",
+          "tags": ["travel"],
+          "title": "Recipe ideas 1",
+          "updatedAt": 23
+        },
+        "status": 201
+      },
+      "t": 120
+    },
+    {
+      "id": "s0054",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=roadmap",
+      "response": {
+        "body": [
+          {
+            "body": "roadmap passport tomato",
+            "id": "n15",
+            "owner": "anonymous",
+            "tags": [],
+            "title": "Trip packing 5",
+            "updatedAt": 22
+          },
+          {
+            "body": "roadmap roadmap",
+            "id": "n1",
+            "owner": "anonymous",
+            "shareToken": "kpgm5iqunz",
+            "tags": ["travel"],
+            "title": "Garden plan 2",
+            "updatedAt": 11
+          },
+          {
+            "body": "soup basil roadmap",
+            "id": "n7",
+            "owner": "anonymous",
+            "tags": ["work"],
+            "title": "Reading list 8",
+            "updatedAt": 10
+          }
+        ],
+        "status": 200
+      },
+      "t": 122
+    },
+    {
+      "binds": {
+        "id_17": "/id"
+      },
+      "body": {
+        "body": "novel basil passport",
+        "tags": ["home"],
+        "title": "Reading list 8"
+      },
+      "id": "s0055",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "novel basil passport",
+          "id": "n17",
+          "owner": "anonymous",
+          "tags": ["home"],
+          "title": "Reading list 8",
+          "updatedAt": 24
+        },
+        "status": 201
+      },
+      "t": 124
+    },
+    {
+      "id": "s0056",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n17",
+            "title": "Reading list 8",
+            "updatedAt": 24
+          },
+          {
+            "id": "n16",
+            "title": "Recipe ideas 1",
+            "updatedAt": 23
+          },
+          {
+            "id": "n15",
+            "title": "Trip packing 5",
+            "updatedAt": 22
+          },
+          {
+            "id": "n14",
+            "title": "Garden plan 3",
+            "updatedAt": 21
+          },
+          {
+            "id": "n10",
+            "title": "Recipe ideas 9",
+            "updatedAt": 20
+          },
+          {
+            "id": "n13",
+            "title": "Reading list 5",
+            "updatedAt": 18
+          },
+          {
+            "id": "n12",
+            "title": "Reading list 8",
+            "updatedAt": 17
+          },
+          {
+            "id": "n11",
+            "title": "Reading list 3",
+            "updatedAt": 16
+          },
+          {
+            "id": "n9",
+            "title": "Standup 2",
+            "updatedAt": 14
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 7",
+            "updatedAt": 13
+          },
+          {
+            "id": "n8",
+            "title": "Trip packing 8",
+            "updatedAt": 12
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 2",
+            "updatedAt": 11
+          },
+          {
+            "id": "n7",
+            "title": "Reading list 8",
+            "updatedAt": 10
+          },
+          {
+            "id": "n6",
+            "title": "Standup 5",
+            "updatedAt": 8
+          },
+          {
+            "id": "n5",
+            "title": "Reading list 3",
+            "updatedAt": 7
+          },
+          {
+            "id": "n4",
+            "title": "Garden plan 3",
+            "updatedAt": 6
+          },
+          {
+            "id": "n3",
+            "title": "Trip packing 8",
+            "updatedAt": 3
+          }
+        ],
+        "status": 200
+      },
+      "t": 126
+    },
+    {
+      "id": "s0057",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id_14}}/share",
+      "response": {
+        "body": {
+          "id": "n14",
+          "shareToken": "aeztg2m8xw"
+        },
+        "status": 200
+      },
+      "t": 128,
+      "uses": ["id_14"]
+    },
+    {
+      "binds": {
+        "id_18": "/id"
+      },
+      "body": {
+        "body": "passport basil retro",
+        "tags": [],
+        "title": "Reading list 3"
+      },
+      "id": "s0058",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "passport basil retro",
+          "id": "n18",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Reading list 3",
+          "updatedAt": 25
+        },
+        "status": 201
+      },
+      "t": 131
+    },
+    {
+      "id": "s0059",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n18",
+            "title": "Reading list 3",
+            "updatedAt": 25
+          },
+          {
+            "id": "n17",
+            "title": "Reading list 8",
+            "updatedAt": 24
+          },
+          {
+            "id": "n16",
+            "title": "Recipe ideas 1",
+            "updatedAt": 23
+          },
+          {
+            "id": "n15",
+            "title": "Trip packing 5",
+            "updatedAt": 22
+          },
+          {
+            "id": "n14",
+            "title": "Garden plan 3",
+            "updatedAt": 21
+          },
+          {
+            "id": "n10",
+            "title": "Recipe ideas 9",
+            "updatedAt": 20
+          },
+          {
+            "id": "n13",
+            "title": "Reading list 5",
+            "updatedAt": 18
+          },
+          {
+            "id": "n12",
+            "title": "Reading list 8",
+            "updatedAt": 17
+          },
+          {
+            "id": "n11",
+            "title": "Reading list 3",
+            "updatedAt": 16
+          },
+          {
+            "id": "n9",
+            "title": "Standup 2",
+            "updatedAt": 14
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 7",
+            "updatedAt": 13
+          },
+          {
+            "id": "n8",
+            "title": "Trip packing 8",
+            "updatedAt": 12
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 2",
+            "updatedAt": 11
+          },
+          {
+            "id": "n7",
+            "title": "Reading list 8",
+            "updatedAt": 10
+          },
+          {
+            "id": "n6",
+            "title": "Standup 5",
+            "updatedAt": 8
+          },
+          {
+            "id": "n5",
+            "title": "Reading list 3",
+            "updatedAt": 7
+          },
+          {
+            "id": "n4",
+            "title": "Garden plan 3",
+            "updatedAt": 6
+          },
+          {
+            "id": "n3",
+            "title": "Trip packing 8",
+            "updatedAt": 3
+          }
+        ],
+        "status": 200
+      },
+      "t": 133
+    },
+    {
+      "binds": {
+        "id_19": "/id"
+      },
+      "body": {
+        "body": "basil soup soup",
+        "tags": [],
+        "title": "Standup 3"
+      },
+      "id": "s0060",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "basil soup soup",
+          "id": "n19",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Standup 3",
+          "updatedAt": 26
+        },
+        "status": 201
+      },
+      "t": 135
+    },
+    {
+      "body": {
+        "body": "novel tomato"
+      },
+      "id": "s0061",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id_17}}",
+      "response": {
+        "body": {
+          "body": "novel tomato",
+          "id": "n17",
+          "owner": "anonymous",
+          "tags": ["home"],
+          "title": "Reading list 8",
+          "updatedAt": 27
+        },
+        "status": 200
+      },
+      "t": 138,
+      "uses": ["id_17"]
+    },
+    {
+      "id": "s0062",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id_6}}/share",
+      "response": {
+        "body": {
+          "id": "n6",
+          "shareToken": "125mz8nidi"
+        },
+        "status": 200
+      },
+      "t": 140,
+      "uses": ["id_6"]
+    },
+    {
+      "binds": {
+        "id_20": "/id"
+      },
+      "body": {
+        "body": "roadmap novel basil",
+        "tags": ["home"],
+        "title": "Garden plan 8"
+      },
+      "id": "s0063",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "roadmap novel basil",
+          "id": "n20",
+          "owner": "anonymous",
+          "tags": ["home"],
+          "title": "Garden plan 8",
+          "updatedAt": 28
+        },
+        "status": 201
+      },
+      "t": 143
+    },
+    {
+      "id": "s0064",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n20",
+            "title": "Garden plan 8",
+            "updatedAt": 28
+          },
+          {
+            "id": "n17",
+            "title": "Reading list 8",
+            "updatedAt": 27
+          },
+          {
+            "id": "n19",
+            "title": "Standup 3",
+            "updatedAt": 26
+          },
+          {
+            "id": "n18",
+            "title": "Reading list 3",
+            "updatedAt": 25
+          },
+          {
+            "id": "n16",
+            "title": "Recipe ideas 1",
+            "updatedAt": 23
+          },
+          {
+            "id": "n15",
+            "title": "Trip packing 5",
+            "updatedAt": 22
+          },
+          {
+            "id": "n14",
+            "title": "Garden plan 3",
+            "updatedAt": 21
+          },
+          {
+            "id": "n10",
+            "title": "Recipe ideas 9",
+            "updatedAt": 20
+          },
+          {
+            "id": "n13",
+            "title": "Reading list 5",
+            "updatedAt": 18
+          },
+          {
+            "id": "n12",
+            "title": "Reading list 8",
+            "updatedAt": 17
+          },
+          {
+            "id": "n11",
+            "title": "Reading list 3",
+            "updatedAt": 16
+          },
+          {
+            "id": "n9",
+            "title": "Standup 2",
+            "updatedAt": 14
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 7",
+            "updatedAt": 13
+          },
+          {
+            "id": "n8",
+            "title": "Trip packing 8",
+            "updatedAt": 12
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 2",
+            "updatedAt": 11
+          },
+          {
+            "id": "n7",
+            "title": "Reading list 8",
+            "updatedAt": 10
+          },
+          {
+            "id": "n6",
+            "title": "Standup 5",
+            "updatedAt": 8
+          },
+          {
+            "id": "n5",
+            "title": "Reading list 3",
+            "updatedAt": 7
+          },
+          {
+            "id": "n4",
+            "title": "Garden plan 3",
+            "updatedAt": 6
+          },
+          {
+            "id": "n3",
+            "title": "Trip packing 8",
+            "updatedAt": 3
+          }
+        ],
+        "status": 200
+      },
+      "t": 145
+    },
+    {
+      "id": "s0065",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_7}}/export",
+      "response": {
+        "status": 200
+      },
+      "t": 147,
+      "uses": ["id_7"]
+    },
+    {
+      "binds": {
+        "id_21": "/id"
+      },
+      "body": {
+        "body": "passport basil roadmap",
+        "tags": ["work"],
+        "title": "Standup 5"
+      },
+      "id": "s0066",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "passport basil roadmap",
+          "id": "n21",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Standup 5",
+          "updatedAt": 29
+        },
+        "status": 201
+      },
+      "t": 150
+    },
+    {
+      "body": {
+        "body": "tomato basil"
+      },
+      "id": "s0067",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id_10}}",
+      "response": {
+        "body": {
+          "body": "tomato basil",
+          "id": "n10",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Recipe ideas 9",
+          "updatedAt": 30
+        },
+        "status": 200
+      },
+      "t": 153,
+      "uses": ["id_10"]
+    },
+    {
+      "binds": {
+        "id_22": "/id"
+      },
+      "body": {
+        "body": "basil tomato soup",
+        "tags": ["food"],
+        "title": "Trip packing 2"
+      },
+      "id": "s0068",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "basil tomato soup",
+          "id": "n22",
+          "owner": "anonymous",
+          "tags": ["food"],
+          "title": "Trip packing 2",
+          "updatedAt": 31
+        },
+        "status": 201
+      },
+      "t": 156
+    },
+    {
+      "binds": {
+        "id_23": "/id"
+      },
+      "body": {
+        "body": "passport novel soup",
+        "tags": ["home"],
+        "title": "Standup 6"
+      },
+      "id": "s0069",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "passport novel soup",
+          "id": "n23",
+          "owner": "anonymous",
+          "tags": ["home"],
+          "title": "Standup 6",
+          "updatedAt": 32
+        },
+        "status": 201
+      },
+      "t": 159
+    },
+    {
+      "id": "s0070",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search",
+      "response": {
+        "body": {
+          "error": "INTERNAL"
+        },
+        "status": 500
+      },
+      "t": 161
+    }
+  ]
+}

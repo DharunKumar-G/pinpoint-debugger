@@ -1,0 +1,310 @@
+[
+  {
+    "name": "creates a task and reads it back",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/tasks",
+        "body": {
+          "title": "Write notes",
+          "tags": ["work"]
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        },
+        "expect": {
+          "id": "t1",
+          "title": "Write notes",
+          "done": false,
+          "owner": "anonymous",
+          "tags": ["work"]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/tasks/{{id}}",
+        "status": 200,
+        "expect": {
+          "title": "Write notes"
+        }
+      }
+    ]
+  },
+  {
+    "name": "stores due dates as ISO strings",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/tasks",
+        "body": {
+          "title": "Pay rent",
+          "dueDate": "2026-12-31"
+        },
+        "status": 201,
+        "expect": {
+          "dueDate": "2026-12-31T00:00:00.000Z"
+        }
+      }
+    ]
+  },
+  {
+    "name": "pages through tasks",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/tasks",
+        "body": {
+          "title": "a"
+        },
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/tasks",
+        "body": {
+          "title": "b"
+        },
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/tasks",
+        "body": {
+          "title": "c"
+        },
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/tasks?page=2&size=2",
+        "status": 200,
+        "expect": {
+          "page": 2,
+          "pages": 2,
+          "pageNumbers": [1, 2],
+          "items": [
+            {
+              "title": "c"
+            }
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/tasks?page=3&size=2",
+        "status": 404
+      }
+    ]
+  },
+  {
+    "name": "an empty list has no pages",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/tasks",
+        "status": 200,
+        "expect": {
+          "items": [],
+          "pages": 0,
+          "pageNumbers": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "filters by tag and by done",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/tasks",
+        "body": {
+          "title": "a",
+          "tags": ["home"]
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/tasks",
+        "body": {
+          "title": "b",
+          "tags": ["q4-review"]
+        },
+        "status": 201
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/tasks/{{id}}",
+        "body": {
+          "done": true
+        },
+        "status": 200,
+        "expect": {
+          "done": true
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/tasks?tag=q4-review",
+        "status": 200,
+        "expect": {
+          "items": [
+            {
+              "title": "b"
+            }
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/tasks?done=true",
+        "status": 200,
+        "expect": {
+          "items": [
+            {
+              "title": "a"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "rejects bad tags",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/tasks",
+        "body": {
+          "title": "a",
+          "tags": ["Not OK"]
+        },
+        "status": 400,
+        "expect": {
+          "error": "BAD_TAG"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/tasks",
+        "body": {
+          "title": "a",
+          "tags": "work"
+        },
+        "status": 400
+      }
+    ]
+  },
+  {
+    "name": "renames a task, trimming the title",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/tasks",
+        "body": {
+          "title": "old"
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/tasks/{{id}}",
+        "body": {
+          "title": "  new  "
+        },
+        "status": 200,
+        "expect": {
+          "title": "new"
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/tasks/{{id}}",
+        "body": {
+          "title": "   "
+        },
+        "status": 400
+      }
+    ]
+  },
+  {
+    "name": "the owner deletes their task; others need to sign in",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/tasks",
+        "body": {
+          "title": "mine"
+        },
+        "headers": {
+          "authorization": "Bearer tok-ana"
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        },
+        "expect": {
+          "owner": "ana"
+        }
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/tasks/{{id}}",
+        "status": 401
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/tasks/{{id}}",
+        "headers": {
+          "authorization": "Bearer tok-ana"
+        },
+        "status": 204
+      },
+      {
+        "method": "GET",
+        "path": "/api/tasks/{{id}}",
+        "status": 404
+      }
+    ]
+  },
+  {
+    "name": "counts my open tasks",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/tasks",
+        "body": {
+          "title": "x"
+        },
+        "headers": {
+          "authorization": "Bearer tok-ben"
+        },
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/me",
+        "headers": {
+          "authorization": "Bearer tok-ben"
+        },
+        "status": 200,
+        "expect": {
+          "user": "ben",
+          "open": 1
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/me",
+        "status": 401
+      }
+    ]
+  }
+]

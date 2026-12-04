@@ -1,0 +1,277 @@
+[
+  {
+    "name": "creates a note and lists it",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/notes",
+        "body": {
+          "title": "Garden",
+          "body": "plant basil",
+          "tags": ["home"]
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        },
+        "expect": {
+          "id": "n1",
+          "owner": "anonymous"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/notes",
+        "status": 200,
+        "expect": [
+          {
+            "id": "n1",
+            "title": "Garden"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/notes/{{id}}",
+        "status": 200,
+        "expect": {
+          "body": "plant basil"
+        }
+      }
+    ]
+  },
+  {
+    "name": "searches title and body, title matches first",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/notes",
+        "body": {
+          "title": "Soup",
+          "body": "tomato",
+          "tags": []
+        },
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/notes",
+        "body": {
+          "title": "Tomato plan",
+          "body": "water daily",
+          "tags": ["home"]
+        },
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/notes/search?q=tomato",
+        "status": 200,
+        "expect": [
+          {
+            "title": "Tomato plan"
+          },
+          {
+            "title": "Soup"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/notes/search?q=",
+        "status": 200,
+        "expect": [
+          {
+            "title": "Tomato plan"
+          },
+          {
+            "title": "Soup"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "exports Markdown with tags",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/notes",
+        "body": {
+          "title": "Trip",
+          "body": "passport",
+          "tags": ["travel", "todo"]
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/notes/{{id}}/export",
+        "status": 200,
+        "expect": "# Trip\n#travel #todo\n\npassport"
+      }
+    ]
+  },
+  {
+    "name": "edits a note",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/notes",
+        "body": {
+          "title": "a",
+          "body": "b",
+          "tags": []
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/notes/{{id}}",
+        "body": {
+          "title": "c",
+          "body": "d"
+        },
+        "status": 200,
+        "expect": {
+          "title": "c",
+          "body": "d",
+          "updatedAt": 2
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/notes/{{id}}",
+        "body": {
+          "title": ""
+        },
+        "status": 400
+      }
+    ]
+  },
+  {
+    "name": "shares a note by link",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/notes",
+        "body": {
+          "title": "Recipe",
+          "body": "soup",
+          "tags": ["food"]
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/notes/{{id}}/share",
+        "status": 200,
+        "binds": {
+          "token": "shareToken"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/shared/{{token}}",
+        "status": 200,
+        "expect": {
+          "title": "Recipe",
+          "body": "soup"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/shared/nope",
+        "status": 404
+      }
+    ]
+  },
+  {
+    "name": "signs in and reads my notes count",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "ana@example.com",
+          "password": "ana-notes-2026"
+        },
+        "status": 200,
+        "binds": {
+          "token": "token"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/notes",
+        "body": {
+          "title": "mine",
+          "body": "",
+          "tags": []
+        },
+        "headers": {
+          "authorization": "Bearer {{token}}"
+        },
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/me",
+        "headers": {
+          "authorization": "Bearer {{token}}"
+        },
+        "status": 200,
+        "expect": {
+          "user": "ana@example.com",
+          "notes": 1
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "ana@example.com",
+          "password": "wrong"
+        },
+        "status": 401
+      }
+    ]
+  },
+  {
+    "name": "deletes a note",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/notes",
+        "body": {
+          "title": "x",
+          "body": "",
+          "tags": []
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        }
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/notes/{{id}}",
+        "status": 204
+      },
+      {
+        "method": "GET",
+        "path": "/api/notes/{{id}}",
+        "status": 404
+      }
+    ]
+  }
+]

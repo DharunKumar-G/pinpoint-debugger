@@ -1,0 +1,1541 @@
+{
+  "app": {
+    "baseUrl": "http://127.0.0.1:59000",
+    "name": "polls"
+  },
+  "deps": {
+    "s0003": ["s0001"],
+    "s0004": ["s0001"],
+    "s0005": ["s0001"],
+    "s0006": ["s0001", "s0004"],
+    "s0007": ["s0001", "s0005"],
+    "s0008": ["s0001", "s0005"],
+    "s0009": ["s0001"],
+    "s0010": ["s0001"],
+    "s0011": ["s0001", "s0003"],
+    "s0012": ["s0001"],
+    "s0014": ["s0004", "s0013"],
+    "s0016": ["s0005", "s0013"],
+    "s0018": ["s0004", "s0015"],
+    "s0021": ["s0017"],
+    "s0022": ["s0013"],
+    "s0024": ["s0004", "s0019"],
+    "s0025": ["s0019"],
+    "s0026": ["s0004", "s0019"],
+    "s0029": ["s0004", "s0019"],
+    "s0031": ["s0005", "s0019"],
+    "s0032": ["s0005", "s0013"],
+    "s0033": ["s0004", "s0020"],
+    "s0034": ["s0005", "s0020"],
+    "s0035": ["s0005", "s0019"],
+    "s0036": ["s0005", "s0015"],
+    "s0039": ["s0021", "s0023"],
+    "s0041": ["s0005", "s0038"],
+    "s0042": ["s0003", "s0013"],
+    "s0043": ["s0004", "s0038"],
+    "s0044": ["s0004", "s0040"],
+    "s0046": ["s0045"],
+    "s0047": ["s0045"]
+  },
+  "failure": {
+    "frames": ["bench/zoo/polls/src/polls.ts:results", "bench/zoo/polls/src/app.ts:<anonymous>"],
+    "hash": "d0e55f33cb3553aa",
+    "kind": "exception",
+    "message": "Reduce of empty array with no initial value",
+    "route": "GET /api/polls/:pollId/results",
+    "status": 500,
+    "type": "TypeError"
+  },
+  "schemaVersion": 1,
+  "sessionId": "polls-results-no-votes",
+  "steps": [
+    {
+      "binds": {
+        "id": "/id"
+      },
+      "body": {
+        "options": ["Tacos", "Ramen", "Salad"],
+        "question": "Offsite month?"
+      },
+      "id": "s0001",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls",
+      "response": {
+        "body": {
+          "choices": [
+            {
+              "id": "o1",
+              "label": "Tacos"
+            },
+            {
+              "id": "o2",
+              "label": "Ramen"
+            },
+            {
+              "id": "o3",
+              "label": "Salad"
+            }
+          ],
+          "closed": false,
+          "final": [],
+          "id": "poll1",
+          "question": "Offsite month?",
+          "tally": [
+            {
+              "count": 0,
+              "id": "o1",
+              "label": "Tacos"
+            },
+            {
+              "count": 0,
+              "id": "o2",
+              "label": "Ramen"
+            },
+            {
+              "count": 0,
+              "id": "o3",
+              "label": "Salad"
+            }
+          ]
+        },
+        "status": 201
+      },
+      "t": 0
+    },
+    {
+      "id": "s0002",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/polls",
+      "response": {
+        "body": [
+          {
+            "closed": false,
+            "id": "poll1",
+            "question": "Offsite month?"
+          }
+        ],
+        "status": 200
+      },
+      "t": 4
+    },
+    {
+      "binds": {
+        "optionId": "/optionId"
+      },
+      "body": {
+        "optionId": "o3"
+      },
+      "id": "s0003",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o3",
+          "pollId": "poll1"
+        },
+        "status": 201
+      },
+      "t": 6,
+      "uses": ["id"]
+    },
+    {
+      "binds": {
+        "optionId_2": "/optionId"
+      },
+      "body": {
+        "optionId": "o2"
+      },
+      "id": "s0004",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o2",
+          "pollId": "poll1"
+        },
+        "status": 201
+      },
+      "t": 9,
+      "uses": ["id"]
+    },
+    {
+      "binds": {
+        "optionId_3": "/optionId"
+      },
+      "body": {
+        "optionId": "o1"
+      },
+      "id": "s0005",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o1",
+          "pollId": "poll1"
+        },
+        "status": 201
+      },
+      "t": 12,
+      "uses": ["id"]
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_2}}"
+      },
+      "id": "s0006",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id}}/votes",
+      "response": {
+        "body": {
+          "count": 2,
+          "optionId": "o2",
+          "pollId": "poll1"
+        },
+        "status": 201
+      },
+      "t": 15,
+      "uses": ["id", "optionId_2"]
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_3}}"
+      },
+      "id": "s0007",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id}}/votes",
+      "response": {
+        "body": {
+          "count": 2,
+          "optionId": "o1",
+          "pollId": "poll1"
+        },
+        "status": 201
+      },
+      "t": 17,
+      "uses": ["id", "optionId_3"]
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_3}}"
+      },
+      "id": "s0008",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id}}/votes",
+      "response": {
+        "body": {
+          "count": 3,
+          "optionId": "o1",
+          "pollId": "poll1"
+        },
+        "status": 201
+      },
+      "t": 20,
+      "uses": ["id", "optionId_3"]
+    },
+    {
+      "id": "s0009",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/polls/{{id}}/results",
+      "response": {
+        "body": {
+          "closed": false,
+          "options": [
+            {
+              "count": 3,
+              "id": "o1",
+              "label": "Tacos",
+              "share": 50
+            },
+            {
+              "count": 2,
+              "id": "o2",
+              "label": "Ramen",
+              "share": 33.3
+            },
+            {
+              "count": 1,
+              "id": "o3",
+              "label": "Salad",
+              "share": 16.7
+            }
+          ],
+          "pollId": "poll1",
+          "total": 6,
+          "winner": {
+            "count": 3,
+            "id": "o1",
+            "label": "Tacos"
+          }
+        },
+        "status": 200
+      },
+      "t": 22,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0010",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/polls/{{id}}/results",
+      "response": {
+        "body": {
+          "closed": false,
+          "options": [
+            {
+              "count": 3,
+              "id": "o1",
+              "label": "Tacos",
+              "share": 50
+            },
+            {
+              "count": 2,
+              "id": "o2",
+              "label": "Ramen",
+              "share": 33.3
+            },
+            {
+              "count": 1,
+              "id": "o3",
+              "label": "Salad",
+              "share": 16.7
+            }
+          ],
+          "pollId": "poll1",
+          "total": 6,
+          "winner": {
+            "count": 3,
+            "id": "o1",
+            "label": "Tacos"
+          }
+        },
+        "status": 200
+      },
+      "t": 24,
+      "uses": ["id"]
+    },
+    {
+      "body": {
+        "optionId": "{{optionId}}"
+      },
+      "id": "s0011",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id}}/votes",
+      "response": {
+        "body": {
+          "count": 2,
+          "optionId": "o3",
+          "pollId": "poll1"
+        },
+        "status": 201
+      },
+      "t": 27,
+      "uses": ["id", "optionId"]
+    },
+    {
+      "id": "s0012",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id}}/close",
+      "response": {
+        "body": {
+          "closed": true,
+          "id": "poll1"
+        },
+        "status": 200
+      },
+      "t": 29,
+      "uses": ["id"]
+    },
+    {
+      "binds": {
+        "id_2": "/id"
+      },
+      "body": {
+        "options": ["Otters", "Comets", "Pinecones", "Lynx"],
+        "question": "Lunch spot?"
+      },
+      "id": "s0013",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls",
+      "response": {
+        "body": {
+          "choices": [
+            {
+              "id": "o1",
+              "label": "Otters"
+            },
+            {
+              "id": "o2",
+              "label": "Comets"
+            },
+            {
+              "id": "o3",
+              "label": "Pinecones"
+            },
+            {
+              "id": "o4",
+              "label": "Lynx"
+            }
+          ],
+          "closed": false,
+          "final": [],
+          "id": "poll2",
+          "question": "Lunch spot?",
+          "tally": [
+            {
+              "count": 0,
+              "id": "o1",
+              "label": "Otters"
+            },
+            {
+              "count": 0,
+              "id": "o2",
+              "label": "Comets"
+            },
+            {
+              "count": 0,
+              "id": "o3",
+              "label": "Pinecones"
+            },
+            {
+              "count": 0,
+              "id": "o4",
+              "label": "Lynx"
+            }
+          ]
+        },
+        "status": 201
+      },
+      "t": 31
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_2}}"
+      },
+      "id": "s0014",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_2}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o2",
+          "pollId": "poll2"
+        },
+        "status": 201
+      },
+      "t": 33,
+      "uses": ["id_2", "optionId_2"]
+    },
+    {
+      "binds": {
+        "id_3": "/id"
+      },
+      "body": {
+        "options": ["March", "April"],
+        "question": "Offsite month?"
+      },
+      "id": "s0015",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls",
+      "response": {
+        "body": {
+          "choices": [
+            {
+              "id": "o1",
+              "label": "March"
+            },
+            {
+              "id": "o2",
+              "label": "April"
+            }
+          ],
+          "closed": false,
+          "final": [],
+          "id": "poll3",
+          "question": "Offsite month?",
+          "tally": [
+            {
+              "count": 0,
+              "id": "o1",
+              "label": "March"
+            },
+            {
+              "count": 0,
+              "id": "o2",
+              "label": "April"
+            }
+          ]
+        },
+        "status": 201
+      },
+      "t": 36
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_3}}"
+      },
+      "id": "s0016",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_2}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o1",
+          "pollId": "poll2"
+        },
+        "status": 201
+      },
+      "t": 38,
+      "uses": ["id_2", "optionId_3"]
+    },
+    {
+      "binds": {
+        "id_4": "/id"
+      },
+      "body": {
+        "options": ["Otters", "Comets", "Pinecones", "Lynx"],
+        "question": "Lunch spot?"
+      },
+      "id": "s0017",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls",
+      "response": {
+        "body": {
+          "choices": [
+            {
+              "id": "o1",
+              "label": "Otters"
+            },
+            {
+              "id": "o2",
+              "label": "Comets"
+            },
+            {
+              "id": "o3",
+              "label": "Pinecones"
+            },
+            {
+              "id": "o4",
+              "label": "Lynx"
+            }
+          ],
+          "closed": false,
+          "final": [],
+          "id": "poll4",
+          "question": "Lunch spot?",
+          "tally": [
+            {
+              "count": 0,
+              "id": "o1",
+              "label": "Otters"
+            },
+            {
+              "count": 0,
+              "id": "o2",
+              "label": "Comets"
+            },
+            {
+              "count": 0,
+              "id": "o3",
+              "label": "Pinecones"
+            },
+            {
+              "count": 0,
+              "id": "o4",
+              "label": "Lynx"
+            }
+          ]
+        },
+        "status": 201
+      },
+      "t": 41
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_2}}"
+      },
+      "id": "s0018",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_3}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o2",
+          "pollId": "poll3"
+        },
+        "status": 201
+      },
+      "t": 44,
+      "uses": ["id_3", "optionId_2"]
+    },
+    {
+      "binds": {
+        "id_5": "/id"
+      },
+      "body": {
+        "options": ["March", "April"],
+        "question": "Retro format?"
+      },
+      "id": "s0019",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls",
+      "response": {
+        "body": {
+          "choices": [
+            {
+              "id": "o1",
+              "label": "March"
+            },
+            {
+              "id": "o2",
+              "label": "April"
+            }
+          ],
+          "closed": false,
+          "final": [],
+          "id": "poll5",
+          "question": "Retro format?",
+          "tally": [
+            {
+              "count": 0,
+              "id": "o1",
+              "label": "March"
+            },
+            {
+              "count": 0,
+              "id": "o2",
+              "label": "April"
+            }
+          ]
+        },
+        "status": 201
+      },
+      "t": 46
+    },
+    {
+      "binds": {
+        "id_6": "/id"
+      },
+      "body": {
+        "options": ["March", "April"],
+        "question": "Team name?"
+      },
+      "id": "s0020",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls",
+      "response": {
+        "body": {
+          "choices": [
+            {
+              "id": "o1",
+              "label": "March"
+            },
+            {
+              "id": "o2",
+              "label": "April"
+            }
+          ],
+          "closed": false,
+          "final": [],
+          "id": "poll6",
+          "question": "Team name?",
+          "tally": [
+            {
+              "count": 0,
+              "id": "o1",
+              "label": "March"
+            },
+            {
+              "count": 0,
+              "id": "o2",
+              "label": "April"
+            }
+          ]
+        },
+        "status": 201
+      },
+      "t": 49
+    },
+    {
+      "binds": {
+        "optionId_4": "/optionId"
+      },
+      "body": {
+        "optionId": "o4"
+      },
+      "id": "s0021",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_4}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o4",
+          "pollId": "poll4"
+        },
+        "status": 201
+      },
+      "t": 52,
+      "uses": ["id_4"]
+    },
+    {
+      "id": "s0022",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/polls/{{id_2}}/results",
+      "response": {
+        "body": {
+          "closed": false,
+          "options": [
+            {
+              "count": 1,
+              "id": "o1",
+              "label": "Otters",
+              "share": 50
+            },
+            {
+              "count": 1,
+              "id": "o2",
+              "label": "Comets",
+              "share": 50
+            },
+            {
+              "count": 0,
+              "id": "o3",
+              "label": "Pinecones",
+              "share": 0
+            },
+            {
+              "count": 0,
+              "id": "o4",
+              "label": "Lynx",
+              "share": 0
+            }
+          ],
+          "pollId": "poll2",
+          "total": 2,
+          "winner": {
+            "count": 1,
+            "id": "o1",
+            "label": "Otters"
+          }
+        },
+        "status": 200
+      },
+      "t": 53,
+      "uses": ["id_2"]
+    },
+    {
+      "binds": {
+        "id_7": "/id"
+      },
+      "body": {
+        "options": ["Otters", "Comets", "Pinecones", "Lynx"],
+        "question": "Retro format?"
+      },
+      "id": "s0023",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls",
+      "response": {
+        "body": {
+          "choices": [
+            {
+              "id": "o1",
+              "label": "Otters"
+            },
+            {
+              "id": "o2",
+              "label": "Comets"
+            },
+            {
+              "id": "o3",
+              "label": "Pinecones"
+            },
+            {
+              "id": "o4",
+              "label": "Lynx"
+            }
+          ],
+          "closed": false,
+          "final": [],
+          "id": "poll7",
+          "question": "Retro format?",
+          "tally": [
+            {
+              "count": 0,
+              "id": "o1",
+              "label": "Otters"
+            },
+            {
+              "count": 0,
+              "id": "o2",
+              "label": "Comets"
+            },
+            {
+              "count": 0,
+              "id": "o3",
+              "label": "Pinecones"
+            },
+            {
+              "count": 0,
+              "id": "o4",
+              "label": "Lynx"
+            }
+          ]
+        },
+        "status": 201
+      },
+      "t": 56
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_2}}"
+      },
+      "id": "s0024",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_5}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o2",
+          "pollId": "poll5"
+        },
+        "status": 201
+      },
+      "t": 58,
+      "uses": ["id_5", "optionId_2"]
+    },
+    {
+      "id": "s0025",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/polls/{{id_5}}/results",
+      "response": {
+        "body": {
+          "closed": false,
+          "options": [
+            {
+              "count": 0,
+              "id": "o1",
+              "label": "March",
+              "share": 0
+            },
+            {
+              "count": 1,
+              "id": "o2",
+              "label": "April",
+              "share": 100
+            }
+          ],
+          "pollId": "poll5",
+          "total": 1,
+          "winner": {
+            "count": 1,
+            "id": "o2",
+            "label": "April"
+          }
+        },
+        "status": 200
+      },
+      "t": 60,
+      "uses": ["id_5"]
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_2}}"
+      },
+      "id": "s0026",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_5}}/votes",
+      "response": {
+        "body": {
+          "count": 2,
+          "optionId": "o2",
+          "pollId": "poll5"
+        },
+        "status": 201
+      },
+      "t": 63,
+      "uses": ["id_5", "optionId_2"]
+    },
+    {
+      "id": "s0027",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/polls",
+      "response": {
+        "body": [
+          {
+            "closed": true,
+            "id": "poll1",
+            "question": "Offsite month?"
+          },
+          {
+            "closed": false,
+            "id": "poll2",
+            "question": "Lunch spot?"
+          },
+          {
+            "closed": false,
+            "id": "poll3",
+            "question": "Offsite month?"
+          },
+          {
+            "closed": false,
+            "id": "poll4",
+            "question": "Lunch spot?"
+          },
+          {
+            "closed": false,
+            "id": "poll5",
+            "question": "Retro format?"
+          },
+          {
+            "closed": false,
+            "id": "poll6",
+            "question": "Team name?"
+          },
+          {
+            "closed": false,
+            "id": "poll7",
+            "question": "Retro format?"
+          }
+        ],
+        "status": 200
+      },
+      "t": 65
+    },
+    {
+      "binds": {
+        "id_8": "/id"
+      },
+      "body": {
+        "options": ["Otters", "Comets", "Pinecones", "Lynx"],
+        "question": "Retro format?"
+      },
+      "id": "s0028",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls",
+      "response": {
+        "body": {
+          "choices": [
+            {
+              "id": "o1",
+              "label": "Otters"
+            },
+            {
+              "id": "o2",
+              "label": "Comets"
+            },
+            {
+              "id": "o3",
+              "label": "Pinecones"
+            },
+            {
+              "id": "o4",
+              "label": "Lynx"
+            }
+          ],
+          "closed": false,
+          "final": [],
+          "id": "poll8",
+          "question": "Retro format?",
+          "tally": [
+            {
+              "count": 0,
+              "id": "o1",
+              "label": "Otters"
+            },
+            {
+              "count": 0,
+              "id": "o2",
+              "label": "Comets"
+            },
+            {
+              "count": 0,
+              "id": "o3",
+              "label": "Pinecones"
+            },
+            {
+              "count": 0,
+              "id": "o4",
+              "label": "Lynx"
+            }
+          ]
+        },
+        "status": 201
+      },
+      "t": 67
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_2}}"
+      },
+      "id": "s0029",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_5}}/votes",
+      "response": {
+        "body": {
+          "count": 3,
+          "optionId": "o2",
+          "pollId": "poll5"
+        },
+        "status": 201
+      },
+      "t": 70,
+      "uses": ["id_5", "optionId_2"]
+    },
+    {
+      "id": "s0030",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/polls",
+      "response": {
+        "body": [
+          {
+            "closed": true,
+            "id": "poll1",
+            "question": "Offsite month?"
+          },
+          {
+            "closed": false,
+            "id": "poll2",
+            "question": "Lunch spot?"
+          },
+          {
+            "closed": false,
+            "id": "poll3",
+            "question": "Offsite month?"
+          },
+          {
+            "closed": false,
+            "id": "poll4",
+            "question": "Lunch spot?"
+          },
+          {
+            "closed": false,
+            "id": "poll5",
+            "question": "Retro format?"
+          },
+          {
+            "closed": false,
+            "id": "poll6",
+            "question": "Team name?"
+          },
+          {
+            "closed": false,
+            "id": "poll7",
+            "question": "Retro format?"
+          },
+          {
+            "closed": false,
+            "id": "poll8",
+            "question": "Retro format?"
+          }
+        ],
+        "status": 200
+      },
+      "t": 72
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_3}}"
+      },
+      "id": "s0031",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_5}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o1",
+          "pollId": "poll5"
+        },
+        "status": 201
+      },
+      "t": 75,
+      "uses": ["id_5", "optionId_3"]
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_3}}"
+      },
+      "id": "s0032",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_2}}/votes",
+      "response": {
+        "body": {
+          "count": 2,
+          "optionId": "o1",
+          "pollId": "poll2"
+        },
+        "status": 201
+      },
+      "t": 78,
+      "uses": ["id_2", "optionId_3"]
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_2}}"
+      },
+      "id": "s0033",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_6}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o2",
+          "pollId": "poll6"
+        },
+        "status": 201
+      },
+      "t": 81,
+      "uses": ["id_6", "optionId_2"]
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_3}}"
+      },
+      "id": "s0034",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_6}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o1",
+          "pollId": "poll6"
+        },
+        "status": 201
+      },
+      "t": 83,
+      "uses": ["id_6", "optionId_3"]
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_3}}"
+      },
+      "id": "s0035",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_5}}/votes",
+      "response": {
+        "body": {
+          "count": 2,
+          "optionId": "o1",
+          "pollId": "poll5"
+        },
+        "status": 201
+      },
+      "t": 85,
+      "uses": ["id_5", "optionId_3"]
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_3}}"
+      },
+      "id": "s0036",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_3}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o1",
+          "pollId": "poll3"
+        },
+        "status": 201
+      },
+      "t": 88,
+      "uses": ["id_3", "optionId_3"]
+    },
+    {
+      "binds": {
+        "id_9": "/id"
+      },
+      "body": {
+        "options": ["Tacos", "Ramen", "Salad"],
+        "question": "Offsite month?"
+      },
+      "id": "s0037",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls",
+      "response": {
+        "body": {
+          "choices": [
+            {
+              "id": "o1",
+              "label": "Tacos"
+            },
+            {
+              "id": "o2",
+              "label": "Ramen"
+            },
+            {
+              "id": "o3",
+              "label": "Salad"
+            }
+          ],
+          "closed": false,
+          "final": [],
+          "id": "poll9",
+          "question": "Offsite month?",
+          "tally": [
+            {
+              "count": 0,
+              "id": "o1",
+              "label": "Tacos"
+            },
+            {
+              "count": 0,
+              "id": "o2",
+              "label": "Ramen"
+            },
+            {
+              "count": 0,
+              "id": "o3",
+              "label": "Salad"
+            }
+          ]
+        },
+        "status": 201
+      },
+      "t": 90
+    },
+    {
+      "binds": {
+        "id_10": "/id"
+      },
+      "body": {
+        "options": ["Otters", "Comets", "Pinecones", "Lynx"],
+        "question": "Retro format?"
+      },
+      "id": "s0038",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls",
+      "response": {
+        "body": {
+          "choices": [
+            {
+              "id": "o1",
+              "label": "Otters"
+            },
+            {
+              "id": "o2",
+              "label": "Comets"
+            },
+            {
+              "id": "o3",
+              "label": "Pinecones"
+            },
+            {
+              "id": "o4",
+              "label": "Lynx"
+            }
+          ],
+          "closed": false,
+          "final": [],
+          "id": "poll10",
+          "question": "Retro format?",
+          "tally": [
+            {
+              "count": 0,
+              "id": "o1",
+              "label": "Otters"
+            },
+            {
+              "count": 0,
+              "id": "o2",
+              "label": "Comets"
+            },
+            {
+              "count": 0,
+              "id": "o3",
+              "label": "Pinecones"
+            },
+            {
+              "count": 0,
+              "id": "o4",
+              "label": "Lynx"
+            }
+          ]
+        },
+        "status": 201
+      },
+      "t": 92
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_4}}"
+      },
+      "id": "s0039",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_7}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o4",
+          "pollId": "poll7"
+        },
+        "status": 201
+      },
+      "t": 94,
+      "uses": ["id_7", "optionId_4"]
+    },
+    {
+      "binds": {
+        "id_11": "/id"
+      },
+      "body": {
+        "options": ["Otters", "Comets", "Pinecones", "Lynx"],
+        "question": "Offsite month?"
+      },
+      "id": "s0040",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls",
+      "response": {
+        "body": {
+          "choices": [
+            {
+              "id": "o1",
+              "label": "Otters"
+            },
+            {
+              "id": "o2",
+              "label": "Comets"
+            },
+            {
+              "id": "o3",
+              "label": "Pinecones"
+            },
+            {
+              "id": "o4",
+              "label": "Lynx"
+            }
+          ],
+          "closed": false,
+          "final": [],
+          "id": "poll11",
+          "question": "Offsite month?",
+          "tally": [
+            {
+              "count": 0,
+              "id": "o1",
+              "label": "Otters"
+            },
+            {
+              "count": 0,
+              "id": "o2",
+              "label": "Comets"
+            },
+            {
+              "count": 0,
+              "id": "o3",
+              "label": "Pinecones"
+            },
+            {
+              "count": 0,
+              "id": "o4",
+              "label": "Lynx"
+            }
+          ]
+        },
+        "status": 201
+      },
+      "t": 96
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_3}}"
+      },
+      "id": "s0041",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_10}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o1",
+          "pollId": "poll10"
+        },
+        "status": 201
+      },
+      "t": 98,
+      "uses": ["id_10", "optionId_3"]
+    },
+    {
+      "body": {
+        "optionId": "{{optionId}}"
+      },
+      "id": "s0042",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_2}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o3",
+          "pollId": "poll2"
+        },
+        "status": 201
+      },
+      "t": 100,
+      "uses": ["id_2", "optionId"]
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_2}}"
+      },
+      "id": "s0043",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_10}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o2",
+          "pollId": "poll10"
+        },
+        "status": 201
+      },
+      "t": 102,
+      "uses": ["id_10", "optionId_2"]
+    },
+    {
+      "body": {
+        "optionId": "{{optionId_2}}"
+      },
+      "id": "s0044",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls/{{id_11}}/votes",
+      "response": {
+        "body": {
+          "count": 1,
+          "optionId": "o2",
+          "pollId": "poll11"
+        },
+        "status": 201
+      },
+      "t": 103,
+      "uses": ["id_11", "optionId_2"]
+    },
+    {
+      "binds": {
+        "id_12": "/id"
+      },
+      "body": {
+        "options": ["2pm", "4pm"],
+        "question": "Friday demo slot?"
+      },
+      "id": "s0045",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/polls",
+      "response": {
+        "body": {
+          "choices": [
+            {
+              "id": "o1",
+              "label": "2pm"
+            },
+            {
+              "id": "o2",
+              "label": "4pm"
+            }
+          ],
+          "closed": false,
+          "final": [],
+          "id": "poll12",
+          "question": "Friday demo slot?",
+          "tally": [
+            {
+              "count": 0,
+              "id": "o1",
+              "label": "2pm"
+            },
+            {
+              "count": 0,
+              "id": "o2",
+              "label": "4pm"
+            }
+          ]
+        },
+        "status": 201
+      },
+      "t": 105
+    },
+    {
+      "id": "s0046",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/polls/{{id_12}}",
+      "response": {
+        "body": {
+          "choices": [
+            {
+              "id": "o1",
+              "label": "2pm"
+            },
+            {
+              "id": "o2",
+              "label": "4pm"
+            }
+          ],
+          "closed": false,
+          "id": "poll12",
+          "question": "Friday demo slot?"
+        },
+        "status": 200
+      },
+      "t": 106,
+      "uses": ["id_12"]
+    },
+    {
+      "id": "s0047",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/polls/{{id_12}}/results",
+      "response": {
+        "body": {
+          "error": "INTERNAL"
+        },
+        "status": 500
+      },
+      "t": 107,
+      "uses": ["id_12"]
+    }
+  ]
+}

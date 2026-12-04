@@ -1,0 +1,18 @@
+{
+  "app": {
+    "command": [
+      "--import",
+      "tsx",
+      "bench/zoo/booking/src/main.ts",
+      "--test-mode",
+      "--record",
+      "--port",
+      "0",
+      "--cases",
+      "{tmp}"
+    ],
+    "ready": "^Booking on (http://\\S+)"
+  },
+  "tests": ["--import", "tsx", "bench/src/http-tests.ts", "bench/zoo/booking"],
+  "typecheck": ["node_modules/typescript/bin/tsc", "-p", "tsconfig.json", "--noEmit"]
+}

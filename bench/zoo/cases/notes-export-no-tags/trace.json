@@ -1,0 +1,1287 @@
+{
+  "app": {
+    "baseUrl": "http://127.0.0.1:58995",
+    "name": "notes"
+  },
+  "deps": {
+    "s0003": ["s0001"],
+    "s0005": ["s0001"],
+    "s0012": ["s0001"],
+    "s0013": ["s0002"],
+    "s0017": ["s0008"],
+    "s0018": ["s0010"],
+    "s0019": ["s0002"],
+    "s0020": ["s0010"],
+    "s0021": ["s0008"],
+    "s0022": ["s0001"],
+    "s0024": ["s0001"],
+    "s0026": ["s0001"],
+    "s0029": ["s0001"],
+    "s0031": ["s0008"],
+    "s0035": ["s0002"],
+    "s0037": ["s0002"],
+    "s0038": ["s0036"],
+    "s0039": ["s0036"],
+    "s0041": ["s0028"],
+    "s0045": ["s0025"],
+    "s0046": ["s0025"],
+    "s0048": ["s0034"],
+    "s0050": ["s0043"],
+    "s0052": ["s0034"],
+    "s0054": ["s0053"],
+    "s0055": ["s0053"]
+  },
+  "failure": {
+    "frames": ["bench/zoo/notes/src/notes.ts:exportNote", "bench/zoo/notes/src/app.ts:<anonymous>"],
+    "hash": "327449bddfe01551",
+    "kind": "exception",
+    "message": "Cannot read properties of undefined (reading 'map')",
+    "route": "GET /api/notes/:id/export",
+    "status": 500,
+    "type": "TypeError"
+  },
+  "schemaVersion": 1,
+  "sessionId": "notes-export-no-tags",
+  "steps": [
+    {
+      "binds": {
+        "id": "/id"
+      },
+      "body": {
+        "body": "passport chargers chargers",
+        "tags": ["work"],
+        "title": "Garden plan 7"
+      },
+      "id": "s0001",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "passport chargers chargers",
+          "id": "n1",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Garden plan 7",
+          "updatedAt": 1
+        },
+        "status": 201
+      },
+      "t": 0
+    },
+    {
+      "binds": {
+        "id_2": "/id"
+      },
+      "body": {
+        "body": "chargers retro tomato",
+        "tags": ["food"],
+        "title": "Garden plan 2"
+      },
+      "id": "s0002",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "chargers retro tomato",
+          "id": "n2",
+          "owner": "anonymous",
+          "tags": ["food"],
+          "title": "Garden plan 2",
+          "updatedAt": 2
+        },
+        "status": 201
+      },
+      "t": 5
+    },
+    {
+      "body": {
+        "body": "roadmap chargers"
+      },
+      "id": "s0003",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id}}",
+      "response": {
+        "body": {
+          "body": "roadmap chargers",
+          "id": "n1",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Garden plan 7",
+          "updatedAt": 3
+        },
+        "status": 200
+      },
+      "t": 7,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0004",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n1",
+            "title": "Garden plan 7",
+            "updatedAt": 3
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 2",
+            "updatedAt": 2
+          }
+        ],
+        "status": 200
+      },
+      "t": 9
+    },
+    {
+      "id": "s0005",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id}}",
+      "response": {
+        "body": {
+          "body": "roadmap chargers",
+          "id": "n1",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Garden plan 7",
+          "updatedAt": 3
+        },
+        "status": 200
+      },
+      "t": 12,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0006",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n1",
+            "title": "Garden plan 7",
+            "updatedAt": 3
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 2",
+            "updatedAt": 2
+          }
+        ],
+        "status": 200
+      },
+      "t": 14
+    },
+    {
+      "id": "s0007",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=tomato",
+      "response": {
+        "body": [
+          {
+            "body": "chargers retro tomato",
+            "id": "n2",
+            "owner": "anonymous",
+            "tags": ["food"],
+            "title": "Garden plan 2",
+            "updatedAt": 2
+          }
+        ],
+        "status": 200
+      },
+      "t": 16
+    },
+    {
+      "binds": {
+        "id_3": "/id"
+      },
+      "body": {
+        "body": "chargers tomato retro",
+        "tags": [],
+        "title": "Recipe ideas 7"
+      },
+      "id": "s0008",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "chargers tomato retro",
+          "id": "n3",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Recipe ideas 7",
+          "updatedAt": 4
+        },
+        "status": 201
+      },
+      "t": 18
+    },
+    {
+      "id": "s0009",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=basil",
+      "response": {
+        "body": [],
+        "status": 200
+      },
+      "t": 20
+    },
+    {
+      "binds": {
+        "id_4": "/id"
+      },
+      "body": {
+        "body": "soup tomato basil",
+        "tags": ["travel"],
+        "title": "Reading list 7"
+      },
+      "id": "s0010",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "soup tomato basil",
+          "id": "n4",
+          "owner": "anonymous",
+          "tags": ["travel"],
+          "title": "Reading list 7",
+          "updatedAt": 5
+        },
+        "status": 201
+      },
+      "t": 22
+    },
+    {
+      "id": "s0011",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n4",
+            "title": "Reading list 7",
+            "updatedAt": 5
+          },
+          {
+            "id": "n3",
+            "title": "Recipe ideas 7",
+            "updatedAt": 4
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 7",
+            "updatedAt": 3
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 2",
+            "updatedAt": 2
+          }
+        ],
+        "status": 200
+      },
+      "t": 23
+    },
+    {
+      "id": "s0012",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id}}",
+      "response": {
+        "body": {
+          "body": "roadmap chargers",
+          "id": "n1",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Garden plan 7",
+          "updatedAt": 3
+        },
+        "status": 200
+      },
+      "t": 25,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0013",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_2}}/export",
+      "response": {
+        "status": 200
+      },
+      "t": 27,
+      "uses": ["id_2"]
+    },
+    {
+      "id": "s0014",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=passport",
+      "response": {
+        "body": [],
+        "status": 200
+      },
+      "t": 30
+    },
+    {
+      "id": "s0015",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n4",
+            "title": "Reading list 7",
+            "updatedAt": 5
+          },
+          {
+            "id": "n3",
+            "title": "Recipe ideas 7",
+            "updatedAt": 4
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 7",
+            "updatedAt": 3
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 2",
+            "updatedAt": 2
+          }
+        ],
+        "status": 200
+      },
+      "t": 32
+    },
+    {
+      "id": "s0016",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n4",
+            "title": "Reading list 7",
+            "updatedAt": 5
+          },
+          {
+            "id": "n3",
+            "title": "Recipe ideas 7",
+            "updatedAt": 4
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 7",
+            "updatedAt": 3
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 2",
+            "updatedAt": 2
+          }
+        ],
+        "status": 200
+      },
+      "t": 34
+    },
+    {
+      "id": "s0017",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_3}}/export",
+      "response": {
+        "status": 200
+      },
+      "t": 35,
+      "uses": ["id_3"]
+    },
+    {
+      "body": {
+        "body": "chargers tomato"
+      },
+      "id": "s0018",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id_4}}",
+      "response": {
+        "body": {
+          "body": "chargers tomato",
+          "id": "n4",
+          "owner": "anonymous",
+          "tags": ["travel"],
+          "title": "Reading list 7",
+          "updatedAt": 6
+        },
+        "status": 200
+      },
+      "t": 38,
+      "uses": ["id_4"]
+    },
+    {
+      "id": "s0019",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_2}}",
+      "response": {
+        "body": {
+          "body": "chargers retro tomato",
+          "id": "n2",
+          "owner": "anonymous",
+          "tags": ["food"],
+          "title": "Garden plan 2",
+          "updatedAt": 2
+        },
+        "status": 200
+      },
+      "t": 40,
+      "uses": ["id_2"]
+    },
+    {
+      "id": "s0020",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_4}}/export",
+      "response": {
+        "status": 200
+      },
+      "t": 42,
+      "uses": ["id_4"]
+    },
+    {
+      "id": "s0021",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id_3}}/share",
+      "response": {
+        "body": {
+          "id": "n3",
+          "shareToken": "29wrfubxr8"
+        },
+        "status": 200
+      },
+      "t": 45,
+      "uses": ["id_3"]
+    },
+    {
+      "body": {
+        "body": "roadmap soup"
+      },
+      "id": "s0022",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id}}",
+      "response": {
+        "body": {
+          "body": "roadmap soup",
+          "id": "n1",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Garden plan 7",
+          "updatedAt": 7
+        },
+        "status": 200
+      },
+      "t": 51,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0023",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=tomato",
+      "response": {
+        "body": [
+          {
+            "body": "chargers tomato",
+            "id": "n4",
+            "owner": "anonymous",
+            "tags": ["travel"],
+            "title": "Reading list 7",
+            "updatedAt": 6
+          },
+          {
+            "body": "chargers tomato retro",
+            "id": "n3",
+            "owner": "anonymous",
+            "shareToken": "29wrfubxr8",
+            "tags": [],
+            "title": "Recipe ideas 7",
+            "updatedAt": 4
+          },
+          {
+            "body": "chargers retro tomato",
+            "id": "n2",
+            "owner": "anonymous",
+            "tags": ["food"],
+            "title": "Garden plan 2",
+            "updatedAt": 2
+          }
+        ],
+        "status": 200
+      },
+      "t": 53
+    },
+    {
+      "id": "s0024",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id}}/export",
+      "response": {
+        "status": 200
+      },
+      "t": 58,
+      "uses": ["id"]
+    },
+    {
+      "binds": {
+        "id_5": "/id"
+      },
+      "body": {
+        "body": "chargers soup tomato",
+        "tags": ["home"],
+        "title": "Recipe ideas 3"
+      },
+      "id": "s0025",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "chargers soup tomato",
+          "id": "n5",
+          "owner": "anonymous",
+          "tags": ["home"],
+          "title": "Recipe ideas 3",
+          "updatedAt": 8
+        },
+        "status": 201
+      },
+      "t": 63
+    },
+    {
+      "body": {
+        "body": "soup novel"
+      },
+      "id": "s0026",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id}}",
+      "response": {
+        "body": {
+          "body": "soup novel",
+          "id": "n1",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Garden plan 7",
+          "updatedAt": 9
+        },
+        "status": 200
+      },
+      "t": 68,
+      "uses": ["id"]
+    },
+    {
+      "binds": {
+        "id_6": "/id"
+      },
+      "body": {
+        "body": "retro roadmap tomato",
+        "tags": ["travel"],
+        "title": "Garden plan 4"
+      },
+      "id": "s0027",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "retro roadmap tomato",
+          "id": "n6",
+          "owner": "anonymous",
+          "tags": ["travel"],
+          "title": "Garden plan 4",
+          "updatedAt": 10
+        },
+        "status": 201
+      },
+      "t": 72
+    },
+    {
+      "binds": {
+        "id_7": "/id"
+      },
+      "body": {
+        "body": "chargers tomato retro",
+        "tags": ["work"],
+        "title": "Reading list 3"
+      },
+      "id": "s0028",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "chargers tomato retro",
+          "id": "n7",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Reading list 3",
+          "updatedAt": 11
+        },
+        "status": 201
+      },
+      "t": 76
+    },
+    {
+      "id": "s0029",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id}}/export",
+      "response": {
+        "status": 200
+      },
+      "t": 79,
+      "uses": ["id"]
+    },
+    {
+      "binds": {
+        "id_8": "/id"
+      },
+      "body": {
+        "body": "retro retro soup",
+        "tags": ["work"],
+        "title": "Garden plan 2"
+      },
+      "id": "s0030",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "retro retro soup",
+          "id": "n8",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Garden plan 2",
+          "updatedAt": 12
+        },
+        "status": 201
+      },
+      "t": 84
+    },
+    {
+      "body": {
+        "body": "roadmap retro"
+      },
+      "id": "s0031",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id_3}}",
+      "response": {
+        "body": {
+          "body": "roadmap retro",
+          "id": "n3",
+          "owner": "anonymous",
+          "shareToken": "29wrfubxr8",
+          "tags": [],
+          "title": "Recipe ideas 7",
+          "updatedAt": 13
+        },
+        "status": 200
+      },
+      "t": 88,
+      "uses": ["id_3"]
+    },
+    {
+      "id": "s0032",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes",
+      "response": {
+        "body": [
+          {
+            "id": "n3",
+            "title": "Recipe ideas 7",
+            "updatedAt": 13
+          },
+          {
+            "id": "n8",
+            "title": "Garden plan 2",
+            "updatedAt": 12
+          },
+          {
+            "id": "n7",
+            "title": "Reading list 3",
+            "updatedAt": 11
+          },
+          {
+            "id": "n6",
+            "title": "Garden plan 4",
+            "updatedAt": 10
+          },
+          {
+            "id": "n1",
+            "title": "Garden plan 7",
+            "updatedAt": 9
+          },
+          {
+            "id": "n5",
+            "title": "Recipe ideas 3",
+            "updatedAt": 8
+          },
+          {
+            "id": "n4",
+            "title": "Reading list 7",
+            "updatedAt": 6
+          },
+          {
+            "id": "n2",
+            "title": "Garden plan 2",
+            "updatedAt": 2
+          }
+        ],
+        "status": 200
+      },
+      "t": 90
+    },
+    {
+      "id": "s0033",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=novel",
+      "response": {
+        "body": [
+          {
+            "body": "soup novel",
+            "id": "n1",
+            "owner": "anonymous",
+            "tags": ["work"],
+            "title": "Garden plan 7",
+            "updatedAt": 9
+          }
+        ],
+        "status": 200
+      },
+      "t": 93
+    },
+    {
+      "binds": {
+        "id_9": "/id"
+      },
+      "body": {
+        "body": "roadmap novel retro",
+        "tags": ["food"],
+        "title": "Reading list 1"
+      },
+      "id": "s0034",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "roadmap novel retro",
+          "id": "n9",
+          "owner": "anonymous",
+          "tags": ["food"],
+          "title": "Reading list 1",
+          "updatedAt": 14
+        },
+        "status": 201
+      },
+      "t": 97
+    },
+    {
+      "id": "s0035",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_2}}",
+      "response": {
+        "body": {
+          "body": "chargers retro tomato",
+          "id": "n2",
+          "owner": "anonymous",
+          "tags": ["food"],
+          "title": "Garden plan 2",
+          "updatedAt": 2
+        },
+        "status": 200
+      },
+      "t": 100,
+      "uses": ["id_2"]
+    },
+    {
+      "binds": {
+        "id_10": "/id"
+      },
+      "body": {
+        "body": "retro roadmap chargers",
+        "tags": ["work"],
+        "title": "Trip packing 6"
+      },
+      "id": "s0036",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "retro roadmap chargers",
+          "id": "n10",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Trip packing 6",
+          "updatedAt": 15
+        },
+        "status": 201
+      },
+      "t": 104
+    },
+    {
+      "id": "s0037",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_2}}",
+      "response": {
+        "body": {
+          "body": "chargers retro tomato",
+          "id": "n2",
+          "owner": "anonymous",
+          "tags": ["food"],
+          "title": "Garden plan 2",
+          "updatedAt": 2
+        },
+        "status": 200
+      },
+      "t": 105,
+      "uses": ["id_2"]
+    },
+    {
+      "id": "s0038",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id_10}}/share",
+      "response": {
+        "body": {
+          "id": "n10",
+          "shareToken": "33d8uoumx4"
+        },
+        "status": 200
+      },
+      "t": 108,
+      "uses": ["id_10"]
+    },
+    {
+      "body": {
+        "body": "tomato passport"
+      },
+      "id": "s0039",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id_10}}",
+      "response": {
+        "body": {
+          "body": "tomato passport",
+          "id": "n10",
+          "owner": "anonymous",
+          "shareToken": "33d8uoumx4",
+          "tags": ["work"],
+          "title": "Trip packing 6",
+          "updatedAt": 16
+        },
+        "status": 200
+      },
+      "t": 112,
+      "uses": ["id_10"]
+    },
+    {
+      "binds": {
+        "id_11": "/id"
+      },
+      "body": {
+        "body": "soup chargers soup",
+        "tags": ["home"],
+        "title": "Recipe ideas 9"
+      },
+      "id": "s0040",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "soup chargers soup",
+          "id": "n11",
+          "owner": "anonymous",
+          "tags": ["home"],
+          "title": "Recipe ideas 9",
+          "updatedAt": 17
+        },
+        "status": 201
+      },
+      "t": 116
+    },
+    {
+      "id": "s0041",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_7}}/export",
+      "response": {
+        "status": 200
+      },
+      "t": 118,
+      "uses": ["id_7"]
+    },
+    {
+      "id": "s0042",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=passport",
+      "response": {
+        "body": [
+          {
+            "body": "tomato passport",
+            "id": "n10",
+            "owner": "anonymous",
+            "shareToken": "33d8uoumx4",
+            "tags": ["work"],
+            "title": "Trip packing 6",
+            "updatedAt": 16
+          }
+        ],
+        "status": 200
+      },
+      "t": 121
+    },
+    {
+      "binds": {
+        "id_12": "/id"
+      },
+      "body": {
+        "body": "tomato retro basil",
+        "tags": ["food"],
+        "title": "Standup 5"
+      },
+      "id": "s0043",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "tomato retro basil",
+          "id": "n12",
+          "owner": "anonymous",
+          "tags": ["food"],
+          "title": "Standup 5",
+          "updatedAt": 18
+        },
+        "status": 201
+      },
+      "t": 124
+    },
+    {
+      "binds": {
+        "id_13": "/id"
+      },
+      "body": {
+        "body": "novel passport retro",
+        "tags": ["home"],
+        "title": "Recipe ideas 6"
+      },
+      "id": "s0044",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "novel passport retro",
+          "id": "n13",
+          "owner": "anonymous",
+          "tags": ["home"],
+          "title": "Recipe ideas 6",
+          "updatedAt": 19
+        },
+        "status": 201
+      },
+      "t": 127
+    },
+    {
+      "id": "s0045",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_5}}",
+      "response": {
+        "body": {
+          "body": "chargers soup tomato",
+          "id": "n5",
+          "owner": "anonymous",
+          "tags": ["home"],
+          "title": "Recipe ideas 3",
+          "updatedAt": 8
+        },
+        "status": 200
+      },
+      "t": 130,
+      "uses": ["id_5"]
+    },
+    {
+      "id": "s0046",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id_5}}/share",
+      "response": {
+        "body": {
+          "id": "n5",
+          "shareToken": "987ur8lzrw"
+        },
+        "status": 200
+      },
+      "t": 132,
+      "uses": ["id_5"]
+    },
+    {
+      "binds": {
+        "id_14": "/id"
+      },
+      "body": {
+        "body": "novel roadmap novel",
+        "tags": ["travel"],
+        "title": "Recipe ideas 1"
+      },
+      "id": "s0047",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "novel roadmap novel",
+          "id": "n14",
+          "owner": "anonymous",
+          "tags": ["travel"],
+          "title": "Recipe ideas 1",
+          "updatedAt": 20
+        },
+        "status": 201
+      },
+      "t": 135
+    },
+    {
+      "body": {
+        "body": "tomato tomato"
+      },
+      "id": "s0048",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id_9}}",
+      "response": {
+        "body": {
+          "body": "tomato tomato",
+          "id": "n9",
+          "owner": "anonymous",
+          "tags": ["food"],
+          "title": "Reading list 1",
+          "updatedAt": 21
+        },
+        "status": 200
+      },
+      "t": 138,
+      "uses": ["id_9"]
+    },
+    {
+      "id": "s0049",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=chargers",
+      "response": {
+        "body": [
+          {
+            "body": "soup chargers soup",
+            "id": "n11",
+            "owner": "anonymous",
+            "tags": ["home"],
+            "title": "Recipe ideas 9",
+            "updatedAt": 17
+          },
+          {
+            "body": "chargers tomato retro",
+            "id": "n7",
+            "owner": "anonymous",
+            "tags": ["work"],
+            "title": "Reading list 3",
+            "updatedAt": 11
+          },
+          {
+            "body": "chargers soup tomato",
+            "id": "n5",
+            "owner": "anonymous",
+            "shareToken": "987ur8lzrw",
+            "tags": ["home"],
+            "title": "Recipe ideas 3",
+            "updatedAt": 8
+          },
+          {
+            "body": "chargers tomato",
+            "id": "n4",
+            "owner": "anonymous",
+            "tags": ["travel"],
+            "title": "Reading list 7",
+            "updatedAt": 6
+          },
+          {
+            "body": "chargers retro tomato",
+            "id": "n2",
+            "owner": "anonymous",
+            "tags": ["food"],
+            "title": "Garden plan 2",
+            "updatedAt": 2
+          }
+        ],
+        "status": 200
+      },
+      "t": 140
+    },
+    {
+      "body": {
+        "body": "soup retro"
+      },
+      "id": "s0050",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/notes/{{id_12}}",
+      "response": {
+        "body": {
+          "body": "soup retro",
+          "id": "n12",
+          "owner": "anonymous",
+          "tags": ["food"],
+          "title": "Standup 5",
+          "updatedAt": 22
+        },
+        "status": 200
+      },
+      "t": 144,
+      "uses": ["id_12"]
+    },
+    {
+      "id": "s0051",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/search?q=roadmap",
+      "response": {
+        "body": [
+          {
+            "body": "novel roadmap novel",
+            "id": "n14",
+            "owner": "anonymous",
+            "tags": ["travel"],
+            "title": "Recipe ideas 1",
+            "updatedAt": 20
+          },
+          {
+            "body": "roadmap retro",
+            "id": "n3",
+            "owner": "anonymous",
+            "shareToken": "29wrfubxr8",
+            "tags": [],
+            "title": "Recipe ideas 7",
+            "updatedAt": 13
+          },
+          {
+            "body": "retro roadmap tomato",
+            "id": "n6",
+            "owner": "anonymous",
+            "tags": ["travel"],
+            "title": "Garden plan 4",
+            "updatedAt": 10
+          }
+        ],
+        "status": 200
+      },
+      "t": 148
+    },
+    {
+      "id": "s0052",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes/{{id_9}}/share",
+      "response": {
+        "body": {
+          "id": "n9",
+          "shareToken": "6ew1hw35vg"
+        },
+        "status": 200
+      },
+      "t": 151,
+      "uses": ["id_9"]
+    },
+    {
+      "binds": {
+        "id_15": "/id"
+      },
+      "body": {
+        "body": "call the plumber",
+        "title": "Quick thought"
+      },
+      "id": "s0053",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/notes",
+      "response": {
+        "body": {
+          "body": "call the plumber",
+          "id": "n15",
+          "owner": "anonymous",
+          "title": "Quick thought",
+          "updatedAt": 23
+        },
+        "status": 201
+      },
+      "t": 154
+    },
+    {
+      "id": "s0054",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_15}}",
+      "response": {
+        "body": {
+          "body": "call the plumber",
+          "id": "n15",
+          "owner": "anonymous",
+          "title": "Quick thought",
+          "updatedAt": 23
+        },
+        "status": 200
+      },
+      "t": 157,
+      "uses": ["id_15"]
+    },
+    {
+      "id": "s0055",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/notes/{{id_15}}/export",
+      "response": {
+        "body": {
+          "error": "INTERNAL"
+        },
+        "status": 500
+      },
+      "t": 159,
+      "uses": ["id_15"]
+    }
+  ]
+}

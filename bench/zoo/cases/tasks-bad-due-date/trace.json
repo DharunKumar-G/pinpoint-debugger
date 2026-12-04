@@ -1,0 +1,1671 @@
+{
+  "app": {
+    "baseUrl": "http://127.0.0.1:57005",
+    "name": "tasks"
+  },
+  "deps": {
+    "s0003": ["s0001"],
+    "s0006": ["s0001"],
+    "s0008": ["s0001"],
+    "s0009": ["s0007"],
+    "s0011": ["s0001"],
+    "s0013": ["s0010"],
+    "s0014": ["s0012"],
+    "s0015": ["s0012"],
+    "s0017": ["s0007"],
+    "s0021": ["s0001"],
+    "s0023": ["s0007"],
+    "s0024": ["s0019"],
+    "s0028": ["s0010"],
+    "s0032": ["s0019"],
+    "s0034": ["s0012"],
+    "s0037": ["s0029"],
+    "s0038": ["s0016"],
+    "s0039": ["s0016"],
+    "s0041": ["s0019"],
+    "s0043": ["s0029"],
+    "s0047": ["s0007"],
+    "s0049": ["s0031"],
+    "s0051": ["s0048"],
+    "s0053": ["s0007"],
+    "s0054": ["s0029"]
+  },
+  "failure": {
+    "frames": ["bench/zoo/tasks/src/tasks.ts:dueDate", "bench/zoo/tasks/src/app.ts:<anonymous>"],
+    "hash": "c2f4d524022328e4",
+    "kind": "exception",
+    "message": "Invalid time value",
+    "route": "POST /api/tasks",
+    "status": 500,
+    "type": "RangeError"
+  },
+  "schemaVersion": 1,
+  "sessionId": "tasks-bad-due-date",
+  "steps": [
+    {
+      "binds": {
+        "id": "/id"
+      },
+      "body": {
+        "tags": ["urgent"],
+        "title": "Write release notes 95"
+      },
+      "id": "s0001",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/tasks",
+      "response": {
+        "body": {
+          "done": false,
+          "id": "t1",
+          "owner": "anonymous",
+          "tags": ["urgent"],
+          "title": "Write release notes 95"
+        },
+        "status": 201
+      },
+      "t": 0
+    },
+    {
+      "id": "s0002",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?page=1&size=10",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": false,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Write release notes 95"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1],
+          "pages": 1
+        },
+        "status": 200
+      },
+      "t": 3
+    },
+    {
+      "body": {
+        "done": true
+      },
+      "id": "s0003",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id}}",
+      "response": {
+        "body": {
+          "done": true,
+          "id": "t1",
+          "owner": "anonymous",
+          "tags": ["urgent"],
+          "title": "Write release notes 95"
+        },
+        "status": 200
+      },
+      "t": 7,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0004",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?page=1&size=10",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Write release notes 95"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1],
+          "pages": 1
+        },
+        "status": 200
+      },
+      "t": 9
+    },
+    {
+      "id": "s0005",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?page=1&size=10",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Write release notes 95"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1],
+          "pages": 1
+        },
+        "status": 200
+      },
+      "t": 12
+    },
+    {
+      "body": {
+        "title": "Fix login flow (moved)"
+      },
+      "id": "s0006",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id}}",
+      "response": {
+        "body": {
+          "done": true,
+          "id": "t1",
+          "owner": "anonymous",
+          "tags": ["urgent"],
+          "title": "Fix login flow (moved)"
+        },
+        "status": 200
+      },
+      "t": 14,
+      "uses": ["id"]
+    },
+    {
+      "binds": {
+        "id_2": "/id"
+      },
+      "body": {
+        "dueDate": "2026-12-21",
+        "tags": ["work"],
+        "title": "Call vendor 30"
+      },
+      "id": "s0007",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/tasks",
+      "response": {
+        "body": {
+          "done": false,
+          "dueDate": "2026-12-21T00:00:00.000Z",
+          "id": "t2",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Call vendor 30"
+        },
+        "status": 201
+      },
+      "t": 17
+    },
+    {
+      "body": {
+        "done": true
+      },
+      "id": "s0008",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id}}",
+      "response": {
+        "body": {
+          "done": true,
+          "id": "t1",
+          "owner": "anonymous",
+          "tags": ["urgent"],
+          "title": "Fix login flow (moved)"
+        },
+        "status": 200
+      },
+      "t": 20,
+      "uses": ["id"]
+    },
+    {
+      "body": {
+        "done": true
+      },
+      "id": "s0009",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_2}}",
+      "response": {
+        "body": {
+          "done": true,
+          "dueDate": "2026-12-21T00:00:00.000Z",
+          "id": "t2",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Call vendor 30"
+        },
+        "status": 200
+      },
+      "t": 23,
+      "uses": ["id_2"]
+    },
+    {
+      "binds": {
+        "id_3": "/id"
+      },
+      "body": {
+        "tags": [],
+        "title": "Write release notes 59"
+      },
+      "id": "s0010",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/tasks",
+      "response": {
+        "body": {
+          "done": false,
+          "id": "t3",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Write release notes 59"
+        },
+        "status": 201
+      },
+      "t": 26
+    },
+    {
+      "body": {
+        "title": "Call vendor (moved)"
+      },
+      "id": "s0011",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id}}",
+      "response": {
+        "body": {
+          "done": true,
+          "id": "t1",
+          "owner": "anonymous",
+          "tags": ["urgent"],
+          "title": "Call vendor (moved)"
+        },
+        "status": 200
+      },
+      "t": 30,
+      "uses": ["id"]
+    },
+    {
+      "binds": {
+        "id_4": "/id"
+      },
+      "body": {
+        "tags": [],
+        "title": "Write release notes 16"
+      },
+      "id": "s0012",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/tasks",
+      "response": {
+        "body": {
+          "done": false,
+          "id": "t4",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Write release notes 16"
+        },
+        "status": 201
+      },
+      "t": 34
+    },
+    {
+      "body": {
+        "title": "Fix login flow (moved)"
+      },
+      "id": "s0013",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_3}}",
+      "response": {
+        "body": {
+          "done": false,
+          "id": "t3",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Fix login flow (moved)"
+        },
+        "status": 200
+      },
+      "t": 37,
+      "uses": ["id_3"]
+    },
+    {
+      "body": {
+        "done": true
+      },
+      "id": "s0014",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_4}}",
+      "response": {
+        "body": {
+          "done": true,
+          "id": "t4",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Write release notes 16"
+        },
+        "status": 200
+      },
+      "t": 40,
+      "uses": ["id_4"]
+    },
+    {
+      "body": {
+        "done": true
+      },
+      "id": "s0015",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_4}}",
+      "response": {
+        "body": {
+          "done": true,
+          "id": "t4",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Write release notes 16"
+        },
+        "status": 200
+      },
+      "t": 42,
+      "uses": ["id_4"]
+    },
+    {
+      "binds": {
+        "id_5": "/id"
+      },
+      "body": {
+        "tags": ["q4-review"],
+        "title": "Review budget 90"
+      },
+      "id": "s0016",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/tasks",
+      "response": {
+        "body": {
+          "done": false,
+          "id": "t5",
+          "owner": "anonymous",
+          "tags": ["q4-review"],
+          "title": "Review budget 90"
+        },
+        "status": 201
+      },
+      "t": 45
+    },
+    {
+      "body": {
+        "done": true
+      },
+      "id": "s0017",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_2}}",
+      "response": {
+        "body": {
+          "done": true,
+          "dueDate": "2026-12-21T00:00:00.000Z",
+          "id": "t2",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Call vendor 30"
+        },
+        "status": 200
+      },
+      "t": 48,
+      "uses": ["id_2"]
+    },
+    {
+      "id": "s0018",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?page=1&size=5",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Call vendor (moved)"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-21T00:00:00.000Z",
+              "id": "t2",
+              "owner": "anonymous",
+              "tags": ["work"],
+              "title": "Call vendor 30"
+            },
+            {
+              "done": false,
+              "id": "t3",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Fix login flow (moved)"
+            },
+            {
+              "done": true,
+              "id": "t4",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Write release notes 16"
+            },
+            {
+              "done": false,
+              "id": "t5",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Review budget 90"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1],
+          "pages": 1
+        },
+        "status": 200
+      },
+      "t": 50
+    },
+    {
+      "binds": {
+        "id_6": "/id"
+      },
+      "body": {
+        "dueDate": "2026-12-12",
+        "tags": ["q4-review"],
+        "title": "Fix login flow 56"
+      },
+      "id": "s0019",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/tasks",
+      "response": {
+        "body": {
+          "done": false,
+          "dueDate": "2026-12-12T00:00:00.000Z",
+          "id": "t6",
+          "owner": "anonymous",
+          "tags": ["q4-review"],
+          "title": "Fix login flow 56"
+        },
+        "status": 201
+      },
+      "t": 53
+    },
+    {
+      "id": "s0020",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?page=1&size=10",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Call vendor (moved)"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-21T00:00:00.000Z",
+              "id": "t2",
+              "owner": "anonymous",
+              "tags": ["work"],
+              "title": "Call vendor 30"
+            },
+            {
+              "done": false,
+              "id": "t3",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Fix login flow (moved)"
+            },
+            {
+              "done": true,
+              "id": "t4",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Write release notes 16"
+            },
+            {
+              "done": false,
+              "id": "t5",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Review budget 90"
+            },
+            {
+              "done": false,
+              "dueDate": "2026-12-12T00:00:00.000Z",
+              "id": "t6",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Fix login flow 56"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1],
+          "pages": 1
+        },
+        "status": 200
+      },
+      "t": 56
+    },
+    {
+      "id": "s0021",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks/{{id}}",
+      "response": {
+        "body": {
+          "done": true,
+          "id": "t1",
+          "owner": "anonymous",
+          "tags": ["urgent"],
+          "title": "Call vendor (moved)"
+        },
+        "status": 200
+      },
+      "t": 59,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0022",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?page=1&size=5",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Call vendor (moved)"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-21T00:00:00.000Z",
+              "id": "t2",
+              "owner": "anonymous",
+              "tags": ["work"],
+              "title": "Call vendor 30"
+            },
+            {
+              "done": false,
+              "id": "t3",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Fix login flow (moved)"
+            },
+            {
+              "done": true,
+              "id": "t4",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Write release notes 16"
+            },
+            {
+              "done": false,
+              "id": "t5",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Review budget 90"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1, 2],
+          "pages": 2
+        },
+        "status": 200
+      },
+      "t": 62
+    },
+    {
+      "body": {
+        "done": true
+      },
+      "id": "s0023",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_2}}",
+      "response": {
+        "body": {
+          "done": true,
+          "dueDate": "2026-12-21T00:00:00.000Z",
+          "id": "t2",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Call vendor 30"
+        },
+        "status": 200
+      },
+      "t": 65,
+      "uses": ["id_2"]
+    },
+    {
+      "id": "s0024",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks/{{id_6}}",
+      "response": {
+        "body": {
+          "done": false,
+          "dueDate": "2026-12-12T00:00:00.000Z",
+          "id": "t6",
+          "owner": "anonymous",
+          "tags": ["q4-review"],
+          "title": "Fix login flow 56"
+        },
+        "status": 200
+      },
+      "t": 68,
+      "uses": ["id_6"]
+    },
+    {
+      "id": "s0025",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?tag=urgent",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Call vendor (moved)"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1],
+          "pages": 1
+        },
+        "status": 200
+      },
+      "t": 70
+    },
+    {
+      "id": "s0026",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?page=1&size=5",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Call vendor (moved)"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-21T00:00:00.000Z",
+              "id": "t2",
+              "owner": "anonymous",
+              "tags": ["work"],
+              "title": "Call vendor 30"
+            },
+            {
+              "done": false,
+              "id": "t3",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Fix login flow (moved)"
+            },
+            {
+              "done": true,
+              "id": "t4",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Write release notes 16"
+            },
+            {
+              "done": false,
+              "id": "t5",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Review budget 90"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1, 2],
+          "pages": 2
+        },
+        "status": 200
+      },
+      "t": 72
+    },
+    {
+      "id": "s0027",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?tag=work",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "dueDate": "2026-12-21T00:00:00.000Z",
+              "id": "t2",
+              "owner": "anonymous",
+              "tags": ["work"],
+              "title": "Call vendor 30"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1],
+          "pages": 1
+        },
+        "status": 200
+      },
+      "t": 74
+    },
+    {
+      "id": "s0028",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks/{{id_3}}",
+      "response": {
+        "body": {
+          "done": false,
+          "id": "t3",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Fix login flow (moved)"
+        },
+        "status": 200
+      },
+      "t": 76,
+      "uses": ["id_3"]
+    },
+    {
+      "binds": {
+        "id_7": "/id"
+      },
+      "body": {
+        "tags": [],
+        "title": "Plan sprint 46"
+      },
+      "id": "s0029",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/tasks",
+      "response": {
+        "body": {
+          "done": false,
+          "id": "t7",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Plan sprint 46"
+        },
+        "status": 201
+      },
+      "t": 81
+    },
+    {
+      "id": "s0030",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?page=1&size=5",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Call vendor (moved)"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-21T00:00:00.000Z",
+              "id": "t2",
+              "owner": "anonymous",
+              "tags": ["work"],
+              "title": "Call vendor 30"
+            },
+            {
+              "done": false,
+              "id": "t3",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Fix login flow (moved)"
+            },
+            {
+              "done": true,
+              "id": "t4",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Write release notes 16"
+            },
+            {
+              "done": false,
+              "id": "t5",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Review budget 90"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1, 2],
+          "pages": 2
+        },
+        "status": 200
+      },
+      "t": 84
+    },
+    {
+      "binds": {
+        "id_8": "/id"
+      },
+      "body": {
+        "dueDate": "2026-12-20",
+        "tags": ["q4-review"],
+        "title": "Review budget 33"
+      },
+      "id": "s0031",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/tasks",
+      "response": {
+        "body": {
+          "done": false,
+          "dueDate": "2026-12-20T00:00:00.000Z",
+          "id": "t8",
+          "owner": "anonymous",
+          "tags": ["q4-review"],
+          "title": "Review budget 33"
+        },
+        "status": 201
+      },
+      "t": 88
+    },
+    {
+      "body": {
+        "done": true
+      },
+      "id": "s0032",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_6}}",
+      "response": {
+        "body": {
+          "done": true,
+          "dueDate": "2026-12-12T00:00:00.000Z",
+          "id": "t6",
+          "owner": "anonymous",
+          "tags": ["q4-review"],
+          "title": "Fix login flow 56"
+        },
+        "status": 200
+      },
+      "t": 93,
+      "uses": ["id_6"]
+    },
+    {
+      "id": "s0033",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?page=1&size=10",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Call vendor (moved)"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-21T00:00:00.000Z",
+              "id": "t2",
+              "owner": "anonymous",
+              "tags": ["work"],
+              "title": "Call vendor 30"
+            },
+            {
+              "done": false,
+              "id": "t3",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Fix login flow (moved)"
+            },
+            {
+              "done": true,
+              "id": "t4",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Write release notes 16"
+            },
+            {
+              "done": false,
+              "id": "t5",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Review budget 90"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-12T00:00:00.000Z",
+              "id": "t6",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Fix login flow 56"
+            },
+            {
+              "done": false,
+              "id": "t7",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Plan sprint 46"
+            },
+            {
+              "done": false,
+              "dueDate": "2026-12-20T00:00:00.000Z",
+              "id": "t8",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Review budget 33"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1],
+          "pages": 1
+        },
+        "status": 200
+      },
+      "t": 97
+    },
+    {
+      "id": "s0034",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks/{{id_4}}",
+      "response": {
+        "body": {
+          "done": true,
+          "id": "t4",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Write release notes 16"
+        },
+        "status": 200
+      },
+      "t": 102,
+      "uses": ["id_4"]
+    },
+    {
+      "id": "s0035",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?page=1&size=5",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Call vendor (moved)"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-21T00:00:00.000Z",
+              "id": "t2",
+              "owner": "anonymous",
+              "tags": ["work"],
+              "title": "Call vendor 30"
+            },
+            {
+              "done": false,
+              "id": "t3",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Fix login flow (moved)"
+            },
+            {
+              "done": true,
+              "id": "t4",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Write release notes 16"
+            },
+            {
+              "done": false,
+              "id": "t5",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Review budget 90"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1, 2],
+          "pages": 2
+        },
+        "status": 200
+      },
+      "t": 106
+    },
+    {
+      "id": "s0036",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?tag=home",
+      "response": {
+        "body": {
+          "items": [],
+          "page": 1,
+          "pageNumbers": [],
+          "pages": 0
+        },
+        "status": 200
+      },
+      "t": 109
+    },
+    {
+      "body": {
+        "title": "Write release notes (moved)"
+      },
+      "id": "s0037",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_7}}",
+      "response": {
+        "body": {
+          "done": false,
+          "id": "t7",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Write release notes (moved)"
+        },
+        "status": 200
+      },
+      "t": 113,
+      "uses": ["id_7"]
+    },
+    {
+      "body": {
+        "title": "Plan sprint (moved)"
+      },
+      "id": "s0038",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_5}}",
+      "response": {
+        "body": {
+          "done": false,
+          "id": "t5",
+          "owner": "anonymous",
+          "tags": ["q4-review"],
+          "title": "Plan sprint (moved)"
+        },
+        "status": 200
+      },
+      "t": 116,
+      "uses": ["id_5"]
+    },
+    {
+      "body": {
+        "title": "Fix login flow (moved)"
+      },
+      "id": "s0039",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_5}}",
+      "response": {
+        "body": {
+          "done": false,
+          "id": "t5",
+          "owner": "anonymous",
+          "tags": ["q4-review"],
+          "title": "Fix login flow (moved)"
+        },
+        "status": 200
+      },
+      "t": 120,
+      "uses": ["id_5"]
+    },
+    {
+      "id": "s0040",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?tag=home",
+      "response": {
+        "body": {
+          "items": [],
+          "page": 1,
+          "pageNumbers": [],
+          "pages": 0
+        },
+        "status": 200
+      },
+      "t": 122
+    },
+    {
+      "body": {
+        "done": true
+      },
+      "id": "s0041",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_6}}",
+      "response": {
+        "body": {
+          "done": true,
+          "dueDate": "2026-12-12T00:00:00.000Z",
+          "id": "t6",
+          "owner": "anonymous",
+          "tags": ["q4-review"],
+          "title": "Fix login flow 56"
+        },
+        "status": 200
+      },
+      "t": 125,
+      "uses": ["id_6"]
+    },
+    {
+      "id": "s0042",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?tag=q4-review",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": false,
+              "id": "t5",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Fix login flow (moved)"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-12T00:00:00.000Z",
+              "id": "t6",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Fix login flow 56"
+            },
+            {
+              "done": false,
+              "dueDate": "2026-12-20T00:00:00.000Z",
+              "id": "t8",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Review budget 33"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1],
+          "pages": 1
+        },
+        "status": 200
+      },
+      "t": 127
+    },
+    {
+      "body": {
+        "title": "Review budget (moved)"
+      },
+      "id": "s0043",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_7}}",
+      "response": {
+        "body": {
+          "done": false,
+          "id": "t7",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Review budget (moved)"
+        },
+        "status": 200
+      },
+      "t": 131,
+      "uses": ["id_7"]
+    },
+    {
+      "id": "s0044",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?tag=q4-review",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": false,
+              "id": "t5",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Fix login flow (moved)"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-12T00:00:00.000Z",
+              "id": "t6",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Fix login flow 56"
+            },
+            {
+              "done": false,
+              "dueDate": "2026-12-20T00:00:00.000Z",
+              "id": "t8",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Review budget 33"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1],
+          "pages": 1
+        },
+        "status": 200
+      },
+      "t": 134
+    },
+    {
+      "id": "s0045",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?page=1&size=5",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Call vendor (moved)"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-21T00:00:00.000Z",
+              "id": "t2",
+              "owner": "anonymous",
+              "tags": ["work"],
+              "title": "Call vendor 30"
+            },
+            {
+              "done": false,
+              "id": "t3",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Fix login flow (moved)"
+            },
+            {
+              "done": true,
+              "id": "t4",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Write release notes 16"
+            },
+            {
+              "done": false,
+              "id": "t5",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Fix login flow (moved)"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1, 2],
+          "pages": 2
+        },
+        "status": 200
+      },
+      "t": 136
+    },
+    {
+      "id": "s0046",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?page=1&size=10",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Call vendor (moved)"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-21T00:00:00.000Z",
+              "id": "t2",
+              "owner": "anonymous",
+              "tags": ["work"],
+              "title": "Call vendor 30"
+            },
+            {
+              "done": false,
+              "id": "t3",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Fix login flow (moved)"
+            },
+            {
+              "done": true,
+              "id": "t4",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Write release notes 16"
+            },
+            {
+              "done": false,
+              "id": "t5",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Fix login flow (moved)"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-12T00:00:00.000Z",
+              "id": "t6",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Fix login flow 56"
+            },
+            {
+              "done": false,
+              "id": "t7",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Review budget (moved)"
+            },
+            {
+              "done": false,
+              "dueDate": "2026-12-20T00:00:00.000Z",
+              "id": "t8",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Review budget 33"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1],
+          "pages": 1
+        },
+        "status": 200
+      },
+      "t": 141
+    },
+    {
+      "id": "s0047",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks/{{id_2}}",
+      "response": {
+        "body": {
+          "done": true,
+          "dueDate": "2026-12-21T00:00:00.000Z",
+          "id": "t2",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Call vendor 30"
+        },
+        "status": 200
+      },
+      "t": 144,
+      "uses": ["id_2"]
+    },
+    {
+      "binds": {
+        "id_9": "/id"
+      },
+      "body": {
+        "dueDate": "2026-12-10",
+        "tags": ["work"],
+        "title": "Write release notes 21"
+      },
+      "id": "s0048",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/tasks",
+      "response": {
+        "body": {
+          "done": false,
+          "dueDate": "2026-12-10T00:00:00.000Z",
+          "id": "t9",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Write release notes 21"
+        },
+        "status": 201
+      },
+      "t": 146
+    },
+    {
+      "body": {
+        "title": "Review budget (moved)"
+      },
+      "id": "s0049",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_8}}",
+      "response": {
+        "body": {
+          "done": false,
+          "dueDate": "2026-12-20T00:00:00.000Z",
+          "id": "t8",
+          "owner": "anonymous",
+          "tags": ["q4-review"],
+          "title": "Review budget (moved)"
+        },
+        "status": 200
+      },
+      "t": 149,
+      "uses": ["id_8"]
+    },
+    {
+      "id": "s0050",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks?page=1&size=5",
+      "response": {
+        "body": {
+          "items": [
+            {
+              "done": true,
+              "id": "t1",
+              "owner": "anonymous",
+              "tags": ["urgent"],
+              "title": "Call vendor (moved)"
+            },
+            {
+              "done": true,
+              "dueDate": "2026-12-21T00:00:00.000Z",
+              "id": "t2",
+              "owner": "anonymous",
+              "tags": ["work"],
+              "title": "Call vendor 30"
+            },
+            {
+              "done": false,
+              "id": "t3",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Fix login flow (moved)"
+            },
+            {
+              "done": true,
+              "id": "t4",
+              "owner": "anonymous",
+              "tags": [],
+              "title": "Write release notes 16"
+            },
+            {
+              "done": false,
+              "id": "t5",
+              "owner": "anonymous",
+              "tags": ["q4-review"],
+              "title": "Fix login flow (moved)"
+            }
+          ],
+          "page": 1,
+          "pageNumbers": [1, 2],
+          "pages": 2
+        },
+        "status": 200
+      },
+      "t": 151
+    },
+    {
+      "id": "s0051",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/tasks/{{id_9}}",
+      "response": {
+        "body": {
+          "done": false,
+          "dueDate": "2026-12-10T00:00:00.000Z",
+          "id": "t9",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Write release notes 21"
+        },
+        "status": 200
+      },
+      "t": 153,
+      "uses": ["id_9"]
+    },
+    {
+      "binds": {
+        "id_10": "/id"
+      },
+      "body": {
+        "dueDate": "2026-12-28",
+        "tags": ["work"],
+        "title": "Call vendor 72"
+      },
+      "id": "s0052",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/tasks",
+      "response": {
+        "body": {
+          "done": false,
+          "dueDate": "2026-12-28T00:00:00.000Z",
+          "id": "t10",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Call vendor 72"
+        },
+        "status": 201
+      },
+      "t": 156
+    },
+    {
+      "body": {
+        "title": "Review budget (moved)"
+      },
+      "id": "s0053",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_2}}",
+      "response": {
+        "body": {
+          "done": true,
+          "dueDate": "2026-12-21T00:00:00.000Z",
+          "id": "t2",
+          "owner": "anonymous",
+          "tags": ["work"],
+          "title": "Review budget (moved)"
+        },
+        "status": 200
+      },
+      "t": 160,
+      "uses": ["id_2"]
+    },
+    {
+      "body": {
+        "done": true
+      },
+      "id": "s0054",
+      "kind": "http",
+      "method": "PATCH",
+      "path": "/api/tasks/{{id_7}}",
+      "response": {
+        "body": {
+          "done": true,
+          "id": "t7",
+          "owner": "anonymous",
+          "tags": [],
+          "title": "Review budget (moved)"
+        },
+        "status": 200
+      },
+      "t": 163,
+      "uses": ["id_7"]
+    },
+    {
+      "binds": {
+        "id_11": "/id"
+      },
+      "body": {
+        "tags": ["home"],
+        "title": "Plan sprint 34"
+      },
+      "id": "s0055",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/tasks",
+      "response": {
+        "body": {
+          "done": false,
+          "id": "t11",
+          "owner": "anonymous",
+          "tags": ["home"],
+          "title": "Plan sprint 34"
+        },
+        "status": 201
+      },
+      "t": 166
+    },
+    {
+      "body": {
+        "dueDate": "next friday",
+        "title": "Book dentist"
+      },
+      "id": "s0056",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/tasks",
+      "response": {
+        "body": {
+          "error": "INTERNAL"
+        },
+        "status": 500
+      },
+      "t": 168
+    }
+  ]
+}

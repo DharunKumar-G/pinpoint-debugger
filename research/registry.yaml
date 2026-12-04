@@ -818,3 +818,25 @@ entries:
         result: >-
           In-memory client lists the 7 tools and calls them (packages/mcp/test/mcp.test.ts); a StdioClientTransport
           spawning `pinpoint mcp` lists them over real stdio and exits cleanly.
+
+  - id: bug-zoo
+    technique: A benchmark of small web apps with seeded bugs, recorded sessions and answer keys
+    paper: "Gyimesi et al., BugsJS: a Benchmark of JavaScript Bugs, ICST 2019"
+    used_by: [bench/zoo, "Phase 4 (E1-E4)"]
+    candidates:
+      - name: BugsJS
+        url: https://github.com/BugsJS
+        kind: third-party (research group)
+        language: JavaScript (Node.js projects of 2010-2018, Mocha tests)
+        license_checked: false
+        notes: >-
+          Real bugs in older Node projects (Express 4 among them), checked out per bug with their test suites.
+          There are no recorded user sessions, no test-mode reset and no fixed variant behind a flag.
+    decision: reimplement
+    decision_reason: >-
+      The experiments need apps that run with the Pinpoint recorder (test mode, counters reset by
+      /__pinpoint/reset, `--fixed` in the same function) and long realistic sessions that end in the crash.
+      None of the BugsJS projects has those, so bench/zoo has four new Express 5 apps written for Pinpoint.
+      BugsJS was read only for the kinds of bugs to seed (missing-value crashes, bad input parsing, state after
+      deletion); no code or data from it is used, so its license does not matter here.
+    status: adopted

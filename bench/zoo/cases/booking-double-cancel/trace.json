@@ -1,0 +1,2111 @@
+{
+  "app": {
+    "baseUrl": "http://127.0.0.1:49675",
+    "name": "booking"
+  },
+  "deps": {
+    "s0002": ["s0001"],
+    "s0005": ["s0001"],
+    "s0006": ["s0003"],
+    "s0007": ["s0003"],
+    "s0008": ["s0001"],
+    "s0009": ["s0003"],
+    "s0010": ["s0003"],
+    "s0011": ["s0003"],
+    "s0012": ["s0003"],
+    "s0013": ["s0003"],
+    "s0015": ["s0001"],
+    "s0016": ["s0003"],
+    "s0017": ["s0001"],
+    "s0018": ["s0001"],
+    "s0019": ["s0008"],
+    "s0020": ["s0003"],
+    "s0021": ["s0003"],
+    "s0022": ["s0003"],
+    "s0023": ["s0003"],
+    "s0025": ["s0001"],
+    "s0026": ["s0003"],
+    "s0027": ["s0014"],
+    "s0028": ["s0014"],
+    "s0029": ["s0003"],
+    "s0030": ["s0003"],
+    "s0031": ["s0001"],
+    "s0032": ["s0003"],
+    "s0033": ["s0014"],
+    "s0034": ["s0001"],
+    "s0035": ["s0014"],
+    "s0036": ["s0014"],
+    "s0037": ["s0013"],
+    "s0038": ["s0003"],
+    "s0040": ["s0014", "s0020"],
+    "s0041": ["s0003"],
+    "s0042": ["s0018"],
+    "s0043": ["s0001"],
+    "s0044": ["s0003"],
+    "s0045": ["s0001"],
+    "s0046": ["s0014"],
+    "s0047": ["s0033"],
+    "s0048": ["s0001"],
+    "s0050": ["s0001"],
+    "s0052": ["s0003"],
+    "s0053": ["s0001"],
+    "s0055": ["s0003"],
+    "s0056": ["s0003"],
+    "s0057": ["s0001"],
+    "s0058": ["s0014"],
+    "s0060": ["s0003"],
+    "s0061": ["s0014"],
+    "s0062": ["s0003", "s0027"],
+    "s0063": ["s0001"],
+    "s0064": ["s0001"],
+    "s0065": ["s0053"],
+    "s0066": ["s0001", "s0016"],
+    "s0067": ["s0014"],
+    "s0068": ["s0003"],
+    "s0069": ["s0001", "s0027"],
+    "s0070": ["s0005"],
+    "s0071": ["s0005"],
+    "s0072": ["s0005"]
+  },
+  "failure": {
+    "frames": [
+      "bench/zoo/booking/src/bookings.ts:BookingStore.cancel",
+      "bench/zoo/booking/src/app.ts:<anonymous>"
+    ],
+    "hash": "800ae35917daf2d7",
+    "kind": "exception",
+    "message": "Cannot set properties of undefined (setting 'status')",
+    "route": "POST /api/bookings/:id/cancel",
+    "status": 500,
+    "type": "TypeError"
+  },
+  "schemaVersion": 1,
+  "sessionId": "booking-double-cancel",
+  "steps": [
+    {
+      "binds": {
+        "id": "/id",
+        "roomId": "/roomId"
+      },
+      "body": {
+        "day": "2026-12-15",
+        "end": 17,
+        "guest": "Ben",
+        "roomId": "r3",
+        "start": 16
+      },
+      "id": "s0001",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-15",
+          "end": 17,
+          "guest": "Ben",
+          "id": "b1",
+          "price": 50,
+          "roomId": "r3",
+          "start": 16,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 0
+    },
+    {
+      "body": {
+        "day": "2026-12-15",
+        "end": 17,
+        "guest": "Ana",
+        "roomId": "{{roomId}}",
+        "start": 16
+      },
+      "id": "s0002",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "error": "ROOM_TAKEN"
+        },
+        "status": 409
+      },
+      "t": 4,
+      "uses": ["roomId"]
+    },
+    {
+      "binds": {
+        "id_2": "/id",
+        "roomId_2": "/roomId"
+      },
+      "body": {
+        "day": "2026-12-14",
+        "end": 15,
+        "guest": "Ana",
+        "roomId": "r2",
+        "start": 14
+      },
+      "id": "s0003",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-14",
+          "end": 15,
+          "guest": "Ana",
+          "id": "b2",
+          "price": 35,
+          "roomId": "r2",
+          "start": 14,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 7
+    },
+    {
+      "id": "s0004",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms",
+      "response": {
+        "body": [
+          {
+            "id": "r1",
+            "name": "Harbour",
+            "pricePerHour": 20,
+            "seats": 4
+          },
+          {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          },
+          {
+            "id": "r3",
+            "name": "Orchard",
+            "pricePerHour": 50,
+            "seats": 12
+          }
+        ],
+        "status": 200
+      },
+      "t": 9
+    },
+    {
+      "binds": {
+        "id_3": "/id"
+      },
+      "body": {
+        "day": "2026-12-16",
+        "end": 18,
+        "guest": "Chidi",
+        "roomId": "{{roomId}}",
+        "start": 15
+      },
+      "id": "s0005",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-16",
+          "end": 18,
+          "guest": "Chidi",
+          "id": "b3",
+          "price": 150,
+          "roomId": "r3",
+          "start": 15,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 12,
+      "uses": ["roomId"]
+    },
+    {
+      "binds": {
+        "id_4": "/id"
+      },
+      "body": {
+        "day": "2026-12-16",
+        "end": 11,
+        "guest": "Ana",
+        "roomId": "{{roomId_2}}",
+        "start": 10
+      },
+      "id": "s0006",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-16",
+          "end": 11,
+          "guest": "Ana",
+          "id": "b4",
+          "price": 35,
+          "roomId": "r2",
+          "start": 10,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 14,
+      "uses": ["roomId_2"]
+    },
+    {
+      "id": "s0007",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms/{{roomId_2}}/days/2026-12-16",
+      "response": {
+        "body": {
+          "bookings": [
+            {
+              "day": "2026-12-16",
+              "end": 11,
+              "guest": "Ana",
+              "id": "b4",
+              "price": 35,
+              "roomId": "r2",
+              "start": 10,
+              "status": "active"
+            }
+          ],
+          "day": "2026-12-16",
+          "freeHours": 23,
+          "room": {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          }
+        },
+        "status": 200
+      },
+      "t": 16,
+      "uses": ["roomId_2"]
+    },
+    {
+      "binds": {
+        "id_5": "/id"
+      },
+      "body": {
+        "day": "2026-12-14",
+        "end": 9,
+        "guest": "Chidi",
+        "roomId": "{{roomId}}",
+        "start": 8
+      },
+      "id": "s0008",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-14",
+          "end": 9,
+          "guest": "Chidi",
+          "id": "b5",
+          "price": 50,
+          "roomId": "r3",
+          "start": 8,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 19,
+      "uses": ["roomId"]
+    },
+    {
+      "binds": {
+        "id_6": "/id"
+      },
+      "body": {
+        "day": "2026-12-14",
+        "end": 13,
+        "guest": "Ana",
+        "roomId": "{{roomId_2}}",
+        "start": 10
+      },
+      "id": "s0009",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-14",
+          "end": 13,
+          "guest": "Ana",
+          "id": "b6",
+          "price": 105,
+          "roomId": "r2",
+          "start": 10,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 22,
+      "uses": ["roomId_2"]
+    },
+    {
+      "id": "s0010",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms/{{roomId_2}}/days/2026-12-17",
+      "response": {
+        "body": {
+          "bookings": [],
+          "day": "2026-12-17",
+          "freeHours": 24,
+          "room": {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          }
+        },
+        "status": 200
+      },
+      "t": 26,
+      "uses": ["roomId_2"]
+    },
+    {
+      "id": "s0011",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms/{{roomId_2}}/days/2026-12-14",
+      "response": {
+        "body": {
+          "bookings": [
+            {
+              "day": "2026-12-14",
+              "end": 13,
+              "guest": "Ana",
+              "id": "b6",
+              "price": 105,
+              "roomId": "r2",
+              "start": 10,
+              "status": "active"
+            },
+            {
+              "day": "2026-12-14",
+              "end": 15,
+              "guest": "Ana",
+              "id": "b2",
+              "price": 35,
+              "roomId": "r2",
+              "start": 14,
+              "status": "active"
+            }
+          ],
+          "day": "2026-12-14",
+          "freeHours": 20,
+          "room": {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          }
+        },
+        "status": 200
+      },
+      "t": 42,
+      "uses": ["roomId_2"]
+    },
+    {
+      "id": "s0012",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/bookings/{{id_2}}",
+      "response": {
+        "body": {
+          "day": "2026-12-14",
+          "end": 15,
+          "guest": "Ana",
+          "id": "b2",
+          "price": 35,
+          "roomId": "r2",
+          "start": 14,
+          "status": "active"
+        },
+        "status": 200
+      },
+      "t": 46,
+      "uses": ["id_2"]
+    },
+    {
+      "binds": {
+        "id_7": "/id"
+      },
+      "body": {
+        "day": "2026-12-15",
+        "end": 9,
+        "guest": "Emil",
+        "roomId": "{{roomId_2}}",
+        "start": 8
+      },
+      "id": "s0013",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-15",
+          "end": 9,
+          "guest": "Emil",
+          "id": "b7",
+          "price": 35,
+          "roomId": "r2",
+          "start": 8,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 53,
+      "uses": ["roomId_2"]
+    },
+    {
+      "binds": {
+        "id_8": "/id",
+        "roomId_3": "/roomId"
+      },
+      "body": {
+        "day": "2026-12-14",
+        "end": 12,
+        "guest": "Dana",
+        "roomId": "r1",
+        "start": 11
+      },
+      "id": "s0014",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-14",
+          "end": 12,
+          "guest": "Dana",
+          "id": "b8",
+          "price": 20,
+          "roomId": "r1",
+          "start": 11,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 59
+    },
+    {
+      "binds": {
+        "id_9": "/id"
+      },
+      "body": {
+        "day": "2026-12-14",
+        "end": 15,
+        "guest": "Dana",
+        "roomId": "{{roomId}}",
+        "start": 13
+      },
+      "id": "s0015",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-14",
+          "end": 15,
+          "guest": "Dana",
+          "id": "b9",
+          "price": 100,
+          "roomId": "r3",
+          "start": 13,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 65,
+      "uses": ["roomId"]
+    },
+    {
+      "binds": {
+        "id_10": "/id"
+      },
+      "body": {
+        "day": "2026-12-17",
+        "end": 17,
+        "guest": "Chidi",
+        "roomId": "{{roomId_2}}",
+        "start": 16
+      },
+      "id": "s0016",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-17",
+          "end": 17,
+          "guest": "Chidi",
+          "id": "b10",
+          "price": 35,
+          "roomId": "r2",
+          "start": 16,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 71,
+      "uses": ["roomId_2"]
+    },
+    {
+      "id": "s0017",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/bookings/{{id}}",
+      "response": {
+        "body": {
+          "day": "2026-12-15",
+          "end": 17,
+          "guest": "Ben",
+          "id": "b1",
+          "price": 50,
+          "roomId": "r3",
+          "start": 16,
+          "status": "active"
+        },
+        "status": 200
+      },
+      "t": 75,
+      "uses": ["id"]
+    },
+    {
+      "binds": {
+        "id_11": "/id"
+      },
+      "body": {
+        "day": "2026-12-16",
+        "end": 14,
+        "guest": "Ana",
+        "roomId": "{{roomId}}",
+        "start": 11
+      },
+      "id": "s0018",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-16",
+          "end": 14,
+          "guest": "Ana",
+          "id": "b11",
+          "price": 150,
+          "roomId": "r3",
+          "start": 11,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 80,
+      "uses": ["roomId"]
+    },
+    {
+      "id": "s0019",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings/{{id_5}}/cancel",
+      "response": {
+        "body": {
+          "booking": {
+            "day": "2026-12-14",
+            "end": 9,
+            "guest": "Chidi",
+            "id": "b5",
+            "price": 50,
+            "roomId": "r3",
+            "start": 8,
+            "status": "cancelled"
+          },
+          "refunded": 50
+        },
+        "status": 200
+      },
+      "t": 84,
+      "uses": ["id_5"]
+    },
+    {
+      "binds": {
+        "id_12": "/id"
+      },
+      "body": {
+        "day": "2026-12-16",
+        "end": 10,
+        "guest": "Emil",
+        "roomId": "{{roomId_2}}",
+        "start": 9
+      },
+      "id": "s0020",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-16",
+          "end": 10,
+          "guest": "Emil",
+          "id": "b12",
+          "price": 35,
+          "roomId": "r2",
+          "start": 9,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 92,
+      "uses": ["roomId_2"]
+    },
+    {
+      "id": "s0021",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms/{{roomId_2}}/days/2026-12-16",
+      "response": {
+        "body": {
+          "bookings": [
+            {
+              "day": "2026-12-16",
+              "end": 10,
+              "guest": "Emil",
+              "id": "b12",
+              "price": 35,
+              "roomId": "r2",
+              "start": 9,
+              "status": "active"
+            },
+            {
+              "day": "2026-12-16",
+              "end": 11,
+              "guest": "Ana",
+              "id": "b4",
+              "price": 35,
+              "roomId": "r2",
+              "start": 10,
+              "status": "active"
+            }
+          ],
+          "day": "2026-12-16",
+          "freeHours": 22,
+          "room": {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          }
+        },
+        "status": 200
+      },
+      "t": 96,
+      "uses": ["roomId_2"]
+    },
+    {
+      "body": {
+        "day": "2026-12-17",
+        "end": 17,
+        "guest": "Chidi",
+        "roomId": "{{roomId_2}}",
+        "start": 16
+      },
+      "id": "s0022",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "error": "ROOM_TAKEN"
+        },
+        "status": 409
+      },
+      "t": 114,
+      "uses": ["roomId_2"]
+    },
+    {
+      "binds": {
+        "id_13": "/id"
+      },
+      "body": {
+        "day": "2026-12-17",
+        "end": 10,
+        "guest": "Emil",
+        "roomId": "{{roomId_2}}",
+        "start": 8
+      },
+      "id": "s0023",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-17",
+          "end": 10,
+          "guest": "Emil",
+          "id": "b13",
+          "price": 70,
+          "roomId": "r2",
+          "start": 8,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 119,
+      "uses": ["roomId_2"]
+    },
+    {
+      "id": "s0024",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms",
+      "response": {
+        "body": [
+          {
+            "id": "r1",
+            "name": "Harbour",
+            "pricePerHour": 20,
+            "seats": 4
+          },
+          {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          },
+          {
+            "id": "r3",
+            "name": "Orchard",
+            "pricePerHour": 50,
+            "seats": 12
+          }
+        ],
+        "status": 200
+      },
+      "t": 123
+    },
+    {
+      "body": {
+        "day": "2026-12-16",
+        "end": 18,
+        "guest": "Ana",
+        "roomId": "{{roomId}}",
+        "start": 15
+      },
+      "id": "s0025",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "error": "ROOM_TAKEN"
+        },
+        "status": 409
+      },
+      "t": 127,
+      "uses": ["roomId"]
+    },
+    {
+      "id": "s0026",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms/{{roomId_2}}/days/2026-12-15",
+      "response": {
+        "body": {
+          "bookings": [
+            {
+              "day": "2026-12-15",
+              "end": 9,
+              "guest": "Emil",
+              "id": "b7",
+              "price": 35,
+              "roomId": "r2",
+              "start": 8,
+              "status": "active"
+            }
+          ],
+          "day": "2026-12-15",
+          "freeHours": 23,
+          "room": {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          }
+        },
+        "status": 200
+      },
+      "t": 129,
+      "uses": ["roomId_2"]
+    },
+    {
+      "binds": {
+        "id_14": "/id"
+      },
+      "body": {
+        "day": "2026-12-17",
+        "end": 17,
+        "guest": "Chidi",
+        "roomId": "{{roomId_3}}",
+        "start": 15
+      },
+      "id": "s0027",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-17",
+          "end": 17,
+          "guest": "Chidi",
+          "id": "b14",
+          "price": 40,
+          "roomId": "r1",
+          "start": 15,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 131,
+      "uses": ["roomId_3"]
+    },
+    {
+      "binds": {
+        "id_15": "/id"
+      },
+      "body": {
+        "day": "2026-12-17",
+        "end": 14,
+        "guest": "Chidi",
+        "roomId": "{{roomId_3}}",
+        "start": 11
+      },
+      "id": "s0028",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-17",
+          "end": 14,
+          "guest": "Chidi",
+          "id": "b15",
+          "price": 60,
+          "roomId": "r1",
+          "start": 11,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 133,
+      "uses": ["roomId_3"]
+    },
+    {
+      "id": "s0029",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms/{{roomId_2}}/days/2026-12-16",
+      "response": {
+        "body": {
+          "bookings": [
+            {
+              "day": "2026-12-16",
+              "end": 10,
+              "guest": "Emil",
+              "id": "b12",
+              "price": 35,
+              "roomId": "r2",
+              "start": 9,
+              "status": "active"
+            },
+            {
+              "day": "2026-12-16",
+              "end": 11,
+              "guest": "Ana",
+              "id": "b4",
+              "price": 35,
+              "roomId": "r2",
+              "start": 10,
+              "status": "active"
+            }
+          ],
+          "day": "2026-12-16",
+          "freeHours": 22,
+          "room": {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          }
+        },
+        "status": 200
+      },
+      "t": 135,
+      "uses": ["roomId_2"]
+    },
+    {
+      "body": {
+        "day": "2026-12-14",
+        "end": 11,
+        "guest": "Ana",
+        "roomId": "{{roomId_2}}",
+        "start": 9
+      },
+      "id": "s0030",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "error": "ROOM_TAKEN"
+        },
+        "status": 409
+      },
+      "t": 137,
+      "uses": ["roomId_2"]
+    },
+    {
+      "id": "s0031",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms/{{roomId}}/days/2026-12-17",
+      "response": {
+        "body": {
+          "bookings": [],
+          "day": "2026-12-17",
+          "freeHours": 24,
+          "room": {
+            "id": "r3",
+            "name": "Orchard",
+            "pricePerHour": 50,
+            "seats": 12
+          }
+        },
+        "status": 200
+      },
+      "t": 141,
+      "uses": ["roomId"]
+    },
+    {
+      "id": "s0032",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms/{{roomId_2}}/days/2026-12-15",
+      "response": {
+        "body": {
+          "bookings": [
+            {
+              "day": "2026-12-15",
+              "end": 9,
+              "guest": "Emil",
+              "id": "b7",
+              "price": 35,
+              "roomId": "r2",
+              "start": 8,
+              "status": "active"
+            }
+          ],
+          "day": "2026-12-15",
+          "freeHours": 23,
+          "room": {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          }
+        },
+        "status": 200
+      },
+      "t": 144,
+      "uses": ["roomId_2"]
+    },
+    {
+      "binds": {
+        "id_16": "/id"
+      },
+      "body": {
+        "day": "2026-12-14",
+        "end": 14,
+        "guest": "Chidi",
+        "roomId": "{{roomId_3}}",
+        "start": 12
+      },
+      "id": "s0033",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-14",
+          "end": 14,
+          "guest": "Chidi",
+          "id": "b16",
+          "price": 40,
+          "roomId": "r1",
+          "start": 12,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 149,
+      "uses": ["roomId_3"]
+    },
+    {
+      "binds": {
+        "id_17": "/id"
+      },
+      "body": {
+        "day": "2026-12-14",
+        "end": 19,
+        "guest": "Chidi",
+        "roomId": "{{roomId}}",
+        "start": 16
+      },
+      "id": "s0034",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-14",
+          "end": 19,
+          "guest": "Chidi",
+          "id": "b17",
+          "price": 150,
+          "roomId": "r3",
+          "start": 16,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 152,
+      "uses": ["roomId"]
+    },
+    {
+      "binds": {
+        "id_18": "/id"
+      },
+      "body": {
+        "day": "2026-12-16",
+        "end": 17,
+        "guest": "Chidi",
+        "roomId": "{{roomId_3}}",
+        "start": 15
+      },
+      "id": "s0035",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-16",
+          "end": 17,
+          "guest": "Chidi",
+          "id": "b18",
+          "price": 40,
+          "roomId": "r1",
+          "start": 15,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 156,
+      "uses": ["roomId_3"]
+    },
+    {
+      "binds": {
+        "id_19": "/id"
+      },
+      "body": {
+        "day": "2026-12-15",
+        "end": 12,
+        "guest": "Dana",
+        "roomId": "{{roomId_3}}",
+        "start": 11
+      },
+      "id": "s0036",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-15",
+          "end": 12,
+          "guest": "Dana",
+          "id": "b19",
+          "price": 20,
+          "roomId": "r1",
+          "start": 11,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 160,
+      "uses": ["roomId_3"]
+    },
+    {
+      "id": "s0037",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/bookings/{{id_7}}",
+      "response": {
+        "body": {
+          "day": "2026-12-15",
+          "end": 9,
+          "guest": "Emil",
+          "id": "b7",
+          "price": 35,
+          "roomId": "r2",
+          "start": 8,
+          "status": "active"
+        },
+        "status": 200
+      },
+      "t": 163,
+      "uses": ["id_7"]
+    },
+    {
+      "id": "s0038",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms/{{roomId_2}}/days/2026-12-16",
+      "response": {
+        "body": {
+          "bookings": [
+            {
+              "day": "2026-12-16",
+              "end": 10,
+              "guest": "Emil",
+              "id": "b12",
+              "price": 35,
+              "roomId": "r2",
+              "start": 9,
+              "status": "active"
+            },
+            {
+              "day": "2026-12-16",
+              "end": 11,
+              "guest": "Ana",
+              "id": "b4",
+              "price": 35,
+              "roomId": "r2",
+              "start": 10,
+              "status": "active"
+            }
+          ],
+          "day": "2026-12-16",
+          "freeHours": 22,
+          "room": {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          }
+        },
+        "status": 200
+      },
+      "t": 165,
+      "uses": ["roomId_2"]
+    },
+    {
+      "id": "s0039",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms",
+      "response": {
+        "body": [
+          {
+            "id": "r1",
+            "name": "Harbour",
+            "pricePerHour": 20,
+            "seats": 4
+          },
+          {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          },
+          {
+            "id": "r3",
+            "name": "Orchard",
+            "pricePerHour": 50,
+            "seats": 12
+          }
+        ],
+        "status": 200
+      },
+      "t": 167
+    },
+    {
+      "body": {
+        "roomId": "{{roomId_3}}"
+      },
+      "id": "s0040",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings/{{id_12}}/move",
+      "response": {
+        "body": {
+          "day": "2026-12-16",
+          "end": 10,
+          "guest": "Emil",
+          "id": "b12",
+          "price": 20,
+          "roomId": "r1",
+          "start": 9,
+          "status": "active"
+        },
+        "status": 200
+      },
+      "t": 170,
+      "uses": ["id_12", "roomId_3"]
+    },
+    {
+      "body": {
+        "day": "2026-12-14",
+        "end": 13,
+        "guest": "Emil",
+        "roomId": "{{roomId_2}}",
+        "start": 12
+      },
+      "id": "s0041",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "error": "ROOM_TAKEN"
+        },
+        "status": 409
+      },
+      "t": 173,
+      "uses": ["roomId_2"]
+    },
+    {
+      "id": "s0042",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings/{{id_11}}/cancel",
+      "response": {
+        "body": {
+          "booking": {
+            "day": "2026-12-16",
+            "end": 14,
+            "guest": "Ana",
+            "id": "b11",
+            "price": 150,
+            "roomId": "r3",
+            "start": 11,
+            "status": "cancelled"
+          },
+          "refunded": 150
+        },
+        "status": 200
+      },
+      "t": 175,
+      "uses": ["id_11"]
+    },
+    {
+      "id": "s0043",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms/{{roomId}}/days/2026-12-15",
+      "response": {
+        "body": {
+          "bookings": [
+            {
+              "day": "2026-12-15",
+              "end": 17,
+              "guest": "Ben",
+              "id": "b1",
+              "price": 50,
+              "roomId": "r3",
+              "start": 16,
+              "status": "active"
+            }
+          ],
+          "day": "2026-12-15",
+          "freeHours": 23,
+          "room": {
+            "id": "r3",
+            "name": "Orchard",
+            "pricePerHour": 50,
+            "seats": 12
+          }
+        },
+        "status": 200
+      },
+      "t": 176,
+      "uses": ["roomId"]
+    },
+    {
+      "binds": {
+        "id_20": "/id"
+      },
+      "body": {
+        "day": "2026-12-16",
+        "end": 19,
+        "guest": "Emil",
+        "roomId": "{{roomId_2}}",
+        "start": 17
+      },
+      "id": "s0044",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-16",
+          "end": 19,
+          "guest": "Emil",
+          "id": "b20",
+          "price": 70,
+          "roomId": "r2",
+          "start": 17,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 179,
+      "uses": ["roomId_2"]
+    },
+    {
+      "body": {
+        "day": "2026-12-16",
+        "end": 18,
+        "guest": "Ben",
+        "roomId": "{{roomId}}",
+        "start": 17
+      },
+      "id": "s0045",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "error": "ROOM_TAKEN"
+        },
+        "status": 409
+      },
+      "t": 182,
+      "uses": ["roomId"]
+    },
+    {
+      "binds": {
+        "id_21": "/id"
+      },
+      "body": {
+        "day": "2026-12-14",
+        "end": 9,
+        "guest": "Emil",
+        "roomId": "{{roomId_3}}",
+        "start": 8
+      },
+      "id": "s0046",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-14",
+          "end": 9,
+          "guest": "Emil",
+          "id": "b21",
+          "price": 20,
+          "roomId": "r1",
+          "start": 8,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 186,
+      "uses": ["roomId_3"]
+    },
+    {
+      "id": "s0047",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings/{{id_16}}/cancel",
+      "response": {
+        "body": {
+          "booking": {
+            "day": "2026-12-14",
+            "end": 14,
+            "guest": "Chidi",
+            "id": "b16",
+            "price": 40,
+            "roomId": "r1",
+            "start": 12,
+            "status": "cancelled"
+          },
+          "refunded": 40
+        },
+        "status": 200
+      },
+      "t": 188,
+      "uses": ["id_16"]
+    },
+    {
+      "body": {
+        "day": "2026-12-14",
+        "end": 15,
+        "guest": "Dana",
+        "roomId": "{{roomId}}",
+        "start": 13
+      },
+      "id": "s0048",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "error": "ROOM_TAKEN"
+        },
+        "status": 409
+      },
+      "t": 190,
+      "uses": ["roomId"]
+    },
+    {
+      "id": "s0049",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms",
+      "response": {
+        "body": [
+          {
+            "id": "r1",
+            "name": "Harbour",
+            "pricePerHour": 20,
+            "seats": 4
+          },
+          {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          },
+          {
+            "id": "r3",
+            "name": "Orchard",
+            "pricePerHour": 50,
+            "seats": 12
+          }
+        ],
+        "status": 200
+      },
+      "t": 193
+    },
+    {
+      "id": "s0050",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/bookings/{{id}}",
+      "response": {
+        "body": {
+          "day": "2026-12-15",
+          "end": 17,
+          "guest": "Ben",
+          "id": "b1",
+          "price": 50,
+          "roomId": "r3",
+          "start": 16,
+          "status": "active"
+        },
+        "status": 200
+      },
+      "t": 195,
+      "uses": ["id"]
+    },
+    {
+      "id": "s0051",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms",
+      "response": {
+        "body": [
+          {
+            "id": "r1",
+            "name": "Harbour",
+            "pricePerHour": 20,
+            "seats": 4
+          },
+          {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          },
+          {
+            "id": "r3",
+            "name": "Orchard",
+            "pricePerHour": 50,
+            "seats": 12
+          }
+        ],
+        "status": 200
+      },
+      "t": 197
+    },
+    {
+      "binds": {
+        "id_22": "/id"
+      },
+      "body": {
+        "day": "2026-12-15",
+        "end": 17,
+        "guest": "Emil",
+        "roomId": "{{roomId_2}}",
+        "start": 14
+      },
+      "id": "s0052",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-15",
+          "end": 17,
+          "guest": "Emil",
+          "id": "b22",
+          "price": 105,
+          "roomId": "r2",
+          "start": 14,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 200,
+      "uses": ["roomId_2"]
+    },
+    {
+      "binds": {
+        "id_23": "/id"
+      },
+      "body": {
+        "day": "2026-12-14",
+        "end": 11,
+        "guest": "Ana",
+        "roomId": "{{roomId}}",
+        "start": 9
+      },
+      "id": "s0053",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-14",
+          "end": 11,
+          "guest": "Ana",
+          "id": "b23",
+          "price": 100,
+          "roomId": "r3",
+          "start": 9,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 203,
+      "uses": ["roomId"]
+    },
+    {
+      "id": "s0054",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms",
+      "response": {
+        "body": [
+          {
+            "id": "r1",
+            "name": "Harbour",
+            "pricePerHour": 20,
+            "seats": 4
+          },
+          {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          },
+          {
+            "id": "r3",
+            "name": "Orchard",
+            "pricePerHour": 50,
+            "seats": 12
+          }
+        ],
+        "status": 200
+      },
+      "t": 205
+    },
+    {
+      "id": "s0055",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/bookings/{{id_2}}",
+      "response": {
+        "body": {
+          "day": "2026-12-14",
+          "end": 15,
+          "guest": "Ana",
+          "id": "b2",
+          "price": 35,
+          "roomId": "r2",
+          "start": 14,
+          "status": "active"
+        },
+        "status": 200
+      },
+      "t": 207,
+      "uses": ["id_2"]
+    },
+    {
+      "id": "s0056",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms/{{roomId_2}}/days/2026-12-17",
+      "response": {
+        "body": {
+          "bookings": [
+            {
+              "day": "2026-12-17",
+              "end": 10,
+              "guest": "Emil",
+              "id": "b13",
+              "price": 70,
+              "roomId": "r2",
+              "start": 8,
+              "status": "active"
+            },
+            {
+              "day": "2026-12-17",
+              "end": 17,
+              "guest": "Chidi",
+              "id": "b10",
+              "price": 35,
+              "roomId": "r2",
+              "start": 16,
+              "status": "active"
+            }
+          ],
+          "day": "2026-12-17",
+          "freeHours": 21,
+          "room": {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          }
+        },
+        "status": 200
+      },
+      "t": 210,
+      "uses": ["roomId_2"]
+    },
+    {
+      "id": "s0057",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/bookings/{{id}}",
+      "response": {
+        "body": {
+          "day": "2026-12-15",
+          "end": 17,
+          "guest": "Ben",
+          "id": "b1",
+          "price": 50,
+          "roomId": "r3",
+          "start": 16,
+          "status": "active"
+        },
+        "status": 200
+      },
+      "t": 212,
+      "uses": ["id"]
+    },
+    {
+      "body": {
+        "day": "2026-12-16",
+        "end": 18,
+        "guest": "Chidi",
+        "roomId": "{{roomId_3}}",
+        "start": 15
+      },
+      "id": "s0058",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "error": "ROOM_TAKEN"
+        },
+        "status": 409
+      },
+      "t": 214,
+      "uses": ["roomId_3"]
+    },
+    {
+      "id": "s0059",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms",
+      "response": {
+        "body": [
+          {
+            "id": "r1",
+            "name": "Harbour",
+            "pricePerHour": 20,
+            "seats": 4
+          },
+          {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          },
+          {
+            "id": "r3",
+            "name": "Orchard",
+            "pricePerHour": 50,
+            "seats": 12
+          }
+        ],
+        "status": 200
+      },
+      "t": 216
+    },
+    {
+      "id": "s0060",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms/{{roomId_2}}/days/2026-12-17",
+      "response": {
+        "body": {
+          "bookings": [
+            {
+              "day": "2026-12-17",
+              "end": 10,
+              "guest": "Emil",
+              "id": "b13",
+              "price": 70,
+              "roomId": "r2",
+              "start": 8,
+              "status": "active"
+            },
+            {
+              "day": "2026-12-17",
+              "end": 17,
+              "guest": "Chidi",
+              "id": "b10",
+              "price": 35,
+              "roomId": "r2",
+              "start": 16,
+              "status": "active"
+            }
+          ],
+          "day": "2026-12-17",
+          "freeHours": 21,
+          "room": {
+            "id": "r2",
+            "name": "Lantern",
+            "pricePerHour": 35,
+            "seats": 8
+          }
+        },
+        "status": 200
+      },
+      "t": 218,
+      "uses": ["roomId_2"]
+    },
+    {
+      "id": "s0061",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings/{{id_8}}/cancel",
+      "response": {
+        "body": {
+          "booking": {
+            "day": "2026-12-14",
+            "end": 12,
+            "guest": "Dana",
+            "id": "b8",
+            "price": 20,
+            "roomId": "r1",
+            "start": 11,
+            "status": "cancelled"
+          },
+          "refunded": 20
+        },
+        "status": 200
+      },
+      "t": 220,
+      "uses": ["id_8"]
+    },
+    {
+      "body": {
+        "roomId": "{{roomId_2}}"
+      },
+      "id": "s0062",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings/{{id_14}}/move",
+      "response": {
+        "body": {
+          "error": "ROOM_TAKEN"
+        },
+        "status": 409
+      },
+      "t": 222,
+      "uses": ["id_14", "roomId_2"]
+    },
+    {
+      "binds": {
+        "id_24": "/id"
+      },
+      "body": {
+        "day": "2026-12-17",
+        "end": 13,
+        "guest": "Chidi",
+        "roomId": "{{roomId}}",
+        "start": 12
+      },
+      "id": "s0063",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-17",
+          "end": 13,
+          "guest": "Chidi",
+          "id": "b24",
+          "price": 50,
+          "roomId": "r3",
+          "start": 12,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 225,
+      "uses": ["roomId"]
+    },
+    {
+      "id": "s0064",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/rooms/{{roomId}}/days/2026-12-16",
+      "response": {
+        "body": {
+          "bookings": [
+            {
+              "day": "2026-12-16",
+              "end": 18,
+              "guest": "Chidi",
+              "id": "b3",
+              "price": 150,
+              "roomId": "r3",
+              "start": 15,
+              "status": "active"
+            }
+          ],
+          "day": "2026-12-16",
+          "freeHours": 21,
+          "room": {
+            "id": "r3",
+            "name": "Orchard",
+            "pricePerHour": 50,
+            "seats": 12
+          }
+        },
+        "status": 200
+      },
+      "t": 227,
+      "uses": ["roomId"]
+    },
+    {
+      "id": "s0065",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/bookings/{{id_23}}",
+      "response": {
+        "body": {
+          "day": "2026-12-14",
+          "end": 11,
+          "guest": "Ana",
+          "id": "b23",
+          "price": 100,
+          "roomId": "r3",
+          "start": 9,
+          "status": "active"
+        },
+        "status": 200
+      },
+      "t": 229,
+      "uses": ["id_23"]
+    },
+    {
+      "body": {
+        "roomId": "{{roomId}}"
+      },
+      "id": "s0066",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings/{{id_10}}/move",
+      "response": {
+        "body": {
+          "day": "2026-12-17",
+          "end": 17,
+          "guest": "Chidi",
+          "id": "b10",
+          "price": 50,
+          "roomId": "r3",
+          "start": 16,
+          "status": "active"
+        },
+        "status": 200
+      },
+      "t": 231,
+      "uses": ["id_10", "roomId"]
+    },
+    {
+      "binds": {
+        "id_25": "/id"
+      },
+      "body": {
+        "day": "2026-12-14",
+        "end": 18,
+        "guest": "Ben",
+        "roomId": "{{roomId_3}}",
+        "start": 15
+      },
+      "id": "s0067",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "day": "2026-12-14",
+          "end": 18,
+          "guest": "Ben",
+          "id": "b25",
+          "price": 60,
+          "roomId": "r1",
+          "start": 15,
+          "status": "active"
+        },
+        "status": 201
+      },
+      "t": 233,
+      "uses": ["roomId_3"]
+    },
+    {
+      "body": {
+        "day": "2026-12-14",
+        "end": 13,
+        "guest": "Ben",
+        "roomId": "{{roomId_2}}",
+        "start": 10
+      },
+      "id": "s0068",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings",
+      "response": {
+        "body": {
+          "error": "ROOM_TAKEN"
+        },
+        "status": 409
+      },
+      "t": 236,
+      "uses": ["roomId_2"]
+    },
+    {
+      "body": {
+        "roomId": "{{roomId}}"
+      },
+      "id": "s0069",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings/{{id_14}}/move",
+      "response": {
+        "body": {
+          "error": "ROOM_TAKEN"
+        },
+        "status": 409
+      },
+      "t": 238,
+      "uses": ["id_14", "roomId"]
+    },
+    {
+      "id": "s0070",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings/{{id_3}}/cancel",
+      "response": {
+        "body": {
+          "booking": {
+            "day": "2026-12-16",
+            "end": 18,
+            "guest": "Chidi",
+            "id": "b3",
+            "price": 150,
+            "roomId": "r3",
+            "start": 15,
+            "status": "cancelled"
+          },
+          "refunded": 150
+        },
+        "status": 200
+      },
+      "t": 240,
+      "uses": ["id_3"]
+    },
+    {
+      "id": "s0071",
+      "kind": "http",
+      "method": "GET",
+      "path": "/api/bookings/{{id_3}}",
+      "response": {
+        "body": {
+          "day": "2026-12-16",
+          "end": 18,
+          "guest": "Chidi",
+          "id": "b3",
+          "price": 150,
+          "roomId": "r3",
+          "start": 15,
+          "status": "cancelled"
+        },
+        "status": 200
+      },
+      "t": 242,
+      "uses": ["id_3"]
+    },
+    {
+      "id": "s0072",
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/bookings/{{id_3}}/cancel",
+      "response": {
+        "body": {
+          "error": "INTERNAL"
+        },
+        "status": 500
+      },
+      "t": 244,
+      "uses": ["id_3"]
+    }
+  ]
+}

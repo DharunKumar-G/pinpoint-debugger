@@ -1,0 +1,281 @@
+[
+  {
+    "name": "lists the rooms",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/rooms",
+        "status": 200,
+        "expect": [
+          {
+            "id": "r1"
+          },
+          {
+            "id": "r2"
+          },
+          {
+            "id": "r3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "books a room and prices the hours",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "body": {
+          "roomId": "r2",
+          "day": "2026-12-14",
+          "start": 9,
+          "end": 11,
+          "guest": "Ana"
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        },
+        "expect": {
+          "id": "b1",
+          "price": 70,
+          "status": "active"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/bookings/{{id}}",
+        "status": 200,
+        "expect": {
+          "guest": "Ana"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/rooms/r2/days/2026-12-14",
+        "status": 200,
+        "expect": {
+          "freeHours": 22
+        }
+      }
+    ]
+  },
+  {
+    "name": "refuses overlapping hours",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "body": {
+          "roomId": "r1",
+          "day": "2026-12-14",
+          "start": 9,
+          "end": 12,
+          "guest": "Ana"
+        },
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "body": {
+          "roomId": "r1",
+          "day": "2026-12-14",
+          "start": 11,
+          "end": 13,
+          "guest": "Ben"
+        },
+        "status": 409,
+        "expect": {
+          "error": "ROOM_TAKEN"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "body": {
+          "roomId": "r1",
+          "day": "2026-12-14",
+          "start": 12,
+          "end": 13,
+          "guest": "Ben"
+        },
+        "status": 201
+      }
+    ]
+  },
+  {
+    "name": "cancels and refunds",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "body": {
+          "roomId": "r3",
+          "day": "2026-12-15",
+          "start": 8,
+          "end": 10,
+          "guest": "Ana"
+        },
+        "status": 201,
+        "binds": {
+          "a": "id"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "body": {
+          "roomId": "r3",
+          "day": "2026-12-15",
+          "start": 13,
+          "end": 14,
+          "guest": "Ben"
+        },
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/bookings/{{a}}/cancel",
+        "status": 200,
+        "expect": {
+          "refunded": 100,
+          "booking": {
+            "status": "cancelled"
+          }
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/refunds",
+        "status": 200,
+        "expect": {
+          "total": 100
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "body": {
+          "roomId": "r3",
+          "day": "2026-12-15",
+          "start": 8,
+          "end": 9,
+          "guest": "Dana"
+        },
+        "status": 201
+      }
+    ]
+  },
+  {
+    "name": "moves a booking into a room that has bookings that day",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "body": {
+          "roomId": "r1",
+          "day": "2026-12-16",
+          "start": 9,
+          "end": 10,
+          "guest": "Ana"
+        },
+        "status": 201,
+        "binds": {
+          "a": "id"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "body": {
+          "roomId": "r1",
+          "day": "2026-12-16",
+          "start": 14,
+          "end": 15,
+          "guest": "Ben"
+        },
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "body": {
+          "roomId": "r2",
+          "day": "2026-12-16",
+          "start": 11,
+          "end": 12,
+          "guest": "Emil"
+        },
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/bookings/{{a}}/move",
+        "body": {
+          "roomId": "r2"
+        },
+        "status": 200,
+        "expect": {
+          "roomId": "r2",
+          "price": 35
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/rooms/r2/days/2026-12-16",
+        "status": 200,
+        "expect": {
+          "freeHours": 22
+        }
+      }
+    ]
+  },
+  {
+    "name": "validates input",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "body": {
+          "roomId": "r1",
+          "day": "tomorrow",
+          "start": 9,
+          "end": 10,
+          "guest": "Ana"
+        },
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "body": {
+          "roomId": "r1",
+          "day": "2026-12-14",
+          "start": 10,
+          "end": 9,
+          "guest": "Ana"
+        },
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "body": {
+          "roomId": "r9",
+          "day": "2026-12-14",
+          "start": 9,
+          "end": 10,
+          "guest": "Ana"
+        },
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/api/bookings/b99/cancel",
+        "status": 404
+      }
+    ]
+  }
+]

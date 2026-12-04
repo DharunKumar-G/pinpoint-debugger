@@ -3,6 +3,16 @@
   "compilerOptions": {
     "noEmit": true
   },
-  "include": ["packages/*/src", "packages/*/test", "demo/*/src", "demo/*/test", "e2e"],
+  "include": [
+    "packages/*/src",
+    "packages/*/test",
+    "demo/*/src",
+    "demo/*/test",
+    "e2e",
+    "bench/src",
+    "bench/test",
+    "bench/zoo/*/src",
+    "bench/zoo/*/sessions"
+  ],
   "exclude": ["packages/*/test/fixtures"]
 }

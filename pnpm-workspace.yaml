@@ -1,4 +1,4 @@
-packages: ["packages/*", "demo/*"]
+packages: ["packages/*", "demo/*", "bench"]
 # esbuild (via tsx) works from its prebuilt platform package; its postinstall is not needed.
 allowBuilds:
   esbuild: false

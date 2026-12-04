@@ -1,0 +1,254 @@
+[
+  {
+    "name": "creates a poll with numbered options",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/polls",
+        "body": {
+          "question": "Lunch?",
+          "options": ["Tacos", "Ramen"]
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        },
+        "expect": {
+          "id": "poll1",
+          "choices": [
+            {
+              "id": "o1",
+              "label": "Tacos"
+            },
+            {
+              "id": "o2",
+              "label": "Ramen"
+            }
+          ],
+          "closed": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/polls/{{id}}",
+        "status": 200,
+        "expect": {
+          "question": "Lunch?"
+        }
+      }
+    ]
+  },
+  {
+    "name": "counts votes and names the winner",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/polls",
+        "body": {
+          "question": "Lunch?",
+          "options": ["Tacos", "Ramen", "Salad"]
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/polls/{{id}}/votes",
+        "body": {
+          "optionId": "o2"
+        },
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/polls/{{id}}/votes",
+        "body": {
+          "optionId": "o2"
+        },
+        "status": 201,
+        "expect": {
+          "count": 2
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/polls/{{id}}/votes",
+        "body": {
+          "optionId": "o1"
+        },
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/polls/{{id}}/results",
+        "status": 200,
+        "expect": {
+          "total": 3,
+          "winner": {
+            "id": "o2",
+            "count": 2
+          },
+          "options": [
+            {
+              "share": 33.3
+            },
+            {
+              "share": 66.7
+            },
+            {
+              "share": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "a tie goes to the earlier option",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/polls",
+        "body": {
+          "question": "Month?",
+          "options": ["March", "April"]
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/polls/{{id}}/votes",
+        "body": {
+          "optionId": "o2"
+        },
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/polls/{{id}}/votes",
+        "body": {
+          "optionId": "o1"
+        },
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/polls/{{id}}/results",
+        "status": 200,
+        "expect": {
+          "winner": {
+            "id": "o1"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "closing freezes the results",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/polls",
+        "body": {
+          "question": "Name?",
+          "options": ["Otters", "Lynx"]
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/polls/{{id}}/votes",
+        "body": {
+          "optionId": "o1"
+        },
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/polls/{{id}}/close",
+        "status": 200,
+        "expect": {
+          "closed": true
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/polls/{{id}}/results",
+        "status": 200,
+        "expect": {
+          "closed": true,
+          "total": 1,
+          "winner": {
+            "id": "o1"
+          }
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/polls",
+        "status": 200,
+        "expect": [
+          {
+            "closed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "validates polls and votes",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/polls",
+        "body": {
+          "question": "One?",
+          "options": ["only"]
+        },
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/polls",
+        "body": {
+          "question": "",
+          "options": ["a", "b"]
+        },
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/polls",
+        "body": {
+          "question": "Q",
+          "options": ["a", "b"]
+        },
+        "status": 201,
+        "binds": {
+          "id": "id"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/polls/{{id}}/votes",
+        "body": {
+          "optionId": "o9"
+        },
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/api/polls/poll99/results",
+        "status": 404
+      }
+    ]
+  }
+]
