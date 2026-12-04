@@ -1,6 +1,7 @@
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { openCaseStore, PinpointError } from '@pinpoint/core';
+import { bisectCommand } from './commands/bisect';
 import { casesCommand } from './commands/cases';
 import { exploreCommand } from './commands/explore';
 import { exportCommand } from './commands/export';
@@ -23,7 +24,7 @@ export type CliIO = {
 };
 
 const USAGE = [
-  'usage: pinpoint <cases|show|shrink|export|localize|guard|serve|fix|mcp|explore> ...',
+  'usage: pinpoint <cases|show|shrink|export|localize|guard|serve|fix|mcp|explore|bisect> ...',
   '  pinpoint cases',
   '  pinpoint show <caseId>',
   '  pinpoint shrink <caseId> --base-url <url> [--mode http|ui] [--repeats N] [--budget-ms N]',
@@ -33,6 +34,7 @@ const USAGE = [
   '  pinpoint serve --stdio',
   '  pinpoint explore --base-url <url> [--spec openapi.json] [--trace trace.json]... [--users users.json] [--skip-fuzz] [--schemathesis <cmd>] [--seed N] [--max-examples N]',
   '  pinpoint mcp [--base-url <url>]                MCP server over stdio for coding agents',
+  '  pinpoint bisect <caseId> --good <ref> [--bad <ref>]      the commit and the hunks that broke the recipe',
   '  pinpoint fix <caseId> [--model <provider:model>] [--strategy single|best-of-n|rsa] [--n N] [--k K] [--t T] [--seed N] [--cassette <file> [--record|--replay]]',
 ].join('\n');
 
@@ -230,6 +232,19 @@ export async function main(argv: readonly string[], io: CliIO): Promise<number> 
           cassette: cassette === undefined ? undefined : resolve(io.cwd, cassette),
           cassetteMode:
             values.record === true ? 'record' : values.replay === true ? 'replay' : 'auto',
+        });
+      }
+      case 'bisect': {
+        const { values, positionals } = parse(
+          args,
+          { good: { type: 'string' }, bad: { type: 'string' } },
+          1,
+        );
+        const good = text(values.good);
+        if (good === undefined) throw new UsageError('bisect needs --good <ref>');
+        return await bisectCommand(store, positionals[0] ?? '', io, {
+          good,
+          bad: text(values.bad),
         });
       }
       default:

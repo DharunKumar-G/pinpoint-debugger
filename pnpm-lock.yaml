@@ -441,6 +441,9 @@ importers:
       '@pinpoint/replay':
         specifier: workspace:*
         version: link:../replay
+      '@pinpoint/shrink':
+        specifier: workspace:*
+        version: link:../shrink
       typescript-api:
         specifier: npm:typescript@6.0.3
         version: typescript@6.0.3
@@ -451,9 +454,6 @@ importers:
       '@pinpoint/recorder':
         specifier: workspace:*
         version: link:../recorder
-      '@pinpoint/shrink':
-        specifier: workspace:*
-        version: link:../shrink
 
   packages/replay:
     dependencies:

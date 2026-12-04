@@ -33,6 +33,11 @@ const SKIP = new Set(['node_modules', '.git', '.pinpoint']);
 /** Ignore rule for the linked folders: unlike "node_modules/", it also matches symlinks. */
 const LINKS_IGNORE = 'node_modules\n';
 
+export type WorkspaceOptions = {
+  /** Check out this commit instead of HEAD, without the main checkout's uncommitted changes. */
+  ref?: string;
+};
+
 /**
  * Runs `fn` in a fresh worktree of `root` with `patch` applied, then removes the worktree even
  * when `fn` or the patch fails. A patch that cannot apply throws E_EDIT_* or E_PATCH_APPLY.
@@ -41,6 +46,7 @@ export async function withWorkspace<T>(
   root: string,
   patch: PatchInput | undefined,
   fn: (ws: Workspace) => Promise<T>,
+  opts: WorkspaceOptions = {},
 ): Promise<T> {
   // The long, real path: Windows temp folders can be 8.3 short names (C:\Users\RUNNER~1\...),
   // and tools that resolve real paths (Vitest's file filter) then match nothing under them.
@@ -48,9 +54,11 @@ export async function withWorkspace<T>(
   const excludes = `${dir}.exclude`;
   let links: string[] = [];
   try {
-    await runGit(root, ['worktree', 'add', '--detach', dir, 'HEAD']);
-    const base = await runGit(root, ['diff', 'HEAD', '--binary']);
-    if (base.trim() !== '') await runGit(dir, ['apply', '--whitespace=nowarn'], { input: base });
+    await runGit(root, ['worktree', 'add', '--detach', dir, opts.ref ?? 'HEAD']);
+    if (opts.ref === undefined) {
+      const base = await runGit(root, ['diff', 'HEAD', '--binary']);
+      if (base.trim() !== '') await runGit(dir, ['apply', '--whitespace=nowarn'], { input: base });
+    }
     await runGit(dir, ['add', '-A']); // the base is the index; the patch is what differs from it
     links = await linkNodeModules(root, dir);
     if (patch !== undefined) await applyPatch(dir, patch);

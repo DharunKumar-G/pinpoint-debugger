@@ -184,6 +184,27 @@ export const GateReportSchema = z.object({
   allGreen: z.boolean(),
 });
 
+/** A diff hunk named by its file and its "@@ ... @@" header. */
+export const HunkRefSchema = z.object({ file: z.string(), header: z.string() });
+
+/** AI-edit bisect (bisect.json): the first bad commit, then the hunks inside it that matter. */
+export const BisectResultSchema = z.object({
+  /** Full commit ids. */
+  good: z.string(),
+  bad: z.string(),
+  firstBad: z.string(),
+  /** Every commit whose app replayed the minimal recipe, in test order. */
+  commitsTested: z.array(z.object({ sha: z.string(), verdict: VerdictSchema })),
+  /** The hunks of the first bad commit that turn its parent into a failing version. */
+  hunks: z.array(HunkRefSchema),
+  /** The smallest failing set of hunks (it includes `hunks`). */
+  failing: z.array(HunkRefSchema),
+  /** `hunks` as a unified diff against the parent of `firstBad`. */
+  diff: z.string(),
+  /** Replays of hunk subsets. */
+  tests: z.number().int().nonnegative(),
+});
+
 /**
  * pinpoint.config.json at the project root: how to start the app under test and check a patch.
  * Commands are arguments to `node` (process.execPath) and run in the project (or worktree) root.
@@ -222,6 +243,7 @@ export type Patch = z.infer<typeof PatchSchema>;
 export type GateResult = z.infer<typeof GateResultSchema>;
 export type GateReport = z.infer<typeof GateReportSchema>;
 export type ProjectConfig = z.infer<typeof ProjectConfigSchema>;
+export type BisectResult = z.infer<typeof BisectResultSchema>;
 
 /** Validates untrusted input as a Trace; throws on anything that does not match schema v1. */
 export function parseTrace(input: unknown): Trace {

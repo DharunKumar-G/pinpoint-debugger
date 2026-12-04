@@ -1,0 +1,95 @@
+{
+  "source": "debuggingbook 1.3.2, ChangeDebugger patches + DeltaDebugger.min_arg_diff (dd, mode '+-'), split over sorted indices",
+  "vectors": [
+    {
+      "name": "book-remove-html-markup",
+      "patches": [
+        "@@ -32,24 +32,42 @@\n tag = False\n\n+    quote = False\n\n     out = \"\"",
+        "@@ -87,29 +87,43 @@\n  s:\n\n-        if c == '<':\n\n+        if c == '<' and not quote:\n",
+        "@@ -145,31 +145,45 @@\n rue\n\n-        elif c == '>':\n\n+        elif c == '>' and not quote:\n",
+        "@@ -198,24 +198,97 @@\n tag = False\n\n+        elif c == '\"' or c == \"'\" and tag:\n            quote = not quote\n\n         elif"
+      ],
+      "outcomes": {
+        "": "PASS",
+        "0,1": "PASS",
+        "0,1,2": "PASS",
+        "0,1,2,3": "FAIL",
+        "0,1,3": "FAIL",
+        "2,3": "UNRESOLVED"
+      },
+      "pass": [
+        0,
+        1
+      ],
+      "fail": [
+        0,
+        1,
+        3
+      ],
+      "diff": [
+        3
+      ],
+      "failure": "AssertionError",
+      "tests": 9
+    },
+    {
+      "name": "fail-only-together",
+      "patches": [
+        "@@ -223,24 +223,273 @@\n ler line 11\n\n+def average(items):\n    return sum(items) / len(items)\n# filler line 0\n# filler line 1\n# filler line 2\n# filler line 3\n# filler line 4\n# filler line 5\n# filler line 6\n# filler line 7\n# filler line 8\n# filler line 9\n# filler line 10\n# filler line 11\n\n def report(i",
+        "@@ -499,48 +499,80 @@\n s):\n\n-    return \"total=\" + str(total(items))\n\n+    return \"total=\" + str(total(items)) + \" avg=\" + str(average(items))\n\n # fi",
+        "@@ -778,39 +778,48 @@\n ():\n\n-    assert report([]) == \"total=0\"\n\n+    assert report([]).startswith(\"total=0\")\n"
+      ],
+      "outcomes": {
+        "": "PASS",
+        "0": "PASS",
+        "0,1": "FAIL",
+        "0,1,2": "FAIL",
+        "1": "UNRESOLVED"
+      },
+      "pass": [
+        0
+      ],
+      "fail": [
+        0,
+        1
+      ],
+      "diff": [
+        1
+      ],
+      "failure": "ZeroDivisionError",
+      "tests": 7
+    },
+    {
+      "name": "one-of-four",
+      "patches": [
+        "@@ -14,36 +14,44 @@\n e):\n\n-    return \"Hello, \" + name\n\n+    return \"Hello, \" + name.strip()\n\n # fi",
+        "@@ -261,32 +261,38 @@\n t):\n\n-    return text.upper()\n\n+    return text.upper() + \"!\"\n\n # fi",
+        "@@ -503,47 +503,28 @@\n s):\n\n-    return items[0] if items else None\n\n+    return items[0]\n\n # fi",
+        "@@ -734,30 +734,36 @@\n s):\n\n-    return len(items)\n\n+    return len(list(items))\n\n # fi",
+        "@@ -1012,37 +1012,46 @@\n o\")\n\n-    assert shout(\"x\") == \"X\"\n\n+    assert shout(\"x\").startswith(\"X\")\n"
+      ],
+      "outcomes": {
+        "": "PASS",
+        "0,1,2": "UNRESOLVED",
+        "0,1,2,3,4": "FAIL",
+        "0,1,3,4": "PASS",
+        "2,3,4": "FAIL",
+        "3,4": "PASS"
+      },
+      "pass": [
+        3,
+        4
+      ],
+      "fail": [
+        2,
+        3,
+        4
+      ],
+      "diff": [
+        2
+      ],
+      "failure": "IndexError",
+      "tests": 7
+    }
+  ]
+}

@@ -179,11 +179,24 @@ entries:
         license_checked: false
         notes: Use it first, over commits; ddmin over diff hunks only inside the last bad commit.
     decision: port
-    decision_reason: Port the hunk-level logic; drive commit-level search with the git CLI.
+    decision_reason: >-
+      ChangeDebugger is DeltaDebugger.dd (mode '+-') over the patches between a passing and a failing version,
+      and dd is already ported with parity (dd-isolate). bisectEdits runs that port with git diff hunks as the
+      patches; commit-level search is our own binary search over `git rev-list --first-parent` in worktrees
+      (git bisect would move the user's checkout).
     parity: bench/parity/change-dd/
     fallback: Reimplement on our ddmin with hunks as items.
-    status: candidate
-    spike_log: []
+    status: ported
+    spike_log:
+      - date: 2026-12-04
+        tried: Ran debuggingbook 1.3.2 ChangeDebugger (needs diff-match-patch 20241021, installed in .venv) on three pass/fail source pairs, recording every patch subset's verdict
+        command: .venv/Scripts/python.exe bench/parity/change-dd/generate.py bench/parity/change-dd/vectors.json
+        result: >-
+          The book's quote-handling example gives pass [0,1], fail [0,1,3], diff [3] in 9 dd tests; a helper plus
+          its caller gives fail [0,1], diff [1]; one bad edit of four gives diff [2]. min_arg_diff wraps dd with 3
+          extra checks, so the generator counts dd's own calls and asserts both give the same sets. The book's
+          example versions come from a git history it does not ship, so the generator writes them inline.
+          packages/shrink/test/bisect-edits.test.ts reproduces all three (sets and test counts).
 
   - id: sbfl-ochiai
     technique: Spectrum-based fault localization scores (Ochiai, Tarantula) over per-run coverage
