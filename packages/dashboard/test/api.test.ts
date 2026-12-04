@@ -4,20 +4,21 @@ import { join } from 'node:path';
 import type { CaseHandle } from '@pinpoint/core';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { type Dashboard, startDashboard } from '../src/index';
-import { fixtureRoot, RRWEB_EVENTS, RUNS, SIGNATURE } from './fixture';
+import { CHECKOUT_LINE_17, DIFF, fixtureRoot, RRWEB_EVENTS, RUNS, SIGNATURE } from './fixture';
 
 let root: string;
+let dir: string;
 let full: CaseHandle;
 let bare: CaseHandle;
 let dash: Dashboard;
 
 beforeAll(async () => {
-  ({ root, full, bare } = await fixtureRoot());
+  ({ root, dir, full, bare } = await fixtureRoot());
   dash = await startDashboard({ root, port: 0 });
 });
 afterAll(async () => {
   await dash?.close();
-  await rm(root, { recursive: true, force: true });
+  await rm(dir, { recursive: true, force: true });
 });
 
 const get = async (path: string) => {
@@ -103,6 +104,28 @@ describe('dashboard API', () => {
     expect((await get('/api/cases/c-linked/rrweb')).status).toBe(404);
     await rm(join(root, 'cases', 'c-linked'), { force: true });
     await rm(outside, { recursive: true, force: true });
+  });
+
+  it('gives the source text of ranked lines, and never of a file outside the project', async () => {
+    const detail = JSON.parse((await get(`/api/cases/${full.id}`)).body);
+    expect(detail.code).toEqual({ 'demo/shopzero/src/checkout.ts:17': CHECKOUT_LINE_17 });
+    expect(JSON.stringify(detail)).not.toContain('secret outside the project');
+    expect(detail.patches[0].patch.diff).toBe(DIFF);
+  });
+
+  it('GET /api/checks serves the saved guard report; 404 without one', async () => {
+    const res = await get('/api/checks');
+    expect(res.status).toBe(200);
+    const report = JSON.parse(res.body);
+    expect(report.findings.map((f: { id: string }) => f.id)).toEqual([
+      'crypto:math-random-token:src/gen.ts:4',
+      'secret:src/config.ts:2',
+    ]);
+    const empty = await mkdtemp(join(tmpdir(), 'pinpoint-empty-'));
+    const other = await startDashboard({ root: join(empty, '.pinpoint'), port: 0 });
+    expect((await fetch(`${other.url}/api/checks`)).status).toBe(404);
+    await other.close();
+    await rm(empty, { recursive: true, force: true });
   });
 
   it('is read-only: other methods get 405', async () => {

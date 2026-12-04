@@ -1,7 +1,14 @@
 import { existsSync } from 'node:fs';
-import { readdir, stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import { basename, extname, join, relative, resolve } from 'node:path';
-import { type Finding, PinpointError, systemClock, toPosix } from '@pinpoint/core';
+import {
+  type Finding,
+  type GuardReport,
+  PinpointError,
+  systemClock,
+  toPosix,
+  writeJson,
+} from '@pinpoint/core';
 import {
   checkApis,
   checkPackages,
@@ -67,13 +74,52 @@ export async function runGuards(
   );
 }
 
-/** `pinpoint guard`: `<severity>\t<guard>\t<file>:<line>\t<message>` per finding; exit code 0. */
+/** Lines kept above and below a finding in the report. */
+const CONTEXT = 2;
+
+/** The findings with the code around each (none for secrets), for the dashboard. */
+export async function guardReport(
+  findings: readonly Finding[],
+  paths: readonly string[],
+  guards: readonly GuardName[],
+  cwd: string,
+): Promise<GuardReport> {
+  const files = new Map<string, Promise<string[] | undefined>>();
+  const linesOf = (file: string) => {
+    let pending = files.get(file);
+    if (pending === undefined) {
+      pending = readFile(resolve(cwd, file), 'utf8')
+        .then((text) => text.split(/\r?\n/))
+        .catch(() => undefined);
+      files.set(file, pending);
+    }
+    return pending;
+  };
+  const snippets: GuardReport['snippets'] = {};
+  for (const finding of findings) {
+    if (finding.guard === 'secret') continue;
+    const lines = await linesOf(finding.file);
+    if (lines === undefined || finding.line > lines.length) continue;
+    const start = Math.max(1, finding.line - CONTEXT);
+    snippets[finding.id] = { start, lines: lines.slice(start - 1, finding.line + CONTEXT) };
+  }
+  return { paths: [...paths], guards: [...guards], findings: [...findings], snippets };
+}
+
+/**
+ * `pinpoint guard`: `<severity>\t<guard>\t<file>:<line>\t<message>` per finding; exit code 0.
+ * Also saves `.pinpoint/guard-report.json` for the dashboard's project checks.
+ */
 export async function guardCommand(
   paths: readonly string[],
   only: readonly GuardName[],
   io: CliIO,
 ): Promise<number> {
   const findings = await runGuards(paths, only, io.cwd);
+  await writeJson(
+    join(io.cwd, '.pinpoint', 'guard-report.json'),
+    await guardReport(findings, paths, only, io.cwd),
+  );
   for (const finding of findings) {
     const message = finding.message.replace(/\s*\r?\n\s*/g, ' ');
     io.stdout.write(

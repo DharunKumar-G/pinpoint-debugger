@@ -601,3 +601,202 @@ th.num {
     display: none;
   }
 }
+
+/* Project checks link */
+.checks-link {
+  display: block;
+  margin: -1.6rem 0.4rem 1.6rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #476258;
+  border-radius: 0.5rem;
+  color: #eef6ef;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.checks-link:hover {
+  background: #1e3932;
+}
+.checks-link[aria-current="page"] {
+  background: #26463a;
+  border-color: #557965;
+  box-shadow: inset 3px 0 #a7f0bb;
+}
+
+/* Suspect lines, grouped by ties */
+.suspects {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+}
+.suspect-group {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--rule) 60%, transparent);
+}
+.suspect-group:first-child {
+  border-top: 0;
+}
+.rank {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+}
+.rank-no {
+  font: 650 1.35rem / 1.1 var(--sans);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.suspect-group.top .rank-no {
+  color: var(--pass);
+}
+.rank .score,
+.rank .tie {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.rank .tie {
+  font-weight: 600;
+}
+.suspect + .suspect,
+.more .suspect {
+  margin-top: 0.55rem;
+}
+.suspect-where {
+  margin: 0;
+  font-size: 0.88rem;
+}
+.suspect-where .fn {
+  color: var(--ink-soft);
+}
+pre.src,
+pre.snippet,
+pre.diff {
+  margin: 0.3rem 0 0;
+  padding: 0.5rem 0.7rem;
+  background: color-mix(in srgb, var(--ink) 5%, var(--paper-raised));
+  border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  border-radius: 0.4rem;
+  font: 0.82rem / 1.5 var(--code);
+  overflow-x: auto;
+  white-space: pre;
+}
+.suspect-group.top pre.src {
+  border-left: 3px solid var(--pass);
+}
+.more summary,
+.patch-body summary {
+  cursor: pointer;
+  margin-top: 0.55rem;
+  font-size: 0.85rem;
+  color: var(--focus);
+  font-weight: 600;
+}
+.suspects .reasons {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+}
+
+/* Fix diff */
+.patch-body h4 {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+}
+pre.diff span {
+  display: block;
+  padding: 0 0.3rem;
+  margin: 0 -0.3rem;
+}
+pre.diff .file {
+  color: var(--ink-soft);
+}
+pre.diff .hunk {
+  color: var(--focus);
+}
+pre.diff .add {
+  background: color-mix(in srgb, var(--pass) 16%, transparent);
+}
+pre.diff .del {
+  background: color-mix(in srgb, var(--fail) 14%, transparent);
+}
+
+/* Project checks */
+.type-pill.checks {
+  background: color-mix(in srgb, var(--focus) 10%, var(--paper-raised));
+  color: var(--focus);
+  border-color: color-mix(in srgb, var(--focus) 35%, transparent);
+}
+.finding {
+  padding: 0.9rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--rule) 60%, transparent);
+}
+.finding:first-of-type {
+  border-top: 0;
+}
+.finding-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+.sev-pill {
+  border-radius: 2rem;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid currentColor;
+}
+.sev-high .sev-pill {
+  color: var(--fail);
+}
+.sev-medium .sev-pill {
+  color: var(--unresolved);
+}
+.sev-low .sev-pill {
+  color: var(--ink-soft);
+}
+.guard-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.finding-message {
+  margin: 0.4rem 0 0;
+  max-width: 75ch;
+}
+pre.snippet span {
+  display: block;
+}
+pre.snippet .no {
+  display: inline;
+  color: var(--ink-soft);
+  user-select: none;
+}
+pre.snippet .hit {
+  background: color-mix(in srgb, var(--fail) 12%, transparent);
+  margin: 0 -0.7rem;
+  padding: 0 0.7rem;
+  box-shadow: inset 3px 0 var(--fail);
+}
+.withheld {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+@media (max-width: 760px) {
+  .suspect-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+  .rank {
+    display: flex;
+    gap: 0.7rem;
+    align-items: baseline;
+  }
+  .checks-link {
+    margin: 0 0 0.8rem;
+  }
+}

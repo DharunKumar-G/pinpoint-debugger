@@ -3,9 +3,10 @@ import type { CaseHandle } from '@pinpoint/core';
 import { type Browser, chromium, type Page } from 'playwright';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { type Dashboard, startDashboard } from '../src/index';
-import { fixtureRoot, RUNS } from './fixture';
+import { CHECKOUT_LINE_17, fixtureRoot, RUNS } from './fixture';
 
 let root: string;
+let dir: string;
 let full: CaseHandle;
 let bare: CaseHandle;
 let dash: Dashboard;
@@ -14,14 +15,14 @@ let page: Page;
 const errors: string[] = [];
 
 beforeAll(async () => {
-  ({ root, full, bare } = await fixtureRoot());
+  ({ root, dir, full, bare } = await fixtureRoot());
   dash = await startDashboard({ root, port: 0 });
   browser = await chromium.launch();
 }, 60_000);
 afterAll(async () => {
   await browser?.close();
   await dash?.close();
-  await rm(root, { recursive: true, force: true });
+  await rm(dir, { recursive: true, force: true });
 }, 60_000);
 beforeEach(async () => {
   page = await browser.newPage({ baseURL: dash.url });
@@ -69,6 +70,29 @@ describe('dashboard UI', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
+  });
+
+  it('shows the code of each suspect line and the diff of each fix', async () => {
+    await page.goto(`/#/cases/${full.id}`);
+    const code = page.getByTestId('suspect-code').first();
+    await expect.poll(() => code.textContent()).toBe(CHECKOUT_LINE_17.trim());
+    const diff = page.getByTestId('patch-diff');
+    expect(await diff.locator('.add').textContent()).toContain('item.qty, 0)');
+    expect(await diff.locator('.del').count()).toBe(1);
+    expect(errors).toEqual([]);
+  });
+
+  it('project checks list each guard finding with its code; secrets show no code', async () => {
+    await page.goto('/#/checks');
+    const rows = page.getByTestId('finding');
+    await expect.poll(() => rows.count()).toBe(2);
+    expect(await rows.nth(0).textContent()).toContain('src/gen.ts:4');
+    expect(await rows.nth(0).locator('.hit').textContent()).toContain('Math.random()');
+    expect(await rows.nth(1).locator('pre').count()).toBe(0);
+    expect(
+      await page.getByRole('link', { name: 'Project checks' }).getAttribute('aria-current'),
+    ).toBe('page');
+    expect(errors).toEqual([]);
   });
 
   it('shows one strip per run; play advances the strip', async () => {

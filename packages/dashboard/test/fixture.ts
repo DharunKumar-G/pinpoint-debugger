@@ -1,4 +1,4 @@
-import { mkdtemp } from 'node:fs/promises';
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -9,6 +9,7 @@ import {
   type RunRecord,
   seededRng,
   type Trace,
+  writeJson,
 } from '@pinpoint/core';
 
 export const SIGNATURE: FailureSignature = {
@@ -95,12 +96,39 @@ export const RRWEB_EVENTS = [
  * A `.pinpoint/` folder with two cases: `full` has every evidence file and an rrweb recording,
  * `bare` has only its trace.
  */
+/** Line 17 of the fixture project's checkout.ts, the top suspect. */
+export const CHECKOUT_LINE_17 =
+  '  const total = items.reduce((sum, item) => sum + item.price * item.qty);';
+export const DIFF = [
+  '--- a/demo/shopzero/src/checkout.ts',
+  '+++ b/demo/shopzero/src/checkout.ts',
+  '@@ -17 +17 @@',
+  '-  const total = items.reduce((sum, item) => sum + item.price * item.qty);',
+  '+  const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);',
+  '',
+].join('\n');
+
+/**
+ * A project folder holding the case store (`<project>/.pinpoint`), one source file the ranking
+ * points at, a guard report, and a file outside the project that a forged ranking points at.
+ */
 export async function fixtureRoot(): Promise<{
   root: string;
+  /** The temporary folder holding the project and the outside file; remove it to clean up. */
+  dir: string;
   full: CaseHandle;
   bare: CaseHandle;
 }> {
-  const root = await mkdtemp(join(tmpdir(), 'pinpoint-dashboard-'));
+  const dir = await mkdtemp(join(tmpdir(), 'pinpoint-dashboard-'));
+  const project = join(dir, 'app');
+  const root = join(project, '.pinpoint');
+  await mkdir(join(project, 'demo', 'shopzero', 'src'), { recursive: true });
+  const checkout = Array.from({ length: 20 }, (_, i) => `// line ${i + 1}`);
+  checkout[16] = CHECKOUT_LINE_17;
+  await writeFile(
+    join(project, 'demo', 'shopzero', 'src', 'checkout.ts'),
+    `${checkout.join('\n')}\n`,
+  );
   const store = openCaseStore(root, {
     clock: fixedClock(Date.parse('2026-12-04T10:00:00Z'), 60_000),
     rng: seededRng(3),
@@ -121,7 +149,41 @@ export async function fixtureRoot(): Promise<{
       score: 0.745,
       reasons: ['on the crash stack (frame 1: checkout)', 'crash line (frame 1)'],
     },
+    { file: '../outside.ts', line: 1, score: 0.5, reasons: ['forged'] },
   ]);
+  await writeFile(join(dir, 'outside.ts'), 'secret outside the project\n');
+  await writeJson(join(root, 'guard-report.json'), {
+    paths: ['src'],
+    guards: ['crypto', 'secret'],
+    findings: [
+      {
+        id: 'crypto:math-random-token:src/gen.ts:4',
+        guard: 'crypto',
+        file: 'src/gen.ts',
+        line: 4,
+        severity: 'high',
+        message: 'Math.random() is predictable',
+        proof: { rule: 'math-random-token' },
+      },
+      {
+        id: 'secret:src/config.ts:2',
+        guard: 'secret',
+        file: 'src/config.ts',
+        line: 2,
+        severity: 'medium',
+        message: 'a key in the source',
+      },
+    ],
+    snippets: {
+      'crypto:math-random-token:src/gen.ts:4': {
+        start: 3,
+        lines: [
+          '  for (let i = 0; i < size; i++) {',
+          '    const randomIndex = Math.floor(Math.random() * n);',
+        ],
+      },
+    },
+  });
   await full.write('predicates.json', [
     {
       stepRoute: 'PATCH /api/cart/{id}/items/{id}',
@@ -138,7 +200,7 @@ export async function fixtureRoot(): Promise<{
   await full.write('findings.json', []);
   await full.write('patches/pabc12345.json', {
     id: 'pabc12345',
-    diff: '--- a/x\n+++ b/x\n',
+    diff: DIFF,
     origin: 'single',
   });
   await full.write('patches/pabc12345.gates.json', {
@@ -151,5 +213,5 @@ export async function fixtureRoot(): Promise<{
   });
   await full.write('rrweb.json', { events: RRWEB_EVENTS });
   await full.setStatus('localized');
-  return { root, full, bare };
+  return { root, dir, full, bare };
 }

@@ -134,6 +134,22 @@ export const FindingSchema = z.object({
   proof: z.record(z.string(), z.unknown()).optional(),
 });
 
+/**
+ * `.pinpoint/guard-report.json`, written by `pinpoint guard` for the dashboard: the findings and,
+ * per finding id, the lines around it (`start` is the first line's number). Secret findings carry
+ * no lines, so the report never copies a secret.
+ */
+export const GuardReportSchema = z.object({
+  paths: z.array(z.string()),
+  guards: z.array(z.string()),
+  findings: z.array(FindingSchema),
+  snippets: z.record(
+    z.string(),
+    z.object({ start: z.number().int().positive(), lines: z.array(z.string()) }),
+  ),
+});
+export type GuardReport = z.infer<typeof GuardReportSchema>;
+
 export const MinimalRecipeSchema = z.object({
   stepIds: z.array(z.string()),
   steps: z.array(StepSchema),

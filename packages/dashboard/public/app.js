@@ -1,4 +1,4 @@
-// Pinpoint dashboard: a case list and a case view, from the read-only JSON API. Everything from a
+// Pinpoint dashboard: case list, case view and project checks, from the read-only JSON API. Everything from a
 // case is set as text (never as HTML), since traces hold whatever the app under test sent.
 
 const listEl = document.getElementById('case-list');
@@ -302,9 +302,42 @@ function recipe(detail) {
   );
 }
 
+/** Lines shown per tie group before the rest fold away. */
+const TIE_SHOWN = 3;
+
+/** Consecutive ranked lines with the same score and the same reasons, which Pinpoint cannot order. */
+function tieGroups(ranked) {
+  const groups = [];
+  ranked.forEach((line, i) => {
+    const key = `${line.score.toFixed(6)}|${line.reasons.join('|')}`;
+    const last = groups.at(-1);
+    if (last && last.key === key) last.lines.push(line);
+    else groups.push({ key, first: i + 1, lines: [line] });
+  });
+  return groups;
+}
+
+function suspectLine(line, code) {
+  const text = code[`${line.file}:${line.line}`];
+  return h(
+    'div',
+    { class: 'suspect', 'data-testid': 'suspect' },
+    h(
+      'p',
+      { class: 'suspect-where' },
+      h('code', {}, `${line.file}:${line.line}`),
+      line.fn ? h('span', { class: 'fn' }, ` in ${line.fn}`) : '',
+    ),
+    text === undefined
+      ? null
+      : h('pre', { class: 'src', 'data-testid': 'suspect-code' }, text.trim()),
+  );
+}
+
 function suspects(detail) {
-  const ranked = detail.ranked ?? [];
+  const ranked = (detail.ranked ?? []).slice(0, 10);
   if (ranked.length === 0) return null;
+  const code = detail.code ?? {};
   return h(
     'section',
     { 'aria-labelledby': 'suspects-title' },
@@ -312,48 +345,46 @@ function suspects(detail) {
     h(
       'p',
       { class: 'lead' },
-      'Most suspicious first, from the replays’ line coverage and the crash stack.',
+      'Most suspicious first, from the replays’ line coverage and the crash stack. Lines with the same score and the same evidence are tied: Pinpoint cannot tell them apart.',
     ),
     h(
-      'table',
-      {},
-      h(
-        'thead',
-        {},
-        h(
-          'tr',
-          {},
-          h('th', { class: 'num' }, 'Rank'),
-          h('th', {}, 'Line'),
-          h('th', { class: 'num' }, 'Score'),
-          h('th', {}, 'Why'),
-        ),
-      ),
-      h(
-        'tbody',
-        {},
-        ...ranked
-          .slice(0, 10)
-          .map((line, i) =>
-            h(
-              'tr',
-              { 'data-testid': 'suspect' },
-              h('td', { class: 'num' }, String(i + 1)),
-              h(
-                'td',
-                {},
-                h('code', {}, `${line.file}:${line.line}`),
-                line.fn ? ` in ${line.fn}` : '',
-              ),
-              h('td', { class: 'num' }, line.score.toFixed(3)),
-              h(
-                'td',
-                {},
-                h('ul', { class: 'reasons' }, ...line.reasons.map((r) => h('li', {}, r))),
-              ),
-            ),
+      'ol',
+      { class: 'suspects' },
+      ...tieGroups(ranked).map((group) => {
+        const last = group.first + group.lines.length - 1;
+        const tied = group.lines.length > 1;
+        const shown = group.lines.slice(0, TIE_SHOWN);
+        const folded = group.lines.slice(TIE_SHOWN);
+        return h(
+          'li',
+          { class: `suspect-group${group.first === 1 ? ' top' : ''}` },
+          h(
+            'div',
+            { class: 'rank' },
+            h('span', { class: 'rank-no' }, tied ? `${group.first}–${last}` : String(group.first)),
+            h('span', { class: 'score' }, `score ${group.lines[0].score.toFixed(3)}`),
+            tied ? h('span', { class: 'tie' }, `${group.lines.length} lines tied`) : null,
           ),
-      ),
+          h(
+            'div',
+            { class: 'evidence' },
+            ...shown.map((line) => suspectLine(line, code)),
+            folded.length
+              ? h(
+                  'details',
+                  { class: 'more' },
+                  h(
+                    'summary',
+                    {},
+                    `Show ${folded.length} more tied line${folded.length === 1 ? '' : 's'}`,
+                  ),
+                  ...folded.map((line) => suspectLine(line, code)),
+                )
+              : null,
+            h('ul', { class: 'reasons' }, ...group.lines[0].reasons.map((r) => h('li', {}, r))),
+          ),
+        );
+      }),
     ),
   );
 }
@@ -419,6 +450,27 @@ function values(detail) {
   );
 }
 
+/** A unified diff, line by line, each marked as file header, hunk, added, removed or context. */
+function diffView(diff) {
+  const lines = diff.split('\n');
+  if (lines.at(-1) === '') lines.pop();
+  const kind = (line) =>
+    line.startsWith('+++') || line.startsWith('---')
+      ? 'file'
+      : line.startsWith('@@')
+        ? 'hunk'
+        : line.startsWith('+')
+          ? 'add'
+          : line.startsWith('-')
+            ? 'del'
+            : 'ctx';
+  return h(
+    'pre',
+    { class: 'diff', 'data-testid': 'patch-diff' },
+    ...lines.map((line) => h('span', { class: kind(line) }, `${line}\n`)),
+  );
+}
+
 function fixes(detail) {
   if (detail.patches.length === 0) return null;
   return h(
@@ -450,6 +502,16 @@ function fixes(detail) {
                 ),
               ),
             )
+          : null,
+        patch.diff
+          ? report?.allGreen
+            ? h('div', { class: 'patch-body' }, h('h4', {}, 'The change'), diffView(patch.diff))
+            : h(
+                'details',
+                { class: 'patch-body' },
+                h('summary', {}, 'Show the change'),
+                diffView(patch.diff),
+              )
           : null,
       ),
     ),
@@ -566,6 +628,118 @@ async function showCase(id) {
   viewEl.focus({ preventScroll: true });
 }
 
+// Project checks -------------------------------------------------------------------------------
+
+const checksLink = document.getElementById('checks-link');
+function markChecks(on) {
+  if (on) checksLink.setAttribute('aria-current', 'page');
+  else checksLink.removeAttribute('aria-current');
+}
+
+const SEVERITIES = ['high', 'medium', 'low'];
+const SEVERITY_TEXT = { high: 'High', medium: 'Medium', low: 'Low' };
+const GUARD_TEXT = {
+  package: 'package',
+  api: 'API',
+  redos: 'slow regex',
+  crypto: 'crypto',
+  secret: 'secret',
+};
+
+function findingCard(finding, snippet) {
+  return h(
+    'article',
+    { class: `finding sev-${finding.severity}`, 'data-testid': 'finding' },
+    h(
+      'p',
+      { class: 'finding-head' },
+      h('span', { class: 'sev-pill' }, SEVERITY_TEXT[finding.severity] ?? finding.severity),
+      h('span', { class: 'guard-name' }, GUARD_TEXT[finding.guard] ?? finding.guard),
+      h('code', {}, `${finding.file}:${finding.line}`),
+    ),
+    h('p', { class: 'finding-message' }, finding.message),
+    snippet
+      ? h(
+          'pre',
+          { class: 'snippet' },
+          ...snippet.lines.map((text, i) => {
+            const no = snippet.start + i;
+            return h(
+              'span',
+              { class: no === finding.line ? 'hit' : 'near' },
+              h('span', { class: 'no', 'aria-hidden': 'true' }, String(no).padStart(4)),
+              ` ${text}\n`,
+            );
+          }),
+        )
+      : finding.guard === 'secret'
+        ? h('p', { class: 'withheld' }, 'Code not shown: it holds the secret.')
+        : null,
+  );
+}
+
+async function showChecks() {
+  stopCurrent();
+  markCurrent(undefined);
+  markChecks(true);
+  let report;
+  try {
+    report = await getJson('/api/checks');
+  } catch {
+    viewEl.replaceChildren(
+      h('header', { class: 'failure' }, h('h1', {}, 'Project checks')),
+      h(
+        'p',
+        { class: 'empty' },
+        'No checks yet. Run ',
+        h('code', {}, 'pinpoint guard src'),
+        ' in this project, then reload this page.',
+      ),
+    );
+    return;
+  }
+  if (location.hash !== '#/checks') return;
+  const counts = Object.fromEntries(
+    SEVERITIES.map((s) => [s, report.findings.filter((f) => f.severity === s).length]),
+  );
+  const sections = SEVERITIES.filter((s) => counts[s] > 0).map((s) =>
+    h(
+      'section',
+      { 'aria-labelledby': `sev-${s}-title` },
+      h('h2', { id: `sev-${s}-title` }, `${SEVERITY_TEXT[s]} (${counts[s]})`),
+      ...report.findings
+        .filter((f) => f.severity === s)
+        .map((f) => findingCard(f, report.snippets[f.id])),
+    ),
+  );
+  viewEl.replaceChildren(
+    h(
+      'header',
+      { class: 'failure' },
+      h('p', { class: 'failure-type' }, h('span', { class: 'type-pill checks' }, 'Guards')),
+      h('h1', {}, 'Project checks'),
+      h(
+        'p',
+        { class: 'lead' },
+        `Mistakes AI-written code often makes, found by `,
+        h('code', {}, `pinpoint guard ${report.paths.join(' ')}`),
+        ` (${report.guards.map((g) => GUARD_TEXT[g] ?? g).join(', ')}). Run it again to refresh.`,
+      ),
+      h(
+        'dl',
+        { class: 'facts' },
+        ...SEVERITIES.map((s) =>
+          h('div', {}, h('dt', {}, SEVERITY_TEXT[s]), h('dd', {}, counts[s])),
+        ),
+      ),
+    ),
+    ...(sections.length
+      ? sections
+      : [h('p', { class: 'empty' }, 'No findings: every check passed on these files.')]),
+  );
+  viewEl.focus({ preventScroll: true });
+}
+
 function showHome() {
   stopCurrent();
   markCurrent(undefined);
@@ -574,7 +748,7 @@ function showHome() {
       ? h(
           'p',
           { class: 'empty' },
-          'No cases yet. Run your app in test mode with the Pinpoint recorder, reproduce the failure, and it appears here.',
+          'No cases yet. Run your app in test mode with the Pinpoint recorder, reproduce the failure, and it appears here. To check the code itself, run “pinpoint guard src” and open Project checks.',
         )
       : h(
           'p',
@@ -585,10 +759,20 @@ function showHome() {
 }
 
 async function route() {
+  if (location.hash === '#/checks') return showChecks();
+  markChecks(false);
   const match = /^#\/cases\/(.+)$/.exec(location.hash);
   if (match) await showCase(decodeURIComponent(match[1]));
   else if (cases.length) await showCase(cases[0].id);
-  else showHome();
+  else {
+    // A project with no recorded failures yet: its guard checks are the useful page.
+    const hasChecks = await fetch('/api/checks').then(
+      (res) => res.ok,
+      () => false,
+    );
+    if (hasChecks) location.replace('#/checks');
+    else showHome();
+  }
 }
 
 addEventListener('hashchange', route);

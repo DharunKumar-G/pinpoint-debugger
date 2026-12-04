@@ -12,6 +12,8 @@ export type DashboardOptions = {
   root: string;
   /** Default 4317; 0 picks a free port. */
   port?: number;
+  /** The project whose source lines are quoted (default: the parent of `root`). */
+  projectRoot?: string;
 };
 
 export type Dashboard = {
@@ -48,7 +50,7 @@ const CASE_ROUTE = /^\/api\/cases\/([^/]+)(\/rrweb)?$/;
  * API. Nothing else on disk is reachable, whatever the path says.
  */
 export async function startDashboard(opts: DashboardOptions): Promise<Dashboard> {
-  const api = caseApi(opts.root);
+  const api = caseApi(opts.root, opts.projectRoot);
   const files = staticFiles();
 
   async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
@@ -63,6 +65,7 @@ export async function startDashboard(opts: DashboardOptions): Promise<Dashboard>
       return;
     }
     if (path === '/api/cases') return json(res, await api.list());
+    if (path === '/api/checks') return json(res, await api.checks());
     const match = CASE_ROUTE.exec(path);
     if (match !== null) {
       let id: string;
