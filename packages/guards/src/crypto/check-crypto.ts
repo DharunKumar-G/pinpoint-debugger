@@ -140,7 +140,9 @@ function callRule(
     call.expression.name.text === 'random'
   ) {
     const sink = sinkName(ts, call);
-    return sink !== undefined && hasWord(sink, SECRET_WORDS) ? 'math-random-token' : undefined;
+    if (sink === undefined) return undefined;
+    if (hasWord(sink, SECRET_WORDS)) return 'math-random-token';
+    return reachesSecret(ts, call, sink) ? 'math-random-token' : undefined;
   }
   if (
     (callee === 'sign' || callee === 'verify') &&
@@ -205,6 +207,97 @@ function sinkName(ts: typeof TS, start: TS.Node): string | undefined {
     }
     return undefined;
   }
+}
+
+const IDENTIFIER = /^[A-Za-z_$][\w$]*$/;
+/** Array and collection methods that store their argument in the receiver. */
+const STORING_METHODS = new Set(['push', 'unshift', 'add', 'set', 'append']);
+
+/**
+ * Follows the variable a random value first lands in (`randomIndex`) through the enclosing
+ * function: declarations and assignments that use it (`generated += alphabet[randomIndex]`) and
+ * collections it is stored in (`digits.push(digit)`). True when the value reaches a secret-named
+ * variable, a secret-named call (`setPassword(generated)`) or the return of a secret-named
+ * function. A value that only picks a colour or an animation step reaches none of these.
+ */
+function reachesSecret(ts: typeof TS, call: TS.CallExpression, first: string): boolean {
+  if (!IDENTIFIER.test(first)) return false;
+  const scope = enclosingScope(ts, call);
+  const tainted = new Set([first]);
+  const mentions = (node: TS.Node | undefined): boolean => {
+    if (node === undefined) return false;
+    if (ts.isIdentifier(node) && tainted.has(node.text)) return true;
+    return ts.forEachChild(node, (child) => mentions(child) || undefined) === true;
+  };
+  for (let changed = true, rounds = 0; changed && rounds < 10; rounds += 1) {
+    changed = false;
+    const taint = (name: string) => {
+      if (!tainted.has(name)) {
+        tainted.add(name);
+        changed = true;
+      }
+    };
+    const visit = (node: TS.Node): void => {
+      if (
+        ts.isVariableDeclaration(node) &&
+        ts.isIdentifier(node.name) &&
+        mentions(node.initializer)
+      ) {
+        taint(node.name.text);
+      } else if (
+        ts.isBinaryExpression(node) &&
+        node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
+        node.operatorToken.kind <= ts.SyntaxKind.LastAssignment &&
+        ts.isIdentifier(node.left) &&
+        mentions(node.right)
+      ) {
+        taint(node.left.text);
+      } else if (
+        ts.isCallExpression(node) &&
+        ts.isPropertyAccessExpression(node.expression) &&
+        ts.isIdentifier(node.expression.expression) &&
+        STORING_METHODS.has(node.expression.name.text) &&
+        node.arguments.some((arg) => mentions(arg))
+      ) {
+        taint(node.expression.expression.text);
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(scope);
+  }
+  if ([...tainted].some((name) => hasWord(name, SECRET_WORDS))) return true;
+  let found = false;
+  const check = (node: TS.Node): void => {
+    if (found) return;
+    if (ts.isCallExpression(node) && node.arguments.some((arg) => mentions(arg))) {
+      const callee = calleeName(ts, node.expression);
+      if (callee !== undefined && hasWord(callee, SECRET_WORDS)) found = true;
+    }
+    const returned = ts.isReturnStatement(node)
+      ? node.expression
+      : ts.isArrowFunction(node) && !ts.isBlock(node.body)
+        ? node.body
+        : undefined;
+    if (returned !== undefined && mentions(returned)) {
+      const name = functionName(ts, ts.isArrowFunction(node) ? node.body : node);
+      if (name !== undefined && hasWord(name, SECRET_WORDS)) found = true;
+    }
+    ts.forEachChild(node, check);
+  };
+  check(scope);
+  return found;
+}
+
+/** The body of the nearest enclosing function, or the whole file. */
+function enclosingScope(ts: typeof TS, node: TS.Node): TS.Node {
+  let current: TS.Node | undefined = node.parent;
+  while (current !== undefined) {
+    if (ts.isFunctionLike(current) && 'body' in current && current.body !== undefined) {
+      return current.body as TS.Node;
+    }
+    current = current.parent;
+  }
+  return node.getSourceFile();
 }
 
 /** The name of the function that contains `node`, if it has one. */

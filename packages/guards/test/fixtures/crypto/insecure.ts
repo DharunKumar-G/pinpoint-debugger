@@ -44,3 +44,25 @@ export const agent = { rejectUnauthorized: false }; // expect: tls-verify-off
 export function insecureEverywhere(): void {
   process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'; // expect: tls-verify-off
 }
+
+// The random value reaches the secret through other variables (the pattern of a React password
+// generator): it is flagged where Math.random is called.
+const setPassword = (value: string): string => value;
+
+export function generatePass(size: number, alphabet: string): void {
+  let generated = '';
+  for (let i = 0; i < size; i++) {
+    const randomIndex = Math.floor(Math.random() * alphabet.length); // expect: math-random-token
+    generated += alphabet[randomIndex];
+  }
+  setPassword(generated);
+}
+
+export function makeCode(length: number): string {
+  const digits: string[] = [];
+  for (let i = 0; i < length; i++) {
+    const digit = Math.floor(Math.random() * 10); // expect: math-random-token
+    digits.push(String(digit));
+  }
+  return digits.join('');
+}

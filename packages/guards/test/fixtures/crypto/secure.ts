@@ -38,3 +38,16 @@ export function sign(payload: object): string {
 }
 
 export const agent = { rejectUnauthorized: true };
+
+export function pickColour(colours: string[]): string | undefined {
+  const colourIndex = Math.floor(Math.random() * colours.length);
+  const chosen = colours[colourIndex];
+  return chosen;
+}
+
+export function animate(setOffset: (n: number) => void): void {
+  const step = Math.random() * 4;
+  let offset = 0;
+  offset += step;
+  setOffset(offset);
+}

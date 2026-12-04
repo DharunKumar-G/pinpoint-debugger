@@ -26,7 +26,8 @@ export const CRYPTO_RULES: Record<
   },
   'math-random-token': {
     severity: 'high',
-    message: 'Math.random() is predictable; use crypto.randomBytes for tokens and secrets',
+    message:
+      'Math.random() is predictable; use crypto.randomBytes (Node) or crypto.getRandomValues (browser) for tokens, codes and passwords',
   },
   'rsa-key-size': {
     severity: 'high',
