@@ -14,7 +14,15 @@ const manifest = {
   main: './extension.cjs',
   repository: 'https://github.com/DharunKumar-G/pinpoint-debugger',
 };
-for (const key of ['displayName', 'description', 'version', 'engines', 'capabilities', 'activationEvents', 'contributes']) {
+for (const key of [
+  'displayName',
+  'description',
+  'version',
+  'engines',
+  'capabilities',
+  'activationEvents',
+  'contributes',
+]) {
   manifest[key] = source[key];
 }
 await writeFile(join(stage, 'package.json'), JSON.stringify(manifest, null, 2));
@@ -30,8 +38,23 @@ await build({
   format: 'cjs',
 });
 const filename = `../pinpoint-${source.version}.vsix`;
-execFileSync('npm', ['exec', '--yes', '--package=@vscode/vsce@4.1.1', '--', 'vsce', 'package', '--no-dependencies', '--skip-license', '--out', filename], {
-  cwd: stage,
-  shell: process.platform === 'win32',
-  stdio: 'inherit',
-});
+execFileSync(
+  'npm',
+  [
+    'exec',
+    '--yes',
+    '--package=@vscode/vsce@4.1.1',
+    '--',
+    'vsce',
+    'package',
+    '--no-dependencies',
+    '--skip-license',
+    '--out',
+    filename,
+  ],
+  {
+    cwd: stage,
+    shell: process.platform === 'win32',
+    stdio: 'inherit',
+  },
+);
