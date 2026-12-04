@@ -1,0 +1,90 @@
+{
+  "booking/double-cancel": {
+    "durationMs": 2135,
+    "keepsTrigger": true,
+    "replays": 57,
+    "requested": 150,
+    "stepsAfter": 4,
+    "stepsBefore": 72
+  },
+  "booking/empty-room-overlap": {
+    "durationMs": 1220,
+    "keepsTrigger": true,
+    "replays": 48,
+    "requested": 67,
+    "stepsAfter": 4,
+    "stepsBefore": 59
+  },
+  "booking/move-to-new-room": {
+    "durationMs": 1516,
+    "keepsTrigger": true,
+    "replays": 55,
+    "requested": 111,
+    "stepsAfter": 4,
+    "stepsBefore": 61
+  },
+  "notes/export-no-tags": {
+    "durationMs": 765,
+    "keepsTrigger": true,
+    "replays": 22,
+    "requested": 44,
+    "stepsAfter": 2,
+    "stepsBefore": 55
+  },
+  "notes/search-no-query": {
+    "durationMs": 855,
+    "keepsTrigger": true,
+    "replays": 16,
+    "requested": 40,
+    "stepsAfter": 1,
+    "stepsBefore": 70
+  },
+  "polls/results-no-votes": {
+    "durationMs": 814,
+    "keepsTrigger": true,
+    "replays": 24,
+    "requested": 58,
+    "stepsAfter": 2,
+    "stepsBefore": 47
+  },
+  "polls/vote-closed-poll": {
+    "durationMs": 2706,
+    "keepsTrigger": true,
+    "replays": 60,
+    "requested": 223,
+    "stepsAfter": 5,
+    "stepsBefore": 72
+  },
+  "shopzero/qty-zero-checkout": {
+    "durationMs": 1573,
+    "keepsTrigger": true,
+    "replays": 29,
+    "requested": 59,
+    "stepsAfter": 4,
+    "stepsBefore": 44
+  },
+  "tasks/bad-due-date": {
+    "durationMs": 1422,
+    "keepsTrigger": true,
+    "replays": 25,
+    "requested": 71,
+    "stepsAfter": 1,
+    "stepsBefore": 56
+  },
+  "tasks/page-size-zero": {
+    "durationMs": 592,
+    "keepsTrigger": true,
+    "replays": 18,
+    "requested": 28,
+    "stepsAfter": 2,
+    "stepsBefore": 53
+  },
+  "tasks/title-not-string": {
+    "durationMs": 973,
+    "keepsTrigger": true,
+    "replays": 23,
+    "requested": 47,
+    "stepsAfter": 2,
+    "stepsBefore": 64
+  }
+}

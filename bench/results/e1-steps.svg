@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="562" viewBox="0 0 760 562" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">E1: recorded steps and minimal recipe per bug</title>
+<desc id="chart-desc">Horizontal bars in steps for 11 items (booking/double-cancel, booking/empty-room-overlap, booking/move-to-new-room, notes/export-no-tags, notes/search-no-query, polls/results-no-votes, polls/vote-closed-poll, shopzero/qty-zero-checkout, tasks/bad-due-date, tasks/page-size-zero, tasks/title-not-string); series: recorded session, minimal recipe. The README next to this chart has the numbers as a table.</desc>
+<style>text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#191919}.title{font-size:15px;font-weight:600}.legend,.label{font-size:12px}.tick,.unit,.value{font-size:11px;fill:#5c5c5c}.grid{stroke:#e3e3e3;stroke-width:1}.axis{stroke:#9c9c9c;stroke-width:1}.s1{fill:#257de0}.s2{fill:#f47230}.s3{fill:#00b894}.s4{fill:#f2a600}.s5{fill:#ee7fac}.s6{fill:#008a17}.s7{fill:#6a4ce2}.s8{fill:#ec4647}@media (prefers-color-scheme: dark){text{fill:#efefef}.tick,.unit,.value{fill:#a8a8a8}.grid{stroke:#333}.axis{stroke:#6b6b6b}.s1{fill:#338ced}.s2{fill:#e76624}.s3{fill:#00a888}.s4{fill:#d28e05}.s5{fill:#e24d8b}.s6{fill:#0aac23}.s7{fill:#9887ef}.s8{fill:#eb6263}}</style>
+<clipPath id="plot"><rect class="clip" x="193" y="66" width="567" height="448"/></clipPath>
+<text class="title" x="0" y="20">E1: recorded steps and minimal recipe per bug</text>
+<path class="s1" d="M2 38h6a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2z"/>
+<text class="legend" x="15" y="47">recorded session</text>
+<path class="s2" d="M147.8 38h6a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2z"/>
+<text class="legend" x="160.8" y="47">minimal recipe</text>
+<line class="grid" x1="193" x2="193" y1="66" y2="510"/>
+<text class="tick" x="193" y="526" text-anchor="middle">0</text>
+<line class="grid" x1="295.2" x2="295.2" y1="66" y2="510"/>
+<text class="tick" x="295.2" y="526" text-anchor="middle">20</text>
+<line class="grid" x1="397.4" x2="397.4" y1="66" y2="510"/>
+<text class="tick" x="397.4" y="526" text-anchor="middle">40</text>
+<line class="grid" x1="499.6" x2="499.6" y1="66" y2="510"/>
+<text class="tick" x="499.6" y="526" text-anchor="middle">60</text>
+<line class="grid" x1="601.8" x2="601.8" y1="66" y2="510"/>
+<text class="tick" x="601.8" y="526" text-anchor="middle">80</text>
+<line class="grid" x1="704" x2="704" y1="66" y2="510"/>
+<text class="tick" x="704" y="526" text-anchor="middle">100</text>
+<line class="axis" x1="193" x2="193" y1="66" y2="510"/>
+<text class="unit" x="448.5" y="548" text-anchor="middle">steps</text>
+<text class="label" x="183" y="94" text-anchor="end">booking/double-cancel</text>
+<rect class="bar s1" x="189" y="77" width="371.9" height="12" rx="4" clip-path="url(#plot)"><title>booking/double-cancel, recorded session: 72 steps</title></rect>
+<text class="value" x="566.9" y="87">72</text>
+<rect class="bar s2" x="189" y="91" width="24.4" height="12" rx="4" clip-path="url(#plot)"><title>booking/double-cancel, minimal recipe: 4 steps</title></rect>
+<text class="value" x="219.4" y="101">4</text>
+<text class="label" x="183" y="134" text-anchor="end">booking/empty-room-overlap</text>
+<rect class="bar s1" x="189" y="117" width="305.5" height="12" rx="4" clip-path="url(#plot)"><title>booking/empty-room-overlap, recorded session: 59 steps</title></rect>
+<text class="value" x="500.5" y="127">59</text>
+<rect class="bar s2" x="189" y="131" width="24.4" height="12" rx="4" clip-path="url(#plot)"><title>booking/empty-room-overlap, minimal recipe: 4 steps</title></rect>
+<text class="value" x="219.4" y="141">4</text>
+<text class="label" x="183" y="174" text-anchor="end">booking/move-to-new-room</text>
+<rect class="bar s1" x="189" y="157" width="315.7" height="12" rx="4" clip-path="url(#plot)"><title>booking/move-to-new-room, recorded session: 61 steps</title></rect>
+<text class="value" x="510.7" y="167">61</text>
+<rect class="bar s2" x="189" y="171" width="24.4" height="12" rx="4" clip-path="url(#plot)"><title>booking/move-to-new-room, minimal recipe: 4 steps</title></rect>
+<text class="value" x="219.4" y="181">4</text>
+<text class="label" x="183" y="214" text-anchor="end">notes/export-no-tags</text>
+<rect class="bar s1" x="189" y="197" width="285.1" height="12" rx="4" clip-path="url(#plot)"><title>notes/export-no-tags, recorded session: 55 steps</title></rect>
+<text class="value" x="480.1" y="207">55</text>
+<rect class="bar s2" x="189" y="211" width="14.2" height="12" rx="4" clip-path="url(#plot)"><title>notes/export-no-tags, minimal recipe: 2 steps</title></rect>
+<text class="value" x="209.2" y="221">2</text>
+<text class="label" x="183" y="254" text-anchor="end">notes/search-no-query</text>
+<rect class="bar s1" x="189" y="237" width="361.7" height="12" rx="4" clip-path="url(#plot)"><title>notes/search-no-query, recorded session: 70 steps</title></rect>
+<text class="value" x="556.7" y="247">70</text>
+<rect class="bar s2" x="189" y="251" width="9.1" height="12" rx="4" clip-path="url(#plot)"><title>notes/search-no-query, minimal recipe: 1 steps</title></rect>
+<text class="value" x="204.1" y="261">1</text>
+<text class="label" x="183" y="294" text-anchor="end">polls/results-no-votes</text>
+<rect class="bar s1" x="189" y="277" width="244.2" height="12" rx="4" clip-path="url(#plot)"><title>polls/results-no-votes, recorded session: 47 steps</title></rect>
+<text class="value" x="439.2" y="287">47</text>
+<rect class="bar s2" x="189" y="291" width="14.2" height="12" rx="4" clip-path="url(#plot)"><title>polls/results-no-votes, minimal recipe: 2 steps</title></rect>
+<text class="value" x="209.2" y="301">2</text>
+<text class="label" x="183" y="334" text-anchor="end">polls/vote-closed-poll</text>
+<rect class="bar s1" x="189" y="317" width="371.9" height="12" rx="4" clip-path="url(#plot)"><title>polls/vote-closed-poll, recorded session: 72 steps</title></rect>
+<text class="value" x="566.9" y="327">72</text>
+<rect class="bar s2" x="189" y="331" width="29.6" height="12" rx="4" clip-path="url(#plot)"><title>polls/vote-closed-poll, minimal recipe: 5 steps</title></rect>
+<text class="value" x="224.6" y="341">5</text>
+<text class="label" x="183" y="374" text-anchor="end">shopzero/qty-zero-checkout</text>
+<rect class="bar s1" x="189" y="357" width="228.8" height="12" rx="4" clip-path="url(#plot)"><title>shopzero/qty-zero-checkout, recorded session: 44 steps</title></rect>
+<text class="value" x="423.8" y="367">44</text>
+<rect class="bar s2" x="189" y="371" width="24.4" height="12" rx="4" clip-path="url(#plot)"><title>shopzero/qty-zero-checkout, minimal recipe: 4 steps</title></rect>
+<text class="value" x="219.4" y="381">4</text>
+<text class="label" x="183" y="414" text-anchor="end">tasks/bad-due-date</text>
+<rect class="bar s1" x="189" y="397" width="290.2" height="12" rx="4" clip-path="url(#plot)"><title>tasks/bad-due-date, recorded session: 56 steps</title></rect>
+<text class="value" x="485.2" y="407">56</text>
+<rect class="bar s2" x="189" y="411" width="9.1" height="12" rx="4" clip-path="url(#plot)"><title>tasks/bad-due-date, minimal recipe: 1 steps</title></rect>
+<text class="value" x="204.1" y="421">1</text>
+<text class="label" x="183" y="454" text-anchor="end">tasks/page-size-zero</text>
+<rect class="bar s1" x="189" y="437" width="274.8" height="12" rx="4" clip-path="url(#plot)"><title>tasks/page-size-zero, recorded session: 53 steps</title></rect>
+<text class="value" x="469.8" y="447">53</text>
+<rect class="bar s2" x="189" y="451" width="14.2" height="12" rx="4" clip-path="url(#plot)"><title>tasks/page-size-zero, minimal recipe: 2 steps</title></rect>
+<text class="value" x="209.2" y="461">2</text>
+<text class="label" x="183" y="494" text-anchor="end">tasks/title-not-string</text>
+<rect class="bar s1" x="189" y="477" width="331" height="12" rx="4" clip-path="url(#plot)"><title>tasks/title-not-string, recorded session: 64 steps</title></rect>
+<text class="value" x="526" y="487">64</text>
+<rect class="bar s2" x="189" y="491" width="14.2" height="12" rx="4" clip-path="url(#plot)"><title>tasks/title-not-string, minimal recipe: 2 steps</title></rect>
+<text class="value" x="209.2" y="501">2</text>
+</svg>

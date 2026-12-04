@@ -32,7 +32,7 @@ afterAll(async () => {
   await browser?.close();
   await app?.close();
   await rm(dir, { recursive: true, force: true, maxRetries: 3 });
-});
+}, 60_000);
 
 describe('rrweb capture', () => {
   it('serves the rrweb browser bundle in test mode', async () => {

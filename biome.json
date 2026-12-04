@@ -13,6 +13,7 @@
       "!e2e/cassettes",
       "!**/__snapshots__",
       "!bench/parity/**/vectors.json",
+      "!bench/results",
       "!third_party",
       "!.pinpoint",
       "!**/*.md",

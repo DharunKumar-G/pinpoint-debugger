@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="386" viewBox="0 0 760 386" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">E1: replays needed to shrink each bug</title>
+<desc id="chart-desc">Horizontal bars in replays for 11 items (booking/double-cancel, booking/empty-room-overlap, booking/move-to-new-room, notes/export-no-tags, notes/search-no-query, polls/results-no-votes, polls/vote-closed-poll, shopzero/qty-zero-checkout, tasks/bad-due-date, tasks/page-size-zero, tasks/title-not-string); series: replays. The README next to this chart has the numbers as a table.</desc>
+<style>text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#191919}.title{font-size:15px;font-weight:600}.legend,.label{font-size:12px}.tick,.unit,.value{font-size:11px;fill:#5c5c5c}.grid{stroke:#e3e3e3;stroke-width:1}.axis{stroke:#9c9c9c;stroke-width:1}.s1{fill:#257de0}.s2{fill:#f47230}.s3{fill:#00b894}.s4{fill:#f2a600}.s5{fill:#ee7fac}.s6{fill:#008a17}.s7{fill:#6a4ce2}.s8{fill:#ec4647}@media (prefers-color-scheme: dark){text{fill:#efefef}.tick,.unit,.value{fill:#a8a8a8}.grid{stroke:#333}.axis{stroke:#6b6b6b}.s1{fill:#338ced}.s2{fill:#e76624}.s3{fill:#00a888}.s4{fill:#d28e05}.s5{fill:#e24d8b}.s6{fill:#0aac23}.s7{fill:#9887ef}.s8{fill:#eb6263}}</style>
+<clipPath id="plot"><rect class="clip" x="193" y="44" width="567" height="294"/></clipPath>
+<text class="title" x="0" y="20">E1: replays needed to shrink each bug</text>
+<line class="grid" x1="193" x2="193" y1="44" y2="334"/>
+<text class="tick" x="193" y="350" text-anchor="middle">0</text>
+<line class="grid" x1="295.2" x2="295.2" y1="44" y2="334"/>
+<text class="tick" x="295.2" y="350" text-anchor="middle">20</text>
+<line class="grid" x1="397.4" x2="397.4" y1="44" y2="334"/>
+<text class="tick" x="397.4" y="350" text-anchor="middle">40</text>
+<line class="grid" x1="499.6" x2="499.6" y1="44" y2="334"/>
+<text class="tick" x="499.6" y="350" text-anchor="middle">60</text>
+<line class="grid" x1="601.8" x2="601.8" y1="44" y2="334"/>
+<text class="tick" x="601.8" y="350" text-anchor="middle">80</text>
+<line class="grid" x1="704" x2="704" y1="44" y2="334"/>
+<text class="tick" x="704" y="350" text-anchor="middle">100</text>
+<line class="axis" x1="193" x2="193" y1="44" y2="334"/>
+<text class="unit" x="448.5" y="372" text-anchor="middle">replays</text>
+<text class="label" x="183" y="65" text-anchor="end">booking/double-cancel</text>
+<rect class="bar s1" x="189" y="55" width="295.3" height="12" rx="4" clip-path="url(#plot)"><title>booking/double-cancel, replays: 57 replays</title></rect>
+<text class="value" x="490.3" y="65">57</text>
+<text class="label" x="183" y="91" text-anchor="end">booking/empty-room-overlap</text>
+<rect class="bar s1" x="189" y="81" width="249.3" height="12" rx="4" clip-path="url(#plot)"><title>booking/empty-room-overlap, replays: 48 replays</title></rect>
+<text class="value" x="444.3" y="91">48</text>
+<text class="label" x="183" y="117" text-anchor="end">booking/move-to-new-room</text>
+<rect class="bar s1" x="189" y="107" width="285.1" height="12" rx="4" clip-path="url(#plot)"><title>booking/move-to-new-room, replays: 55 replays</title></rect>
+<text class="value" x="480.1" y="117">55</text>
+<text class="label" x="183" y="143" text-anchor="end">notes/export-no-tags</text>
+<rect class="bar s1" x="189" y="133" width="116.4" height="12" rx="4" clip-path="url(#plot)"><title>notes/export-no-tags, replays: 22 replays</title></rect>
+<text class="value" x="311.4" y="143">22</text>
+<text class="label" x="183" y="169" text-anchor="end">notes/search-no-query</text>
+<rect class="bar s1" x="189" y="159" width="85.8" height="12" rx="4" clip-path="url(#plot)"><title>notes/search-no-query, replays: 16 replays</title></rect>
+<text class="value" x="280.8" y="169">16</text>
+<text class="label" x="183" y="195" text-anchor="end">polls/results-no-votes</text>
+<rect class="bar s1" x="189" y="185" width="126.6" height="12" rx="4" clip-path="url(#plot)"><title>polls/results-no-votes, replays: 24 replays</title></rect>
+<text class="value" x="321.6" y="195">24</text>
+<text class="label" x="183" y="221" text-anchor="end">polls/vote-closed-poll</text>
+<rect class="bar s1" x="189" y="211" width="310.6" height="12" rx="4" clip-path="url(#plot)"><title>polls/vote-closed-poll, replays: 60 replays</title></rect>
+<text class="value" x="505.6" y="221">60</text>
+<text class="label" x="183" y="247" text-anchor="end">shopzero/qty-zero-checkout</text>
+<rect class="bar s1" x="189" y="237" width="152.2" height="12" rx="4" clip-path="url(#plot)"><title>shopzero/qty-zero-checkout, replays: 29 replays</title></rect>
+<text class="value" x="347.2" y="247">29</text>
+<text class="label" x="183" y="273" text-anchor="end">tasks/bad-due-date</text>
+<rect class="bar s1" x="189" y="263" width="131.8" height="12" rx="4" clip-path="url(#plot)"><title>tasks/bad-due-date, replays: 25 replays</title></rect>
+<text class="value" x="326.8" y="273">25</text>
+<text class="label" x="183" y="299" text-anchor="end">tasks/page-size-zero</text>
+<rect class="bar s1" x="189" y="289" width="96" height="12" rx="4" clip-path="url(#plot)"><title>tasks/page-size-zero, replays: 18 replays</title></rect>
+<text class="value" x="291" y="299">18</text>
+<text class="label" x="183" y="325" text-anchor="end">tasks/title-not-string</text>
+<rect class="bar s1" x="189" y="315" width="121.5" height="12" rx="4" clip-path="url(#plot)"><title>tasks/title-not-string, replays: 23 replays</title></rect>
+<text class="value" x="316.5" y="325">23</text>
+</svg>

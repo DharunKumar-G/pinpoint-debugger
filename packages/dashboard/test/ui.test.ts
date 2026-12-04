@@ -22,7 +22,7 @@ afterAll(async () => {
   await browser?.close();
   await dash?.close();
   await rm(root, { recursive: true, force: true });
-});
+}, 60_000);
 beforeEach(async () => {
   page = await browser.newPage({ baseURL: dash.url });
   errors.length = 0;
