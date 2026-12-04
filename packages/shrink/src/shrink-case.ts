@@ -9,10 +9,12 @@ import {
   systemClock,
   type Trace,
   TraceSchema,
+  type Verdict,
 } from '@pinpoint/core';
 import { type CoverageProbe, makeTester, type Target, type Tester } from '@pinpoint/replay';
 import { ddmin } from './ddmin';
 import { violatesDeps } from './dependency';
+import { hdd, pageGroups } from './page-groups';
 import { shrinkValues } from './shrink-values';
 
 export type ShrinkOptions = {
@@ -27,6 +29,11 @@ export type ShrinkOptions = {
   coverage?: CoverageProbe;
   /** Shrink the values in the minimal recipe's steps after ddmin (default true). */
   values?: boolean;
+  /**
+   * UI mode only: ddmin over whole page visits first, then over the steps left (hierarchical delta
+   * debugging; default true). Dropping a page's `goto` alone would leave its steps unresolvable.
+   */
+  groups?: boolean;
 };
 
 export type ShrinkResult = {
@@ -40,7 +47,7 @@ class BudgetSpent extends Error {}
 
 /**
  * Shrinks a case to a minimal recipe: reproduces the full trace, runs ddmin over its steps of one
- * kind (UI steps in 'ui' mode, HTTP steps in 'http' mode), then shrinks the values in the steps
+ * kind (UI steps in 'ui' mode, page visit first, then step by step; HTTP steps in 'http' mode), then shrinks the values in the steps
  * that are left (unless `values` is false). In HTTP mode, subsets that drop a step another step
  * depends on are skipped without a replay. Writes minimal.json and runs/<runId>.json into the
  * case folder.
@@ -74,7 +81,7 @@ export async function shrinkCase(
     let smallest: readonly string[] = all;
     let partial = false;
     try {
-      const { result } = await ddmin(all, async (subset) => {
+      const test = async (subset: readonly string[]): Promise<Verdict> => {
         if (subset.length === all.length) return 'FAIL'; // the full trace was just reproduced
         if (opts.budgetMs !== undefined && clock.now() - started > opts.budgetMs) {
           throw new BudgetSpent();
@@ -82,7 +89,11 @@ export async function shrinkCase(
         const subsetVerdict = await tester.test(subset);
         if (subsetVerdict === 'FAIL' && subset.length < smallest.length) smallest = subset;
         return subsetVerdict;
-      });
+      };
+      const { result } =
+        mode === 'ui' && (opts.groups ?? true)
+          ? await hdd(uiPageGroups(trace), test)
+          : await ddmin(all, test);
       smallest = result;
     } catch (error) {
       if (!(error instanceof BudgetSpent)) throw error;
@@ -120,6 +131,14 @@ export async function shrinkCase(
   } finally {
     await saveRuns(handle, tester);
   }
+}
+
+/** The trace's UI step ids, grouped by page visit (HTTP steps left out). */
+function uiPageGroups(trace: Trace): string[][] {
+  const ui = new Set(trace.steps.filter((step) => step.kind === 'ui').map((step) => step.id));
+  return pageGroups(trace.steps)
+    .map((group) => group.filter((id) => ui.has(id)))
+    .filter((group) => group.length > 0);
 }
 
 /** 'ui' when the trace has UI steps (unless the options say otherwise), else 'http'. */

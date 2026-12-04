@@ -149,14 +149,28 @@ entries:
         kind: third-party (research group)
         package: "pypi:picireny"
         language: Python (ANTLR grammars)
-        license: VERIFY
-        license_checked: false
+        license: BSD-3-Clause
+        license_checked: true
+        commit: fded72e5ba1af99f7d981e047c4b4175370bd674
+        version: "21.8"
         notes: Works on grammar-parsed text inputs; our trees are traces, not grammars.
-    decision: reference
-    decision_reason: Read for ideas. Implement page grouping ourselves on top of our ddmin port.
-    fallback: Plain ddmin without grouping.
-    status: candidate
-    spike_log: []
+    decision: reimplement
+    decision_reason: >-
+      picireny's HDD walks an ANTLR parse tree level by level and runs ddmin over the nodes of each level
+      (Python, grammar-driven). A UI trace has two fixed levels (page visits, then steps), so `hdd` in
+      packages/shrink is that loop over our ddmin port: ddmin over the groups, then ddmin over the steps of
+      the groups left. The license would allow a port, but no picireny code fits without its tree and
+      grammar layers.
+    fallback: Plain ddmin without grouping (`shrinkCase(..., { groups: false })`).
+    status: reimplemented
+    spike_log:
+      - date: 2026-12-04
+        tried: Read picireny's LICENSE.rst at master and its hdd level loop (no run; reference only)
+        command: curl -s https://api.github.com/repos/renatahodovan/picireny/license
+        result: >-
+          BSD-3-Clause (Hodovan and Kiss, based on Misherghi's 2007 code under identical terms). Its
+          inputs are ANTLR-parsed text, so a spike on our traces would need a trace grammar; reimplemented the
+          two-level case instead, tested against plain ddmin on the same oracle in page-groups.test.ts.
 
   - id: change-dd
     technique: Find the failure-inducing subset of code changes (AI-edit bisect)

@@ -115,10 +115,12 @@ package.json          "bench": "tsx bench/src/main.ts"; .github/workflows/ci.yml
 - Produces: `pageGroups(steps: readonly Step[]): string[][]` (a `goto` step opens a group; steps before the first `goto` form group 0; HTTP steps join the group of the UI step before them); `shrinkCase(..., { mode: 'ui', groups?: boolean })` (default true in UI mode): ddmin over groups first, then ddmin over the steps of the remaining groups.
 
 **Steps:**
-- [ ] Step 1: `/reuse-first hdd` (reference; registry status `reimplemented` with picireny's license read).
-- [ ] Step 2: failing tests `packages/shrink/test/page-groups.test.ts`: grouping on a 12-step trace with 3 gotos; with a fake UI tester whose FAIL needs steps from 2 of 6 pages, grouped shrinking reaches the same 1-minimal result as plain ddmin with fewer tests (assert both numbers); a dropped `goto` that leaves its page's steps orphaned is never tested (groups move as units in level 1).
-- [ ] Step 3: implement; `pnpm e2e --project spine` still shrinks the 60-action UI session to at most 5 steps, and its replay count goes down (record both numbers in the DONE note).
-- [ ] Step 4: `pnpm check`, commit `feat(shrink): page grouping for UI shrinking [P4.3]`.
+- [x] Step 1: `/reuse-first hdd` (reference; registry status `reimplemented` with picireny's license read).
+- [x] Step 2: failing tests `packages/shrink/test/page-groups.test.ts`: grouping on a 12-step trace with 3 gotos; with a fake UI tester whose FAIL needs steps from 2 of 6 pages, grouped shrinking reaches the same 1-minimal result as plain ddmin with fewer tests (assert both numbers); a dropped `goto` that leaves its page's steps orphaned is never tested (groups move as units in level 1).
+- [x] Step 3: implement; `pnpm e2e --project spine` still shrinks the 60-action UI session to at most 5 steps, and its replay count goes down (record both numbers in the DONE note).
+- [x] Step 4: `pnpm check`, commit `feat(shrink): page grouping for UI shrinking [P4.3]`.
+
+> DONE 2026-12-04: `hdd(groups, test)` (two-level ddmin, one shared verdict cache) and `pageGroups(steps)` in `packages/shrink/src/page-groups.ts`; `shrinkCase` uses them in UI mode unless `groups: false`. picireny is BSD-3-Clause but grammar-driven, so the registry records `reimplemented`. On the unit test's 6-page oracle, grouped shrinking takes 37 tests (10 UNRESOLVED) against plain ddmin's 67 (36 UNRESOLVED), with the same 1-minimal result. **Spine numbers:** the 60-action UI session shrinks to 4 steps in 30 replays both with and without grouping. ShopZero is a single-page app, so the session has one `goto`, one group, and level 2 is plain ddmin; the plan's "replay count goes down" cannot show on it. The multi-page zoo apps (Task 7) are where E1 can measure it.
 
 ### Task 4: Crash line and value predicates [P4.4]
 
