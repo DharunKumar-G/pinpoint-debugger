@@ -210,8 +210,10 @@ package.json          "bench": "tsx bench/src/main.ts"; .github/workflows/ci.yml
 **Produces:** `bench/src/experiments/e3.ts`: per bug, model (haiku, opus) and setting: `raw` (single shot; prompt = the app's source files plus the server log of the failing session, no case evidence), `single`, `best-of-n` (N = 4), `rsa` (N = 4, K = 2, T = 2): `{ allGreen: boolean, calls: number, firstGreenRound?: number }`. Uses `repairLadder`/`verifiedRsa` with the zoo app's config; cassette `bench/cassettes/e3.json`; recording stops at 200 calls in total (`E_CALL_BUDGET`).
 
 **Steps:**
-- [ ] Step 1: failing tests `bench/test/e3.test.ts` with a fake provider: the call budget stops recording; the raw prompt holds no case-file evidence and no `BUGS.md` line; results are sorted and deterministic.
-- [ ] Step 2: implement; record the cassette (the long step: haiku first, then opus); run in replay mode; commit `feat(bench): E3 repair from evidence vs raw context [P4.6]`.
+- [x] Step 1: failing tests `bench/test/e3.test.ts` with a fake provider: the call budget stops recording; the raw prompt holds no case-file evidence and no `BUGS.md` line; results are sorted and deterministic.
+- [x] Step 2: implement; record the cassette (the long step: haiku first, then opus); run in replay mode; commit `feat(bench): E3 repair from evidence vs raw context [P4.6]`.
+
+> DONE 2026-12-04: Offline replay of the release copies reproduced all 11 Haiku rows and 8 Opus rows, including polls/results-no-votes. Recording stopped when model credit ran out. The remaining two notes cases and polls/vote-closed-poll have no Opus results. With raw source plus server log, single evidence draft, best-of-n and RSA respectively, Haiku passed 8/11, 6/11, 7/11 and 8/11. Opus passed 5/8, 5/8, 6/8 and 7/8. Both models first passed tasks/page-size-zero in RSA round 1 after six calls. Fixed-mode branches are removed from release sources and recording has a 200-call budget.
 
 ### Task 11: E4 guards [P4.6, part 5]
 

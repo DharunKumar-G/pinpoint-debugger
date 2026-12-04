@@ -328,12 +328,15 @@ export function e3Charts(result: E3Result): Record<string, string> {
   const summary = e3Summary(result);
   return {
     'e3-green.svg': barChart({
-      title: `E3: crashes with an all-green fix, by setting and model (of ${Object.keys(result).length})`,
+      title: 'E3: crashes with an all-green fix, by setting and model',
       unit: 'bugs fixed',
-      series: (Object.keys(E3_MODELS) as E3Model[]).map((model) => ({
-        name: model === 'haiku' ? 'claude-haiku-5-5' : 'claude-opus-5-5',
-        values: SETTINGS.map((s) => ({ label: s, value: summary[model][s].green })),
-      })),
+      series: (Object.keys(E3_MODELS) as E3Model[]).map((model) => {
+        const count = summary[model].raw.ran;
+        return {
+          name: `${E3_MODELS[model].split(':')[1]} (${count} ${count === 1 ? 'case' : 'cases'})`,
+          values: SETTINGS.map((s) => ({ label: s, value: summary[model][s].green })),
+        };
+      }),
     }),
   };
 }

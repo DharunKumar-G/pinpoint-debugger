@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="282" viewBox="0 0 760 282" role="img" aria-labelledby="chart-title chart-desc">
-<title id="chart-title">E3: crashes with an all-green fix, by setting and model (of 11)</title>
-<desc id="chart-desc">Horizontal bars in bugs fixed for 4 items (raw, single, best-of-n, rsa); series: claude-haiku-5-5, claude-opus-5-5. The README next to this chart has the numbers as a table.</desc>
+<title id="chart-title">E3: crashes with an all-green fix, by setting and model</title>
+<desc id="chart-desc">Horizontal bars in bugs fixed for 4 items (raw, single, best-of-n, rsa); series: claude-haiku-5-5 (11 cases), claude-opus-5-5 (8 cases). The README next to this chart has the numbers as a table.</desc>
 <style>text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#191919}.title{font-size:15px;font-weight:600}.legend,.label{font-size:12px}.tick,.unit,.value{font-size:11px;fill:#5c5c5c}.grid{stroke:#e3e3e3;stroke-width:1}.axis{stroke:#9c9c9c;stroke-width:1}.s1{fill:#257de0}.s2{fill:#f47230}.s3{fill:#00b894}.s4{fill:#f2a600}.s5{fill:#ee7fac}.s6{fill:#008a17}.s7{fill:#6a4ce2}.s8{fill:#ec4647}@media (prefers-color-scheme: dark){text{fill:#efefef}.tick,.unit,.value{fill:#a8a8a8}.grid{stroke:#333}.axis{stroke:#6b6b6b}.s1{fill:#338ced}.s2{fill:#e76624}.s3{fill:#00a888}.s4{fill:#d28e05}.s5{fill:#e24d8b}.s6{fill:#0aac23}.s7{fill:#9887ef}.s8{fill:#eb6263}}</style>
 <clipPath id="plot"><rect class="clip" x="78" y="66" width="682" height="168"/></clipPath>
-<text class="title" x="0" y="20">E3: crashes with an all-green fix, by setting and model (of 11)</text>
+<text class="title" x="0" y="20">E3: crashes with an all-green fix, by setting and model</text>
 <path class="s1" d="M2 38h6a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2z"/>
-<text class="legend" x="15" y="47">claude-haiku-5-5</text>
-<path class="s2" d="M147.8 38h6a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2z"/>
-<text class="legend" x="160.8" y="47">claude-opus-5-5</text>
+<text class="legend" x="15" y="47">claude-haiku-5-5 (11 cases)</text>
+<path class="s2" d="M222.6 38h6a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2z"/>
+<text class="legend" x="235.6" y="47">claude-opus-5-5 (8 cases)</text>
 <line class="grid" x1="78" x2="78" y1="66" y2="230"/>
 <text class="tick" x="78" y="246" text-anchor="middle">0</text>
 <line class="grid" x1="203.2" x2="203.2" y1="66" y2="230"/>
@@ -23,23 +23,23 @@
 <line class="axis" x1="78" x2="78" y1="66" y2="230"/>
 <text class="unit" x="391" y="268" text-anchor="middle">bugs fixed</text>
 <text class="label" x="68" y="94" text-anchor="end">raw</text>
-<rect class="bar s1" x="74" y="77" width="504.8" height="12" rx="4" clip-path="url(#plot)"><title>raw, claude-haiku-5-5: 8 bugs fixed</title></rect>
+<rect class="bar s1" x="74" y="77" width="504.8" height="12" rx="4" clip-path="url(#plot)"><title>raw, claude-haiku-5-5 (11 cases): 8 bugs fixed</title></rect>
 <text class="value" x="584.8" y="87">8</text>
-<rect class="bar s2" x="74" y="91" width="317" height="12" rx="4" clip-path="url(#plot)"><title>raw, claude-opus-5-5: 5 bugs fixed</title></rect>
+<rect class="bar s2" x="74" y="91" width="317" height="12" rx="4" clip-path="url(#plot)"><title>raw, claude-opus-5-5 (8 cases): 5 bugs fixed</title></rect>
 <text class="value" x="397" y="101">5</text>
 <text class="label" x="68" y="134" text-anchor="end">single</text>
-<rect class="bar s1" x="74" y="117" width="379.6" height="12" rx="4" clip-path="url(#plot)"><title>single, claude-haiku-5-5: 6 bugs fixed</title></rect>
+<rect class="bar s1" x="74" y="117" width="379.6" height="12" rx="4" clip-path="url(#plot)"><title>single, claude-haiku-5-5 (11 cases): 6 bugs fixed</title></rect>
 <text class="value" x="459.6" y="127">6</text>
-<rect class="bar s2" x="74" y="131" width="317" height="12" rx="4" clip-path="url(#plot)"><title>single, claude-opus-5-5: 5 bugs fixed</title></rect>
+<rect class="bar s2" x="74" y="131" width="317" height="12" rx="4" clip-path="url(#plot)"><title>single, claude-opus-5-5 (8 cases): 5 bugs fixed</title></rect>
 <text class="value" x="397" y="141">5</text>
 <text class="label" x="68" y="174" text-anchor="end">best-of-n</text>
-<rect class="bar s1" x="74" y="157" width="442.2" height="12" rx="4" clip-path="url(#plot)"><title>best-of-n, claude-haiku-5-5: 7 bugs fixed</title></rect>
+<rect class="bar s1" x="74" y="157" width="442.2" height="12" rx="4" clip-path="url(#plot)"><title>best-of-n, claude-haiku-5-5 (11 cases): 7 bugs fixed</title></rect>
 <text class="value" x="522.2" y="167">7</text>
-<rect class="bar s2" x="74" y="171" width="379.6" height="12" rx="4" clip-path="url(#plot)"><title>best-of-n, claude-opus-5-5: 6 bugs fixed</title></rect>
+<rect class="bar s2" x="74" y="171" width="379.6" height="12" rx="4" clip-path="url(#plot)"><title>best-of-n, claude-opus-5-5 (8 cases): 6 bugs fixed</title></rect>
 <text class="value" x="459.6" y="181">6</text>
 <text class="label" x="68" y="214" text-anchor="end">rsa</text>
-<rect class="bar s1" x="74" y="197" width="504.8" height="12" rx="4" clip-path="url(#plot)"><title>rsa, claude-haiku-5-5: 8 bugs fixed</title></rect>
+<rect class="bar s1" x="74" y="197" width="504.8" height="12" rx="4" clip-path="url(#plot)"><title>rsa, claude-haiku-5-5 (11 cases): 8 bugs fixed</title></rect>
 <text class="value" x="584.8" y="207">8</text>
-<rect class="bar s2" x="74" y="211" width="442.2" height="12" rx="4" clip-path="url(#plot)"><title>rsa, claude-opus-5-5: 7 bugs fixed</title></rect>
+<rect class="bar s2" x="74" y="211" width="442.2" height="12" rx="4" clip-path="url(#plot)"><title>rsa, claude-opus-5-5 (8 cases): 7 bugs fixed</title></rect>
 <text class="value" x="522.2" y="221">7</text>
 </svg>

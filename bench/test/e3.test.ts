@@ -4,7 +4,14 @@ import { type GateReport, stableStringify } from '@pinpoint/core';
 import type { Candidate, GateFn, ModelProvider } from '@pinpoint/repair';
 import { describe, expect, it } from 'vitest';
 import { REPO_ROOT } from '../src/apps';
-import { budgeted, ladderCells, rawPrompt, runE3, serverLog } from '../src/experiments/e3';
+import {
+  budgeted,
+  e3Charts,
+  ladderCells,
+  rawPrompt,
+  runE3,
+  serverLog,
+} from '../src/experiments/e3';
 import { ZOO } from '../src/zoo';
 
 const BUG = ZOO.find((b) => b.app === 'polls' && b.bug === 'results-no-votes');
@@ -132,6 +139,14 @@ describe('E3 raw prompt', () => {
 });
 
 describe('E3 runs', () => {
+  it('labels each chart series with its own number of recorded cases', () => {
+    const failed = { allGreen: false, calls: 1 };
+    const cells = { raw: failed, single: failed, 'best-of-n': failed, rsa: failed };
+    const svg = e3Charts({ first: { haiku: cells, opus: cells }, second: { haiku: cells } });
+    expect(svg['e3-green.svg']).toContain('claude-haiku-5-5 (2 cases)');
+    expect(svg['e3-green.svg']).toContain('claude-opus-5-5 (1 case)');
+  });
+
   it('stops recording when the call budget is spent; that model is not run', async () => {
     const fake = fakeProvider();
     const budget = { left: 3 };

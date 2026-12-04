@@ -40,7 +40,7 @@ const E3: Experiment<E3Result> = {
   id: 'e3',
   title: 'E3: repair',
   about:
-    'Whether a model finds a fix that passes all eight gates, per crash, model (claude-haiku-5-5, claude-opus-5-5) and setting. raw: one call with the app’s source files and the server log of the failing session, no case evidence. single: one call with Pinpoint’s evidence (minimal recipe, ranked lines with code, values, findings). best-of-n: up to 4 more drafts. rsa: then Verified RSA (N = 4, K = 2, T = 2). The ladder stops at the first all-green patch, so a cell shows the calls it took. The apps are release copies without the fixed-mode branches (`bench/zoo-release`). Model replies replay from `bench/cassettes/e3.json`, gate reports from `bench/cassettes/e3-gates.json`; recording stops after 200 model calls.',
+    'Whether a model finds a fix that passes all eight gates, per crash, model (claude-haiku-5-5, claude-opus-5-5) and setting. raw: one call with the app’s source files and the server log of the failing session, no case evidence. single: one call with Pinpoint’s evidence (minimal recipe, ranked lines with code, values, findings). best-of-n: up to 4 more drafts. rsa: then Verified RSA (N = 4, K = 2, T = 2). The ladder stops at the first all-green patch, so a cell shows the calls it took. The apps are release copies without the fixed-mode branches (`bench/zoo-release`). Model replies replay from `bench/cassettes/e3.json`, gate reports from `bench/cassettes/e3-gates.json`; each recording run allows up to 200 model calls. Model credit ran out during recording. The denominator for each model counts only its completed cases.',
   table: e3Table,
   charts: e3Charts,
 };
