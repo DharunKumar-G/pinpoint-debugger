@@ -6,8 +6,10 @@ import {
   checkApis,
   checkPackages,
   checkRedos,
+  cryptoRules,
   loadPopularNpm,
   type RegistryClient,
+  scanSecrets,
 } from '@pinpoint/guards';
 import { firstLines } from './detail';
 import { isCodeFile } from './diff-rules';
@@ -56,6 +58,7 @@ const keyOf = (f: Finding) => `${f.guard}\u0000${f.file}\u0000${stableMessage(f.
 async function findings(files: string[], root: string, opts: GuardGateOptions): Promise<Finding[]> {
   if (files.length === 0) return [];
   const found = await checkRedos(files, root);
+  found.push(...(await cryptoRules(files, { root })), ...(await scanSecrets(files, { root })));
   const tsconfig = await firstExisting(root, ['tsconfig.base.json', 'tsconfig.json']);
   if (tsconfig !== undefined) found.push(...(await checkApis(files, { root, tsconfig })));
   if (opts.registry !== undefined && opts.clock !== undefined) {

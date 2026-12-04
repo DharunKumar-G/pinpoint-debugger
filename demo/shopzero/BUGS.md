@@ -11,7 +11,7 @@ The planted bugs, with where they live and how to fix them. Tests and people use
 | 3 | Hallucinated package import (fixture) | P2.5 | planted |
 | 4 | Hallucinated API call (fixture) | P2.5 | planted |
 | 5 | Orders IDOR: any user can read any order | P3.7 | planted |
-| 6 | Password-reset token from `Math.random` | P4.2 | placeholder |
+| 6 | Password-reset token from `Math.random` | P4.2 | planted |
 
 ## 1. Checkout crashes when every item has quantity 0
 
@@ -54,6 +54,15 @@ The planted bugs, with where they live and how to fix them. Tests and people use
 - **Expected finding:** the Explorer's cross-user check reports `GET /api/orders/{orderId}`: created as one user, readable by another with the same body.
 - **Fix:** answer 404 `ORDER_NOT_FOUND` unless `order.userId` is the caller (404 rather than 403, so ids do not leak). With `--fixed` the handler does exactly that.
 
-## 6. Later bugs
+## 6. Password-reset token from `Math.random`
+
+- **File:** `demo/shopzero/src/account.ts`
+- **Function:** `resetToken` (route `POST /api/password-reset`, which stores the token in the store's outbox; test mode shows it at `GET /__pinpoint/outbox`)
+- **Trigger:** none at run time: the reset answers 202 `{ "sent": true }` and the token never appears in a response. It is a static finding.
+- **Cause:** the token is `Math.random().toString(36).slice(2)`. `Math.random` is not a cryptographic generator (V8 uses xorshift128+), so an attacker who sees a few outputs can predict the next reset token and take over an account. The token is also short (at most about 11 base-36 characters).
+- **Expected finding:** guard `crypto`, rule `math-random-token`, `high`, on the `Math.random` line of `account.ts`; no other crypto or secret finding in `demo/shopzero/src`.
+- **Fix:** `randomBytes(32).toString('hex')` from `node:crypto` (64 hex characters). With `--fixed` the function does exactly that.
+
+## 7. Later bugs
 
 Added by the task in the table and documented here with its file, function, cause and fix when it lands.

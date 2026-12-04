@@ -29,7 +29,7 @@ const USAGE = [
   '  pinpoint shrink <caseId> --base-url <url> [--mode http|ui] [--repeats N] [--budget-ms N]',
   '  pinpoint export <caseId> [--kind http|playwright]',
   '  pinpoint localize <caseId> --base-url <url> [--mode http|ui] [--root <dir>]',
-  '  pinpoint guard [paths...] [--only package,api,redos]',
+  '  pinpoint guard [paths...] [--only package,api,redos,crypto,secret]',
   '  pinpoint serve --stdio',
   '  pinpoint explore --base-url <url> [--spec openapi.json] [--trace trace.json]... [--users users.json] [--skip-fuzz] [--schemathesis <cmd>] [--seed N] [--max-examples N]',
   '  pinpoint mcp [--base-url <url>]                MCP server over stdio for coding agents',

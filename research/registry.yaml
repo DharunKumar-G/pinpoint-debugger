@@ -648,21 +648,38 @@ entries:
         notes: Read for ideas; do not copy rule text unless the license allows.
     decision: reimplement
     decision_reason: About 10 AST rules over the TypeScript AST; easy to test on ShopZero fixtures.
-    status: candidate
-    spike_log: []
+    status: reimplemented
+    spike_log:
+      - date: 2026-12-04
+        tried: Eight rules on the typescript@6 AST (packages/guards/src/crypto); no Semgrep rule text copied
+        command: pnpm test packages/guards/test/crypto.test.ts
+        result: >-
+          rsa-key-size, weak-password-hash, weak-hash, ecb-mode, static-iv, math-random-token (Math.random flowing
+          into a variable, property, assignment or function whose name has a secret word), jwt-literal-secret and
+          tls-verify-off fire exactly on the marked lines of a fixture and never on its safe twin. ShopZero bug 6
+          (Math.random reset token in src/account.ts) is the only finding in demo/shopzero/src.
 
   - id: secrets-scan
     technique: Find hard-coded API keys and secrets
     used_by: [packages/guards, "Phase 4"]
     candidates:
       - name: secretlint
-        package: "npm:secretlint@14.1.0"
+        package: "npm:@secretlint/core@14.1.0"
         url: https://github.com/secretlint/secretlint
         license: MIT
         license_checked: true
     decision: use
-    status: candidate
-    spike_log: []
+    version: "@secretlint/core 14.1.0, @secretlint/types 14.1.0"
+    status: adopted
+    spike_log:
+      - date: 2026-12-04
+        tried: lintSource from @secretlint/core with presetRecommend from @secretlint/core/builtin on a source with an AWS example key pair, a GitHub token shape and an Anthropic key shape
+        command: node --import tsx third_party/_spikes/secrets-scan/spike.mts
+        result: >-
+          Finds the GitHub token and the Anthropic key with line and column; AWS's documented example keys
+          (AKIAIOSFODNN7EXAMPLE) are allow-listed by the rule, so tests build other shapes at run time. The
+          separate @secretlint/secretlint-rule-preset-recommend@13.1.0 is deprecated ("Built into secretlint v14");
+          the preset ships inside @secretlint/core. scanSecrets masks values itself (first 4 characters kept).
 
   - id: patch-validation
     technique: Validate LLM patches with reproduction and regression tests; choose among candidates

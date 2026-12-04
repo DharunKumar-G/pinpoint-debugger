@@ -3,6 +3,7 @@ import { HttpError } from './errors';
 
 export type CartItem = { productId: string; qty: number };
 export type Cart = { cartId: string; items: CartItem[] };
+export type MailedReset = { email: string; token: string };
 export type Order = {
   orderId: string;
   cartId: string;
@@ -11,11 +12,12 @@ export type Order = {
   userId?: string;
 };
 
-/** In-memory carts, orders and sessions. Ids come from counters (c1…, o1…, t1…). */
+/** In-memory carts, orders, sessions and mailed password resets. Ids come from counters (c1…, o1…, t1…). */
 export class Store {
   private readonly carts = new Map<string, Cart>();
   private readonly orders = new Map<string, Order>();
   private readonly sessions = new Map<string, string>();
+  private readonly mailed: MailedReset[] = [];
   private cartCount = 0;
   private orderCount = 0;
   private sessionCount = 0;
@@ -80,7 +82,17 @@ export class Store {
     return this.sessions.get(token);
   }
 
+  /** Keeps a password-reset mail (test mode shows them at GET /__pinpoint/outbox). */
+  mailReset(email: string, token: string): void {
+    this.mailed.push({ email, token });
+  }
+
+  outbox(): readonly MailedReset[] {
+    return this.mailed;
+  }
+
   reset(): void {
+    this.mailed.length = 0;
     this.carts.clear();
     this.orders.clear();
     this.sessions.clear();

@@ -163,4 +163,31 @@ describe('shopzero', () => {
     expect((await fetch(`${app.url}/api/orders/${orderId}`)).status).toBe(401);
     expect((await fetch(`${app.url}/api/orders/o99`, { headers: auth })).status).toBe(404);
   });
+  it('sends a password reset without answering the token, and keeps it in the test outbox', async () => {
+    const res = await fetch(
+      `${app.url}/api/password-reset`,
+      jsonInit('POST', { email: DEMO_EMAIL }),
+    );
+    expect(res.status).toBe(202);
+    expect(await res.json()).toEqual({ sent: true });
+    const unknown = await fetch(
+      `${app.url}/api/password-reset`,
+      jsonInit('POST', { email: 'nobody@shopzero.test' }),
+    );
+    expect(unknown.status).toBe(202);
+    const outbox = (await (await fetch(`${app.url}/__pinpoint/outbox`)).json()) as Json[];
+    expect(outbox).toHaveLength(1);
+    expect(outbox[0]?.email).toBe(DEMO_EMAIL);
+    expect(typeof outbox[0]?.token).toBe('string');
+    expect(String(outbox[0]?.token).length).toBeGreaterThan(0);
+    const missing = await fetch(`${app.url}/api/password-reset`, jsonInit('POST', {}));
+    expect(missing.status).toBe(400);
+    await fetch(`${app.url}/__pinpoint/reset`, { method: 'POST' });
+    expect(await (await fetch(`${app.url}/__pinpoint/outbox`)).json()).toEqual([]);
+  });
+
+  it('has no outbox outside test mode', async () => {
+    const live = await start({ testMode: false });
+    expect((await fetch(`${live.url}/__pinpoint/outbox`)).status).toBe(404);
+  });
 });

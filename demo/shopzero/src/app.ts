@@ -10,7 +10,8 @@ import express, {
   type Request,
   type RequestHandler,
 } from 'express';
-import { login } from './auth';
+import { resetToken } from './account';
+import { login, userByEmail } from './auth';
 import { listProducts } from './catalog';
 import { checkout } from './checkout';
 import { HttpError } from './errors';
@@ -51,6 +52,9 @@ export function createApp(opts: AppOptions): Express {
     app.post('/__pinpoint/reset', (_req, res) => {
       store.reset();
       res.status(204).end();
+    });
+    app.get('/__pinpoint/outbox', (_req, res) => {
+      res.json(store.outbox());
     });
     app.get('/api/slow', async (req, res) => {
       const ms = Number(req.query.ms ?? 0);
@@ -100,6 +104,13 @@ export function createApp(opts: AppOptions): Express {
     const body = bodyOf(req.body);
     const { userId } = login(body.email, body.password, { fixed });
     res.json({ userId, token: store.createSession(userId) });
+  });
+
+  app.post('/api/password-reset', (req, res) => {
+    const email = stringField(bodyOf(req.body).email);
+    const user = userByEmail(email);
+    if (user !== undefined) store.mailReset(email, resetToken({ fixed }));
+    res.status(202).json({ sent: true }); // the same answer either way, so emails do not leak
   });
 
   if (opts.testMode && opts.recorder) {

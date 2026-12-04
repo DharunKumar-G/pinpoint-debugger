@@ -74,3 +74,19 @@ describe('shopzero modes', () => {
     expect(await otherUsersOrder((await start({ fixed: true })).url)).toBe(404);
   });
 });
+
+describe('password reset tokens', () => {
+  async function resetToken(url: string): Promise<string> {
+    await send(url, 'POST', '/api/password-reset', { email: DEMO_EMAIL });
+    const outbox = (await (await fetch(`${url}/__pinpoint/outbox`)).json()) as { token: string }[];
+    return outbox[0]?.token ?? '';
+  }
+
+  it('makes a short base-36 token', async () => {
+    expect(await resetToken((await start()).url)).toMatch(/^[0-9a-z]{1,16}$/);
+  });
+
+  it('makes a 64-hex-character token when started with fixed: true', async () => {
+    expect(await resetToken((await start({ fixed: true })).url)).toMatch(/^[0-9a-f]{64}$/);
+  });
+});

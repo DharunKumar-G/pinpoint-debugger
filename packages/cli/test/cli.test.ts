@@ -167,8 +167,16 @@ describe('pinpoint CLI', () => {
     );
   }, 60_000);
 
+  it('guard --only crypto,secret prints the Math.random reset token', async () => {
+    const repo = { ...io, cwd: PROJECT_ROOT };
+    expect(await main(['guard', 'demo/shopzero/src', '--only', 'crypto,secret'], repo)).toBe(0);
+    expect(out().trim().split(String.fromCharCode(10))).toEqual([
+      expect.stringMatching(/^high\tcrypto\tdemo\/shopzero\/src\/account\.ts:[0-9]+\tMath\.random/),
+    ]);
+  }, 60_000);
+
   it('rejects an unknown --only value as a usage error', async () => {
-    expect(await main(['guard', 'src', '--only', 'redos,crypto'], io)).toBe(2);
+    expect(await main(['guard', 'src', '--only', 'redos,chaos'], io)).toBe(2);
     expect(err()).toContain('--only');
   });
 });

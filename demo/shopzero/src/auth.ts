@@ -30,3 +30,9 @@ export function login(
   }
   return { userId: user.userId };
 }
+
+/** The user with this email (any case), if there is one. */
+export function userByEmail(email: string): { userId: string } | undefined {
+  const user = USERS.find((candidate) => candidate.email === email.toLowerCase());
+  return user === undefined ? undefined : { userId: user.userId };
+}

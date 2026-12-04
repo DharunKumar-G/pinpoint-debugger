@@ -1,4 +1,6 @@
 export { checkApis } from './api/check-apis';
+export { cryptoRules } from './crypto/check-crypto';
+export { CRYPTO_RULES, type CryptoRuleId } from './crypto/rules';
 export { checkPackages, type PackageCheckInput } from './packages/check-packages';
 export {
   HALLUCINATION_PREFIXES,
@@ -15,4 +17,5 @@ export { analyzeRegex, type RegexAnalysis, type RegexAttack } from './regex/anal
 export { findRegexes, type RegexSite } from './regex/find';
 export { suggestRewrites, verifyRewrite } from './regex/rewrite';
 export { classifyCurve, type TimingCurve, timeRegex } from './regex/time';
+export { scanSecrets } from './secrets';
 export { loadTypeScript } from './ts-api';

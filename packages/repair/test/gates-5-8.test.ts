@@ -121,6 +121,22 @@ describe('gates 5 and 6', () => {
     await rm(dir, { recursive: true, force: true });
   });
 
+  it('gate 6: a patch that adds Math.random to a token fails', async () => {
+    for (const side of ['before', 'after'])
+      await mkdir(join(dir, side, 'src'), { recursive: true });
+    await writeFile(
+      join(dir, 'before', 'src', 't.ts'),
+      "import { randomBytes } from 'node:crypto';\nexport const resetToken = () => randomBytes(32).toString('hex');\n",
+    );
+    await writeFile(
+      join(dir, 'after', 'src', 't.ts'),
+      'export const resetToken = () => Math.random().toString(36).slice(2);\n',
+    );
+    const result = await guardGate(['src/t.ts'], join(dir, 'before'), join(dir, 'after'), {});
+    expect(result).toMatchObject({ gate: 6, pass: false });
+    expect(result.detail).toMatch(/^crypto src\/t\.ts:1: Math\.random/);
+  }, 60_000);
+
   it('gate 6 flags a new ReDoS regex introduced by a patch', async () => {
     for (const side of ['before', 'after'])
       await mkdir(join(dir, side, 'src'), { recursive: true });

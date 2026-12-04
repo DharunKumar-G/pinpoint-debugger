@@ -6,12 +6,14 @@ import {
   checkApis,
   checkPackages,
   checkRedos,
+  cryptoRules,
   loadPopularNpm,
   npmRegistryClient,
+  scanSecrets,
 } from '@pinpoint/guards';
 import type { CliIO } from '../main';
 
-export const GUARDS = ['package', 'api', 'redos'] as const;
+export const GUARDS = ['package', 'api', 'redos', 'crypto', 'secret'] as const;
 export type GuardName = (typeof GUARDS)[number];
 
 const SOURCE = new Set(['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs']);
@@ -21,7 +23,7 @@ const TSCONFIGS = ['tsconfig.base.json', 'tsconfig.json'];
 
 /**
  * Runs the guards over files and folders (relative to `cwd`): source files and package.json
- * manifests, found recursively outside node_modules. The package guard reads npm registry metadata
+ * manifests (and `.env*` files for the secret scan), found recursively outside node_modules. The package guard reads npm registry metadata
  * only, cached in `<cwd>/.pinpoint/cache/registry`; nothing is installed. Findings are sorted by
  * file, then line.
  */
@@ -30,9 +32,14 @@ export async function runGuards(
   only: readonly GuardName[],
   cwd: string,
 ): Promise<Finding[]> {
-  const { sources, manifests } = await collect(paths, cwd);
+  const { sources, manifests, others } = await collect(paths, cwd);
   const findings: Finding[] = [];
   if (only.includes('redos')) findings.push(...(await checkRedos(sources, cwd)));
+  if (only.includes('crypto')) findings.push(...(await cryptoRules(sources, { root: cwd })));
+  if (only.includes('secret')) {
+    const files = [...sources, ...manifests, ...others].sort(compare);
+    findings.push(...(await scanSecrets(files, { root: cwd })));
+  }
   if (only.includes('package')) {
     const client = npmRegistryClient({
       cacheDir: join(cwd, '.pinpoint', 'cache', 'registry'),
@@ -79,12 +86,14 @@ export async function guardCommand(
 async function collect(
   paths: readonly string[],
   cwd: string,
-): Promise<{ sources: string[]; manifests: string[] }> {
+): Promise<{ sources: string[]; manifests: string[]; others: string[] }> {
   const sources: string[] = [];
   const manifests: string[] = [];
+  const others: string[] = [];
   const add = (file: string) => {
     const path = toPosix(relative(cwd, file));
     if (basename(file) === 'package.json') manifests.push(path);
+    else if (basename(file).startsWith('.env')) others.push(path);
     else if (SOURCE.has(extname(file)) && !file.endsWith('.d.ts')) sources.push(path);
   };
   const walk = async (dir: string): Promise<void> => {
@@ -103,7 +112,11 @@ async function collect(
     if (info.isDirectory()) await walk(absolute);
     else add(absolute);
   }
-  return { sources: [...new Set(sources)].sort(), manifests: [...new Set(manifests)].sort() };
+  return {
+    sources: [...new Set(sources)].sort(),
+    manifests: [...new Set(manifests)].sort(),
+    others: [...new Set(others)].sort(),
+  };
 }
 
 function compare(a: string, b: string): number {

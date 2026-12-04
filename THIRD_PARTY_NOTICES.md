@@ -15,6 +15,7 @@ Every source Pinpoint uses, vendors or ports, with its license. Decisions behind
 | [Schemathesis](https://github.com/schemathesis/schemathesis) 4.34.4 (Python CLI, not bundled) | MIT | `packages/explore` (`src/schemathesis.ts`) | subprocess (pinned CLI) |
 | [slopcheck](https://pypi.org/project/slopcheck/) 0.6.1, `slopcheck/detect.py` | MIT | `packages/guards` (`src/packages/heuristics.ts`) | port |
 | [npm-high-impact](https://github.com/wooorm/npm-high-impact) 1.13.0, `lib/top-download.js` (the first 1000 names) | MIT | `packages/guards` (`data/popular-npm.json`) | data |
+| [secretlint](https://github.com/secretlint/secretlint) 14.1.0 (`@secretlint/core` with its built-in recommended rules, `@secretlint/types`) | MIT | `packages/guards` (`src/secrets.ts`) | use (npm, unmodified) |
 
 ## Notices
 
