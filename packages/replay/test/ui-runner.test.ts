@@ -30,7 +30,7 @@ beforeAll(async () => {
 }, 60_000);
 afterAll(async () => {
   await browser.close();
-});
+}, 60_000);
 beforeEach(async () => {
   dir = await mkdtemp(join(tmpdir(), 'pinpoint-ui-'));
   store = openCaseStore(dir);
